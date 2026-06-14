@@ -21,7 +21,7 @@ The paper addresses the gap between CLIP's useful image-text alignment and stron
 
 ## Research Question
 
-Can an existing vision-language image encoder be adapted with unlabeled images so that its visual representations become stronger for visual recognition while preserving compatibility with the original text encoder?
+Can an existing vision-language image encoder be adapted with unlabeled images so that its visual representations become stronger for recognition while preserving compatibility with the original text interface?
 
 The benchmark asks for image-only adaptation: no target task labels are used during adaptation, and zero-shot classification must still use the fixed text prompts and label names.
 
@@ -31,7 +31,7 @@ Vision-language models are useful because they support open-vocabulary recogniti
 
 ## Success Criteria
 
-A successful solution improves zero-shot image classification accuracy over the unadapted CLIP baseline and preserves the original image-text representation space closely enough that prompt-based recognition remains usable. The evaluation also checks an image-only alignment diagnostic so that improvements cannot come only from overfitting the classification labels.
+A successful solution improves zero-shot image classification accuracy over the unadapted baseline and preserves the original representation space closely enough that prompt-based recognition remains usable. The evaluation also checks representation-quality diagnostics so that improvements cannot come only from overfitting the classification labels.
 
 ---
 
@@ -63,12 +63,12 @@ The primary claim is that image-only kernel alignment improves zero-shot visual 
 
 - `cifar100_accuracy`: zero-shot top-1 accuracy on CIFAR-100, reported as a percentage. Higher is better and this is the primary metric.
 - `cifar10_accuracy`: zero-shot top-1 accuracy on CIFAR-10, reported as a percentage. Higher is better.
-- `target_kernel_mse`: mean squared mismatch between pairwise image similarities from the adapted model and a fixed vision-teacher target on held-out adaptation images. Lower is better.
-- `feature_preservation_cosine`: mean cosine similarity between adapted and original image features on held-out adaptation images. Higher is better. This is an image-feature preservation proxy; text compatibility is tested by zero-shot classification with the frozen text encoder.
+- `target_kernel_mse`: mean squared mismatch between pairwise image similarities from the submitted model and a fixed external visual reference on held-out adaptation images. Lower is better.
+- `feature_preservation_cosine`: mean cosine similarity between submitted and original image features on held-out adaptation images. Higher is better. This is an image-feature preservation proxy; text compatibility is tested by zero-shot classification with the fixed text side of the model.
 
 ## Baselines and Targets
 
-The reference baseline is the unadapted CLIP image/text model evaluated with the same prompt template, `This is a photo of a {class}`. The paper reports for ViT-B-16 CLIP: 89.98% on CIFAR-10, 65.61% on CIFAR-100, and 67.72% on ImageNet. The proposed adapted model reports 91.13% on CIFAR-10, 67.38% on CIFAR-100, and 67.84% on ImageNet.
+The reference baseline is the unadapted vision-language model evaluated with the same prompt template, `This is a photo of a {class}`. The paper reports for ViT-B-16 CLIP: 89.98% on CIFAR-10, 65.61% on CIFAR-100, and 67.72% on ImageNet. The proposed adapted model reports 91.13% on CIFAR-10, 67.38% on CIFAR-100, and 67.84% on ImageNet.
 
 This reproduction uses CIFAR train/test data as a scaled public environment while keeping the same zero-shot classification style. Scores should be compared primarily by the gap between the adapted model and the local CLIP baseline.
 
@@ -76,12 +76,10 @@ This reproduction uses CIFAR train/test data as a scaled public environment whil
 
 Methods write JSONL prediction files under an output directory:
 
-- `predictions/baseline_cifar10.jsonl`
-- `predictions/baseline_cifar100.jsonl`
-- `predictions/kuea_aligned_cifar10.jsonl`
-- `predictions/kuea_aligned_cifar100.jsonl`
+- `predictions/*cifar10*.jsonl`
+- `predictions/*cifar100*.jsonl`
 
-Each row contains `label` and `prediction` integer fields. Optional scalar diagnostics are written to `metrics.json`. Run `scripts/evaluate.sh <output_dir>` to produce `scoring/scores.json`. The evaluator is method-agnostic and only reads these artifacts.
+Each row contains `label` and `prediction` integer fields. Include a `method` field to control the method key in `scores.json`; otherwise the evaluator infers it from the filename. Optional scalar diagnostics are written to `metrics.json` under the same method keys. Run `scripts/evaluate.sh <output_dir> <experiment_name>` to produce `scoring/scores.json`. The evaluator is method-agnostic and only reads these artifacts.
 
 ---
 
@@ -225,6 +223,36 @@ Each row contains `label` and `prediction` integer fields. Optional scalar diagn
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-06-14 04:23] - core_claim_plus
+- Continued from a reset to `core_claim` and audited the existing implementation, evaluator, scripts, scores, and environment.
+- Confirmed the method is a real KUEA implementation rather than a surrogate, and `python validate.py --compare` passes on the two completed scaled CIFAR experiments.
+- Fixed `scripts/run.sh` so a submitted job reruns `scripts/reproduce.sh` end-to-end instead of relying on an ignored pre-existing output directory.
+
+### [2026-06-14 04:21] - core_claim_plus
+- Implemented the paper's KUEA computation: CLIP image-only fine-tuning with frozen original CLIP and DINOv2 embeddings, normalized polynomial kernel matching, and feature-preservation regularization.
+- Completed two scaled CIFAR adaptation settings. Both improve CIFAR-100 zero-shot accuracy over the local CLIP baseline while reducing DINOv2 teacher-kernel mismatch and preserving the original CLIP image feature space.
+- `python validate.py --compare` passes, including import separation and evaluator-output checks.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 11m | **GPU**: 0.0h
+- **Jobs**: 6 total (5 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-14 04:52] - core_claim_plus
+- Completed final verification of the gym structure, scoring files, download URLs, and train/test evaluator wiring.
+- Cleaned method-agnostic documentation so from-scratch agents do not receive solution-specific implementation details.
+- Removed generated job and trajectory artifacts from git tracking; root `README.md` and `manifest.json` remain filesystem-managed device files that could not be restored.
+
+### [2026-06-14 04:46] - core_claim_plus
+- Ran a final packaging audit with parallel code-review agents and `python validate.py --compare`.
+- Fixed the default evaluator so `scoring/scores.json` includes balanced accuracy and majority-prediction constraint metrics for every completed experiment.
+- Fixed `scripts/run.sh` to regenerate method outputs with `scripts/reproduce.sh` before running train/test scoring views.
 
 ### [2026-06-14 04:23] - core_claim_plus
 - Continued from a reset to `core_claim` and audited the existing implementation, evaluator, scripts, scores, and environment.
