@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
+action: submit
 gpus: 1
 test: false
 milestone: none
-notes: ""
+notes: "Run the first scaled KUEA reproduction: train CLIP image encoder with DINOv2 kernel alignment on CIFAR-100 images, evaluate CIFAR-10/100 zero-shot predictions, and write scoring/scores.json."
