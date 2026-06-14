@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: none
-notes: "Resubmit the scaled KUEA reproduction after fixing checkpoint serialization; expected to finish aligned CIFAR-10/100 prediction and write scoring/scores.json."
+milestone: core_claim
+notes: "Run a larger KUEA setting for core_claim_plus: 800 steps, all CIFAR-100 train images, full CIFAR-10/100 test evaluation, and updated scoring/scores.json."

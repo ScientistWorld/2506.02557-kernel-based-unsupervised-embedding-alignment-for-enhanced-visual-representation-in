@@ -3,16 +3,16 @@
     "cifar_zero_shot_alignment": {
       "results": {
         "clip_baseline": {
-          "cifar10_accuracy": 90.7,
-          "cifar100_accuracy": 63.35,
+          "cifar10_accuracy": 88.97,
+          "cifar100_accuracy": 63.1,
           "target_kernel_mse": 0.3191637955605984,
           "text_compat_cosine": 1.0
         },
         "kuea_aligned": {
-          "cifar10_accuracy": 91.15,
-          "cifar100_accuracy": 63.65,
-          "target_kernel_mse": 0.28200864791870117,
-          "text_compat_cosine": 0.9982048496603966
+          "cifar10_accuracy": 89.15,
+          "cifar100_accuracy": 63.36,
+          "target_kernel_mse": 0.25495373643934727,
+          "text_compat_cosine": 0.9983443170785904
         }
       }
     }
