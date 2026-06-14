@@ -2,36 +2,29 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+The paper has been analyzed and the authors' released code is included in `method/KUEA`. A compact reproduction of the actual KUEA computation is implemented in `method/kuea_repro`: it computes CLIP image features, frozen original CLIP features, frozen DINOv2 features, normalized degree-3 polynomial kernels, the kernel-matching loss, and the CLIP feature-preservation loss.
+
+The evaluation path is method-agnostic. Methods write prediction JSONL files and optional scalar diagnostics; `scripts/evaluate.sh` reads those artifacts through `eval/evaluate_outputs.py` and writes `scoring/scores.json`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute job has completed yet. The first submitted job is intended to train and evaluate the scaled KUEA reproduction on CIFAR.
+
+Reference paper results for ViT-B-16:
+
+- CLIP baseline: CIFAR-10 89.98, CIFAR-100 65.61, ImageNet 67.72.
+- KUEA aligned: CIFAR-10 91.13, CIFAR-100 67.38, ImageNet 67.84.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+Run the first GPU job to verify the environment and produce `scoring/scores.json`. If the method runs successfully but does not improve over baseline, inspect the alignment diagnostics, increase steps/data scale, and resubmit.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+The original ImageNet training protocol is too large for an initial reproducible smoke test and ImageNet is not self-contained for a fresh public download. The first environment uses CIFAR-100 train images as the unlabeled adaptation set and evaluates on CIFAR-10/100.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The paper trains on ImageNet-1K train. This reproduction starts with CIFAR-100 train images because they are public, small, and self-contained for `scripts/download.sh`.
+- The paper reports CLIP ViT-B-16 with a larger DINOv2 teacher. This reproduction uses `openai/clip-vit-base-patch32` and `facebook/dinov2-small` to keep the first job within the budget and available offline.
+- The paper trains for two ImageNet epochs with batch size 128 on two GPUs for ViT-B-16. This reproduction keeps the same optimization procedure but scales the number of steps, samples, and batch size for a one-GPU benchmark.

@@ -2,20 +2,13 @@
 
 **Current: none**
 
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
-
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-14 03:40] - none
+- Read the paper and identified KUEA's kernel-alignment objective, fixed text encoder, DINOv2 teacher, polynomial kernel, and feature-preservation regularizer.
+- Cloned the authors' public repository into `method/KUEA` for reference and implemented a compact, offline-compatible reproduction in `method/kuea_repro`.
+- Prepared CIFAR-based scaled evaluation, method-agnostic evaluator, baseline wrapper, container setup, and run scripts.
+- No submitted compute job has completed yet, so no milestone above `none` is claimed.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.

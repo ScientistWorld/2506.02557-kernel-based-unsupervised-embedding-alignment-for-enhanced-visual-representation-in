@@ -1,17 +1,15 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can an existing vision-language image encoder be adapted with unlabeled images so that its visual representations become stronger for visual recognition while preserving compatibility with the original text encoder?
+
+The benchmark asks for image-only adaptation: no target task labels are used during adaptation, and zero-shot classification must still use the fixed text prompts and label names.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Vision-language models are useful because they support open-vocabulary recognition through text prompts, but their visual features can lag behind vision-only foundation models. A good solution should improve visual representation quality without destroying the model's ability to compare images with text.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution improves zero-shot image classification accuracy over the unadapted CLIP baseline and preserves the original image-text representation space closely enough that prompt-based recognition remains usable. The evaluation also checks an image-only alignment diagnostic so that improvements cannot come only from overfitting the classification labels.

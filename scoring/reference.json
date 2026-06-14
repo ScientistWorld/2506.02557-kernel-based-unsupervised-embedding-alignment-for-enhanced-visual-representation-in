@@ -1,0 +1,31 @@
+{
+  "experiments": {
+    "cifar_zero_shot_alignment": {
+      "description": "Scaled reproduction target for KUEA: zero-shot CIFAR classification with CLIP before and after kernel alignment. Paper values are from Table 1 for ViT-B-16.",
+      "weight": 1.0,
+      "primary_metric": "cifar100_accuracy",
+      "metrics": {
+        "cifar10_accuracy": {"higher_is_better": true, "coefficient": 0.6},
+        "cifar100_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "imagenet_accuracy": {"higher_is_better": true, "coefficient": 0.4},
+        "target_kernel_mse": {"higher_is_better": false, "coefficient": -0.5},
+        "text_compat_cosine": {"higher_is_better": true, "coefficient": 0.5}
+      },
+      "results": {
+        "clip_baseline": {
+          "type": "baseline",
+          "cifar10_accuracy": 89.98,
+          "cifar100_accuracy": 65.61,
+          "imagenet_accuracy": 67.72
+        },
+        "kuea_aligned": {
+          "type": "proposed",
+          "cifar10_accuracy": 91.13,
+          "cifar100_accuracy": 67.38,
+          "imagenet_accuracy": 67.84
+        }
+      }
+    }
+  }
+}
+
