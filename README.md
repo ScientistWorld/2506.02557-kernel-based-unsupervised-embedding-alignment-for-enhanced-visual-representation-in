@@ -53,7 +53,7 @@ The paper uses a degree-3 polynomial kernel. The DINOv2 kernel uses `gamma = 1 /
 
 ## Main Claims
 
-The primary claim is that image-only kernel alignment improves zero-shot visual recognition while preserving CLIP's vision-language compatibility. Secondary claims include gains on robustness and retrieval benchmarks, compatibility with vision-language QA backbones, and positive ablations for the kernel-alignment term.
+The primary claim is that image-only kernel alignment improves zero-shot visual recognition while preserving CLIP's vision-language compatibility. Secondary claims include gains on out-of-distribution visual benchmarks, retrieval benchmarks, compatibility with vision-language QA backbones, and positive ablations for the kernel-alignment term.
 
 ---
 
@@ -138,12 +138,32 @@ Each row contains `label` and `prediction` integer fields. Optional scalar diagn
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 5m | **GPU**: 0.0h
+- **Jobs**: 4 total (3 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-14 04:23] - core_claim_plus
+- Continued from a reset to `core_claim` and audited the existing implementation, evaluator, scripts, scores, and environment.
+- Confirmed the method is a real KUEA implementation rather than a surrogate, and `python validate.py --compare` passes on the two completed scaled CIFAR experiments.
+- Fixed `scripts/run.sh` so a submitted job reruns `scripts/reproduce.sh` end-to-end instead of relying on an ignored pre-existing output directory.
+
+### [2026-06-14 04:21] - core_claim_plus
+- Implemented the paper's KUEA computation: CLIP image-only fine-tuning with frozen original CLIP and DINOv2 embeddings, normalized polynomial kernel matching, and feature-preservation regularization.
+- Completed two scaled CIFAR adaptation settings. Both improve CIFAR-100 zero-shot accuracy over the local CLIP baseline while reducing DINOv2 teacher-kernel mismatch and preserving the original CLIP image feature space.
+- `python validate.py --compare` passes, including import separation and evaluator-output checks.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.

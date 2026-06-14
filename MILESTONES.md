@@ -15,4 +15,4 @@
 - `python validate.py --compare` passes, including import separation and evaluator-output checks.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Higher milestones would require substantially broader benchmark coverage, such as ImageNet, retrieval, probing, or MLLM evaluations.
+- Completed at milestone `core_claim_plus`.
