@@ -15,6 +15,22 @@
           "target_kernel_mse": 0.25495373643934727
         }
       }
+    },
+    "cifar10_train_zero_shot_alignment": {
+      "results": {
+        "clip_baseline": {
+          "cifar10_accuracy": 88.97,
+          "cifar100_accuracy": 63.1,
+          "feature_preservation_cosine": 1.0,
+          "target_kernel_mse": 0.30858011543750763
+        },
+        "kuea_aligned": {
+          "cifar10_accuracy": 88.85,
+          "cifar100_accuracy": 63.29,
+          "feature_preservation_cosine": 0.9985350146889687,
+          "target_kernel_mse": 0.24438894540071487
+        }
+      }
     }
   }
 }
