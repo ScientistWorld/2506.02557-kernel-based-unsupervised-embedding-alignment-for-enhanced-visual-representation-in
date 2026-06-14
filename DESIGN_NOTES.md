@@ -5,9 +5,11 @@
 - Reviewed `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` side by side. The test script calls `eval.test.evaluate`, writes `scoring/scores_test.json`, and passes `scoring/scores_train.json` only to require the same method set on the held-out slice.
 - Checked for hardcoded method defaults. The split evaluators enumerate methods from prediction JSONL artifacts under the supplied output directory.
 - Checked for direct train/test cross-imports and method imports in the split evaluators. The evaluators read method-produced artifacts and do not import `method/`.
-- Checked that `scoring/scores_train.json` and `scoring/scores_test.json` are absent.
+- Checked before the first scoring run that `scoring/scores_train.json` and `scoring/scores_test.json` were absent.
 - Ran `bash -n` on both split evaluation scripts.
 - First split-scoring job completed successfully and produced both train/test files for both experiments. The generated method sets matched across splits.
+- Final split-scoring rerun completed successfully after removing saturated entropy metrics. The generated score keys exactly match `scoring/reference.json`, with 32 train metric values and 32 held-out test metric values across two experiments and two methods.
+- Final headline train/test CIFAR-100 accuracy gaps were small: `kuea_aligned` changed by +0.0635 points on the CIFAR-100 adaptation experiment and +0.1248 points on the CIFAR-10 adaptation experiment.
 
 ## Changed
 

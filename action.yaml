@@ -1,6 +1,6 @@
-# Compute node runs scripts/run.sh after this turn.
-action: submit
+# Final design handoff.
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "CPU post-hoc split scoring rerun after dropping saturated entropy metrics; rewrite scores_train/test for both KUEA CIFAR experiments."
+notes: "Deterministic row-hash train/test split over saved CIFAR prediction JSONL; 32 train metric values, 32 test metric values; kuea_aligned CIFAR-100 train->test gaps +0.0635 and +0.1248 points across the two experiments; caveat: method-level kernel/preservation constraints are identical across splits by construction."
