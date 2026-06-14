@@ -79,7 +79,9 @@ Methods write JSONL prediction files under an output directory:
 - `predictions/*cifar10*.jsonl`
 - `predictions/*cifar100*.jsonl`
 
-Each row contains `label` and `prediction` integer fields. Include a `method` field to control the method key in `scores.json`; otherwise the evaluator infers it from the filename. Optional scalar diagnostics are written to `metrics.json` under the same method keys. Run `scripts/evaluate.sh <output_dir> <experiment_name>` to produce `scoring/scores.json`. The evaluator is method-agnostic and only reads these artifacts.
+Each row contains `label` and `prediction` integer fields. Include a `method` field to control the method key in `scores.json`; otherwise the evaluator infers it from the filename.
+
+To receive representation-diagnostic scores, also write a compatible image-encoder checkpoint under `checkpoints/<method>/`, or under the established reproduced-method checkpoint path. The evaluator computes these diagnostics from checkpoint artifacts and fixed probe data; method-written scalar summaries are ignored for scoring. Run `scripts/evaluate.sh <output_dir> <experiment_name>` to produce `scoring/scores.json`. The evaluator is method-agnostic and only reads submitted artifacts.
 
 ---
 
@@ -243,6 +245,45 @@ Each row contains `label` and `prediction` integer fields. Include a `method` fi
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-06-14 04:52] - core_claim_plus
+- Completed final verification of the gym structure, scoring files, download URLs, and train/test evaluator wiring.
+- Cleaned method-agnostic documentation so from-scratch agents do not receive solution-specific implementation details.
+- Removed generated job and trajectory artifacts from git tracking; root `README.md` and `manifest.json` remain filesystem-managed device files that could not be restored.
+
+### [2026-06-14 04:46] - core_claim_plus
+- Ran a final packaging audit with parallel code-review agents and `python validate.py --compare`.
+- Fixed the default evaluator so `scoring/scores.json` includes balanced accuracy and majority-prediction constraint metrics for every completed experiment.
+- Fixed `scripts/run.sh` to regenerate method outputs with `scripts/reproduce.sh` before running train/test scoring views.
+
+### [2026-06-14 04:23] - core_claim_plus
+- Continued from a reset to `core_claim` and audited the existing implementation, evaluator, scripts, scores, and environment.
+- Confirmed the method is a real KUEA implementation rather than a surrogate, and `python validate.py --compare` passes on the two completed scaled CIFAR experiments.
+- Fixed `scripts/run.sh` so a submitted job reruns `scripts/reproduce.sh` end-to-end instead of relying on an ignored pre-existing output directory.
+
+### [2026-06-14 04:21] - core_claim_plus
+- Implemented the paper's KUEA computation: CLIP image-only fine-tuning with frozen original CLIP and DINOv2 embeddings, normalized polynomial kernel matching, and feature-preservation regularization.
+- Completed two scaled CIFAR adaptation settings. Both improve CIFAR-100 zero-shot accuracy over the local CLIP baseline while reducing DINOv2 teacher-kernel mismatch and preserving the original CLIP image feature space.
+- `python validate.py --compare` passes, including import separation and evaluator-output checks.
+
+</details>
+
+### Iteration 9: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 11m | **GPU**: 0.0h
+- **Jobs**: 6 total (5 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-14 05:02] - core_claim_plus
+- Completed final verification after evaluator hardening.
+- Confirmed validation passes, download URLs resolve, train/test scoring is wired correctly, and method-agnostic evaluation documentation matches the current artifact contract.
+- Left milestone at `core_claim_plus`.
+
+### [2026-06-14 04:59] - core_claim_plus
+- Reworked evaluation diagnostics so `target_kernel_mse` and `feature_preservation_cosine` are computed inside `eval/` from model checkpoint artifacts and probe data, not copied from method-written summaries.
+- Prepared a GPU test evaluation job to regenerate score files and re-run `python validate.py --compare` with the stronger evaluator.
 
 ### [2026-06-14 04:52] - core_claim_plus
 - Completed final verification of the gym structure, scoring files, download URLs, and train/test evaluator wiring.
