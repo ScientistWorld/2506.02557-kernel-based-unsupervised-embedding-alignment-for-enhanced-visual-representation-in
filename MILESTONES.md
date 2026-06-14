@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -20,5 +20,10 @@
 - On the scaled CIFAR benchmark, KUEA improved CIFAR-10 zero-shot accuracy from 90.70 to 91.15 and CIFAR-100 from 63.35 to 63.65.
 - Constraint metrics also moved in the desired direction: teacher-kernel MSE decreased from 0.3192 to 0.2820 while text compatibility cosine stayed high at 0.9982.
 
+### [2026-06-14 04:03] - core_claim_plus
+- Larger GPU job completed 800 KUEA steps using all 50,000 CIFAR-100 train images as unlabeled adaptation data and full CIFAR-10/100 test evaluation.
+- KUEA improved full-test zero-shot accuracy from 88.97 to 89.15 on CIFAR-10 and from 63.10 to 63.36 on CIFAR-100.
+- Constraint metrics remained consistent with the paper's claim: teacher-kernel MSE decreased from 0.3192 to 0.2550 and text compatibility cosine stayed high at 0.9983.
+
 ## Stop Justification
-- Not stopped.
+- Stopped at `core_claim_plus`: the reusable environment is packaged, validated, and demonstrates KUEA's central benefit and constraints on a public scaled benchmark. Remaining paper results require larger ImageNet-scale training and additional downstream task infrastructure.

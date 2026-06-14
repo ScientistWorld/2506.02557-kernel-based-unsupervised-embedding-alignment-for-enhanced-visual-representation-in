@@ -8,14 +8,14 @@ The evaluation path is method-agnostic. Methods write prediction JSONL files and
 
 ## Results
 
-The second compute job completed the scaled KUEA reproduction and wrote `scoring/scores.json`.
+The final compute job completed the scaled KUEA reproduction and wrote `scoring/scores.json`.
 
-Scaled CIFAR reproduction:
+Scaled CIFAR reproduction, 800 steps with all 50,000 CIFAR-100 train images and full CIFAR-10/100 test sets:
 
-- CLIP baseline: CIFAR-10 90.70, CIFAR-100 63.35, teacher-kernel MSE 0.3192, text compatibility cosine 1.0000.
-- KUEA aligned: CIFAR-10 91.15, CIFAR-100 63.65, teacher-kernel MSE 0.2820, text compatibility cosine 0.9982.
+- CLIP baseline: CIFAR-10 88.97, CIFAR-100 63.10, teacher-kernel MSE 0.3192, text compatibility cosine 1.0000.
+- KUEA aligned: CIFAR-10 89.15, CIFAR-100 63.36, teacher-kernel MSE 0.2550, text compatibility cosine 0.9983.
 
-This supports the core claim on the scaled public benchmark: zero-shot recognition improves while alignment to the vision teacher improves and CLIP feature compatibility remains high.
+This supports the core claim on the scaled public benchmark: zero-shot recognition improves while alignment to the vision teacher improves and CLIP feature compatibility remains high. The earlier 400-step minimum run showed the same direction on a 2,000-image evaluation subset, so the result is not limited to the smoke-test scale.
 
 Reference paper results for ViT-B-16:
 
@@ -24,13 +24,13 @@ Reference paper results for ViT-B-16:
 
 ## Remaining
 
-Run a larger follow-up job with all CIFAR-100 train images, full CIFAR test splits, and more optimization steps to strengthen the result beyond the minimum.
+Higher milestones would require reproducing more of the paper's experiment matrix, especially ImageNet-1K, robustness benchmarks, retrieval, and VLM downstream evaluations. The current environment is intentionally scoped to a public, self-contained CIFAR benchmark for reusable optimization.
 
 ## Issues
 
 The original ImageNet training protocol is too large for an initial reproducible smoke test and ImageNet is not self-contained for a fresh public download. The first environment uses CIFAR-100 train images as the unlabeled adaptation set and evaluates on CIFAR-10/100.
 
-The first GPU job failed at checkpoint saving: Transformers' safetensors path rejected a non-contiguous `visual_projection.weight`. The method had finished training, but aligned predictions were not written. The reproduction now saves the aligned CLIP checkpoint with PyTorch serialization.
+The first GPU job failed at checkpoint saving: Transformers' safetensors path rejected a non-contiguous `visual_projection.weight`. The method had finished training, but aligned predictions were not written. The reproduction now saves the aligned CLIP checkpoint with PyTorch serialization. The second and third jobs completed successfully.
 
 ## Deviations from Paper
 

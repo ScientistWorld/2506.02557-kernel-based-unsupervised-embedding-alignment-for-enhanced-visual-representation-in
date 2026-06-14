@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 1
-test: false
-milestone: core_claim
-notes: "Run a larger KUEA setting for core_claim_plus: 800 steps, all CIFAR-100 train images, full CIFAR-10/100 test evaluation, and updated scoring/scores.json."
+action: done
+milestone: core_claim_plus
+notes: "Reproduced KUEA's core claim on the packaged CIFAR benchmark and extended it to an 800-step full-test run. Environment, scripts, scoring, and docs are complete."
