@@ -1,9 +1,6 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# Compute node runs scripts/run.sh after this turn.
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: added split-specific prediction entropy and majority-rate metrics; filled active metric descriptions; documented checks and scalar-diagnostic limitation. Notes: bash -n passed, no train/test score stubs present."
+notes: "CPU post-hoc split scoring: run evaluate_train.sh and evaluate_test.sh over both KUEA CIFAR output directories; populate scores_train/test."

@@ -6,5 +6,5 @@ export TRANSFORMERS_OFFLINE=1
 export HF_DATASETS_OFFLINE=1
 export TOKENIZERS_PARALLELISM=false
 
-bash scripts/reproduce.sh
-python validate.py --compare
+bash scripts/evaluate_train.sh outputs
+bash scripts/evaluate_test.sh outputs
