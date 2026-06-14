@@ -4,6 +4,8 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from eval.probe_diagnostics import compute_probe_diagnostics
+
 
 SPLIT_NAME = "train"
 SPLIT_SEED = "kuea-cifar-row-split-v1"
@@ -71,20 +73,11 @@ def collect_prediction_results(pred_dir):
     return results
 
 
-def add_diagnostics(results, metrics):
-    aliases = {
-        "text_compat_cosine": "feature_preservation_cosine",
-        "feature_preservation_cosine": "feature_preservation_cosine",
-        "target_kernel_mse": "target_kernel_mse",
-    }
-    method_aliases = {"baseline": "clip_baseline"}
-    for raw_method, values in metrics.items():
-        method = method_aliases.get(raw_method, raw_method)
-        if not isinstance(values, dict) or method not in results:
+def add_diagnostics(results, diagnostics):
+    for method, values in diagnostics.items():
+        if method not in results:
             continue
-        for source_key, target_key in aliases.items():
-            if source_key in values:
-                results[method][target_key] = values[source_key]
+        results[method].update(values)
 
 
 def main():
@@ -93,15 +86,22 @@ def main():
     p.add_argument("--scores", default="scoring/scores_train.json")
     p.add_argument("--experiment-name", default="cifar100_train_zero_shot_alignment")
     p.add_argument("--merge", action="store_true", help="merge this experiment into an existing scores file")
+    p.add_argument("--probe-samples", type=int, default=512)
+    p.add_argument("--probe-batch-size", type=int, default=64)
     args = p.parse_args()
 
     root = Path(args.input_dir)
     pred = root / "predictions"
-    metrics_path = root / "metrics.json"
-    metrics = json.loads(metrics_path.read_text()) if metrics_path.exists() else {}
 
     results = collect_prediction_results(pred)
-    add_diagnostics(results, metrics)
+    diagnostics = compute_probe_diagnostics(
+        args.input_dir,
+        args.experiment_name,
+        results.keys(),
+        probe_samples=args.probe_samples,
+        batch_size=args.probe_batch_size,
+    )
+    add_diagnostics(results, diagnostics)
 
     for method in list(results):
         results[method] = {k: v for k, v in results[method].items() if v is not None}

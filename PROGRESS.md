@@ -10,6 +10,8 @@ Continuation audit on 2026-06-14 confirmed the implementation is not a surrogate
 
 Final audit on 2026-06-14 04:46 UTC tightened the reusable scorer: the default `scoring/scores.json` now includes the balanced-accuracy and majority-prediction-rate constraint metrics declared in `scoring/reference.json`, not only the headline accuracies and alignment diagnostics. `python validate.py --compare` passes after this repair.
 
+Follow-up audit on 2026-06-14 found that `feature_preservation_cosine` and `target_kernel_mse` were copied from method-written `metrics.json`. The evaluator has been changed to recompute those diagnostics from the submitted checkpoint artifact, frozen original CLIP, frozen DINOv2, and CIFAR probe images in `eval/probe_diagnostics.py`, so future methods cannot self-report those constraint metrics.
+
 ## Results
 
 The completed compute jobs ran the scaled KUEA reproduction and wrote `scoring/scores.json`.
@@ -42,6 +44,8 @@ Higher milestones would require reproducing more of the paper's experiment matri
 The original ImageNet training protocol is too large for an initial reproducible smoke test and ImageNet is not self-contained for a fresh public download. The first environment uses CIFAR-100 train images as the unlabeled adaptation set and evaluates on CIFAR-10/100.
 
 The first GPU job failed at checkpoint saving: Transformers' safetensors path rejected a non-contiguous `visual_projection.weight`. The method had finished training, but aligned predictions were not written. The reproduction now saves the aligned CLIP checkpoint with PyTorch serialization. The second and third jobs completed successfully.
+
+The evaluator originally trusted method-written scalar diagnostics for the kernel and feature-preservation probes. This has been fixed in code; a short GPU evaluation job is being submitted to regenerate `scoring/scores*.json` with evaluator-computed diagnostics.
 
 ## Deviations from Paper
 

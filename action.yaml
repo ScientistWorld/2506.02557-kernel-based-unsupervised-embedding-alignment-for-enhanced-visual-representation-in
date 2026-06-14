@@ -1,5 +1,5 @@
-action: done
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: "Final verification passed: method-agnostic docs cleaned, generated job artifacts untracked, download URLs and validate.py checks pass."
+notes: "Regenerate scores with evaluator-computed kernel and feature-preservation diagnostics instead of method-reported scalar metrics."

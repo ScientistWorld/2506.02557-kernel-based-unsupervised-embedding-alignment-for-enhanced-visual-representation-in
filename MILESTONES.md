@@ -4,6 +4,10 @@
 
 ## Progress Log
 
+### [2026-06-14 04:59] - core_claim_plus
+- Reworked evaluation diagnostics so `target_kernel_mse` and `feature_preservation_cosine` are computed inside `eval/` from model checkpoint artifacts and probe data, not copied from method-written summaries.
+- Prepared a GPU test evaluation job to regenerate score files and re-run `python validate.py --compare` with the stronger evaluator.
+
 ### [2026-06-14 04:52] - core_claim_plus
 - Completed final verification of the gym structure, scoring files, download URLs, and train/test evaluator wiring.
 - Cleaned method-agnostic documentation so from-scratch agents do not receive solution-specific implementation details.
