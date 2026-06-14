@@ -15,4 +15,4 @@
 - CIFAR-10 accuracy dipped slightly from 88.97 to 88.85 in this setting, so the additional result supports the primary recognition/constraint claim but is mixed on the secondary CIFAR-10 metric.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Higher milestones would require larger benchmark coverage such as ImageNet, retrieval, probing, or downstream MLLM evaluations.
+- Completed at milestone `core_claim_plus`.
