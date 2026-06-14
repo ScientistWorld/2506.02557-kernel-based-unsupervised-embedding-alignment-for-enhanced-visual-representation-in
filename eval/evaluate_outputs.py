@@ -1,5 +1,6 @@
 import argparse
 import json
+from collections import defaultdict
 from pathlib import Path
 
 
@@ -14,40 +15,80 @@ def accuracy(path):
     return 100.0 * correct / max(total, 1)
 
 
+def infer_dataset(path):
+    name = path.name.lower()
+    if "cifar100" in name:
+        return "cifar100"
+    if "cifar10" in name:
+        return "cifar10"
+    return None
+
+
+def collect_prediction_results(pred_dir):
+    grouped = defaultdict(lambda: defaultdict(lambda: {"correct": 0, "total": 0}))
+    for path in sorted(pred_dir.glob("*.jsonl")):
+        dataset = infer_dataset(path)
+        if dataset is None:
+            continue
+        with path.open() as f:
+            for line in f:
+                row = json.loads(line)
+                method = row.get("method") or path.stem.rsplit(f"_{dataset}", 1)[0]
+                grouped[method][dataset]["correct"] += int(row["label"] == row["prediction"])
+                grouped[method][dataset]["total"] += 1
+
+    results = {}
+    for method, per_dataset in grouped.items():
+        results[method] = {}
+        for dataset, counts in per_dataset.items():
+            total = max(counts["total"], 1)
+            results[method][f"{dataset}_accuracy"] = 100.0 * counts["correct"] / total
+    return results
+
+
+def add_diagnostics(results, metrics):
+    aliases = {
+        "text_compat_cosine": "feature_preservation_cosine",
+        "feature_preservation_cosine": "feature_preservation_cosine",
+        "target_kernel_mse": "target_kernel_mse",
+    }
+    method_aliases = {"baseline": "clip_baseline"}
+    for raw_method, values in metrics.items():
+        method = method_aliases.get(raw_method, raw_method)
+        if not isinstance(values, dict) or method not in results:
+            continue
+        for source_key, target_key in aliases.items():
+            if source_key in values:
+                results[method][target_key] = values[source_key]
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--input-dir", default="outputs/kuea_cifar")
     p.add_argument("--scores", default="scoring/scores.json")
+    p.add_argument("--experiment-name", default="cifar100_train_zero_shot_alignment")
+    p.add_argument("--merge", action="store_true", help="merge this experiment into an existing scores file")
     args = p.parse_args()
     root = Path(args.input_dir)
     pred = root / "predictions"
     metrics_path = root / "metrics.json"
     metrics = json.loads(metrics_path.read_text()) if metrics_path.exists() else {}
 
-    results = {}
-    if (pred / "baseline_cifar10.jsonl").exists():
-        base = metrics.get("baseline", {})
-        results["clip_baseline"] = {
-            "cifar10_accuracy": accuracy(pred / "baseline_cifar10.jsonl"),
-            "cifar100_accuracy": accuracy(pred / "baseline_cifar100.jsonl") if (pred / "baseline_cifar100.jsonl").exists() else None,
-            "target_kernel_mse": base.get("target_kernel_mse"),
-            "text_compat_cosine": base.get("text_compat_cosine"),
-        }
-    if (pred / "kuea_aligned_cifar10.jsonl").exists():
-        aligned = metrics.get("kuea_aligned", {})
-        results["kuea_aligned"] = {
-            "cifar10_accuracy": accuracy(pred / "kuea_aligned_cifar10.jsonl"),
-            "cifar100_accuracy": accuracy(pred / "kuea_aligned_cifar100.jsonl") if (pred / "kuea_aligned_cifar100.jsonl").exists() else None,
-            "target_kernel_mse": aligned.get("target_kernel_mse"),
-            "text_compat_cosine": aligned.get("text_compat_cosine"),
-        }
+    results = collect_prediction_results(pred)
+    add_diagnostics(results, metrics)
 
     for method in list(results):
         results[method] = {k: v for k, v in results[method].items() if v is not None}
 
-    scores = {"experiments": {"cifar_zero_shot_alignment": {"results": results}}}
-    Path(args.scores).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.scores).write_text(json.dumps(scores, indent=2))
+    scores_path = Path(args.scores)
+    if args.merge and scores_path.exists():
+        scores = json.loads(scores_path.read_text())
+        scores.setdefault("experiments", {})
+    else:
+        scores = {"experiments": {}}
+    scores["experiments"][args.experiment_name] = {"results": results}
+    scores_path.parent.mkdir(parents=True, exist_ok=True)
+    scores_path.write_text(json.dumps(scores, indent=2))
     print(json.dumps(scores, indent=2))
 
 

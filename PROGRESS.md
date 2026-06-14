@@ -12,8 +12,8 @@ The final compute job completed the scaled KUEA reproduction and wrote `scoring/
 
 Scaled CIFAR reproduction, 800 steps with all 50,000 CIFAR-100 train images and full CIFAR-10/100 test sets:
 
-- CLIP baseline: CIFAR-10 88.97, CIFAR-100 63.10, teacher-kernel MSE 0.3192, text compatibility cosine 1.0000.
-- KUEA aligned: CIFAR-10 89.15, CIFAR-100 63.36, teacher-kernel MSE 0.2550, text compatibility cosine 0.9983.
+- CLIP baseline: CIFAR-10 88.97, CIFAR-100 63.10, teacher-kernel MSE 0.3192, feature-preservation cosine 1.0000.
+- KUEA aligned: CIFAR-10 89.15, CIFAR-100 63.36, teacher-kernel MSE 0.2550, feature-preservation cosine 0.9983.
 
 This supports the core claim on the scaled public benchmark: zero-shot recognition improves while alignment to the vision teacher improves and CLIP feature compatibility remains high. The earlier 400-step minimum run showed the same direction on a 2,000-image evaluation subset, so the result is not limited to the smoke-test scale.
 
@@ -24,7 +24,7 @@ Reference paper results for ViT-B-16:
 
 ## Remaining
 
-Higher milestones would require reproducing more of the paper's experiment matrix, especially ImageNet-1K, robustness benchmarks, retrieval, and VLM downstream evaluations. The current environment is intentionally scoped to a public, self-contained CIFAR benchmark for reusable optimization.
+The current iteration adds an additional unlabeled adaptation setting using CIFAR-10 train images. If the submitted job succeeds and shows the same direction of effect, the environment reaches `core_claim_plus`.
 
 ## Issues
 

@@ -5,7 +5,7 @@
 - `cifar100_accuracy`: zero-shot top-1 accuracy on CIFAR-100, reported as a percentage. Higher is better and this is the primary metric.
 - `cifar10_accuracy`: zero-shot top-1 accuracy on CIFAR-10, reported as a percentage. Higher is better.
 - `target_kernel_mse`: mean squared mismatch between pairwise image similarities from the adapted model and a fixed vision-teacher target on held-out adaptation images. Lower is better.
-- `text_compat_cosine`: mean cosine similarity between adapted and original image features on held-out adaptation images. Higher is better.
+- `feature_preservation_cosine`: mean cosine similarity between adapted and original image features on held-out adaptation images. Higher is better. This is an image-feature preservation proxy; text compatibility is tested by zero-shot classification with the frozen text encoder.
 
 ## Baselines and Targets
 

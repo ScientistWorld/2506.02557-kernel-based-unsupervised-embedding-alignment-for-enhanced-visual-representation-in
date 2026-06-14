@@ -71,7 +71,7 @@ def alignment_probe(model, original, clip_processor, dino, dino_processor, datas
         k_dino = normalized_polynomial_kernel(dino_feat, 1.0 / dino_feat.shape[-1], 1.0)
         values.append(torch.mean((k_clip - k_dino).pow(2)).item())
         cosine.append(F.cosine_similarity(clip_feat, orig_feat, dim=-1).mean().item())
-    return {"target_kernel_mse": float(np.mean(values)), "text_compat_cosine": float(np.mean(cosine))}
+    return {"target_kernel_mse": float(np.mean(values)), "feature_preservation_cosine": float(np.mean(cosine))}
 
 
 def train(args):

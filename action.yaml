@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Reproduced the KUEA core claim on a scaled public CIFAR benchmark; validation passes and the reusable environment is packaged."
+notes: "Run a second KUEA alignment setting using unlabeled CIFAR-10 train images, merge it into scores.json, and validate for core_claim_plus."
