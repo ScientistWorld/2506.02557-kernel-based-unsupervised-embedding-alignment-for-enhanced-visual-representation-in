@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final audit passed after fixing run.sh to reproduce before scoring and updating scores.json to include all declared benefit and constraint metrics."
+notes: "Final verification passed: method-agnostic docs cleaned, generated job artifacts untracked, download URLs and validate.py checks pass."

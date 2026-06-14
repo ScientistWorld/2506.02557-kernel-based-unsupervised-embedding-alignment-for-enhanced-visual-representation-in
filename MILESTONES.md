@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-14 04:52] - core_claim_plus
+- Completed final verification of the gym structure, scoring files, download URLs, and train/test evaluator wiring.
+- Cleaned method-agnostic documentation so from-scratch agents do not receive solution-specific implementation details.
+- Removed generated job and trajectory artifacts from git tracking; root `README.md` and `manifest.json` remain filesystem-managed device files that could not be restored.
+
 ### [2026-06-14 04:46] - core_claim_plus
 - Ran a final packaging audit with parallel code-review agents and `python validate.py --compare`.
 - Fixed the default evaluator so `scoring/scores.json` includes balanced accuracy and majority-prediction constraint metrics for every completed experiment.

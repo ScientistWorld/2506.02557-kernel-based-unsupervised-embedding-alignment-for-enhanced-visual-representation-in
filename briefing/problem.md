@@ -2,7 +2,7 @@
 
 ## Research Question
 
-Can an existing vision-language image encoder be adapted with unlabeled images so that its visual representations become stronger for visual recognition while preserving compatibility with the original text encoder?
+Can an existing vision-language image encoder be adapted with unlabeled images so that its visual representations become stronger for recognition while preserving compatibility with the original text interface?
 
 The benchmark asks for image-only adaptation: no target task labels are used during adaptation, and zero-shot classification must still use the fixed text prompts and label names.
 
@@ -12,4 +12,4 @@ Vision-language models are useful because they support open-vocabulary recogniti
 
 ## Success Criteria
 
-A successful solution improves zero-shot image classification accuracy over the unadapted CLIP baseline and preserves the original image-text representation space closely enough that prompt-based recognition remains usable. The evaluation also checks an image-only alignment diagnostic so that improvements cannot come only from overfitting the classification labels.
+A successful solution improves zero-shot image classification accuracy over the unadapted baseline and preserves the original representation space closely enough that prompt-based recognition remains usable. The evaluation also checks representation-quality diagnostics so that improvements cannot come only from overfitting the classification labels.
