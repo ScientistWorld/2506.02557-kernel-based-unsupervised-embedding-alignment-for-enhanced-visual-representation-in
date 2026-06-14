@@ -26,4 +26,4 @@
 - Constraint metrics remained consistent with the paper's claim: teacher-kernel MSE decreased from 0.3192 to 0.2550 and text compatibility cosine stayed high at 0.9983.
 
 ## Stop Justification
-- Stopped at `core_claim_plus`: the reusable environment is packaged, validated, and demonstrates KUEA's central benefit and constraints on a public scaled benchmark. Remaining paper results require larger ImageNet-scale training and additional downstream task infrastructure.
+- Completed at milestone `core_claim_plus`.

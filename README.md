@@ -1,26 +1,129 @@
+# Overview
+
+- **Paper ID:** 2506.02557
+- **Title:** Kernel-based Unsupervised Embedding Alignment for Enhanced Visual Representation in Vision-language Models
+- **Domain:** Vision-language representation learning
+- **TL;DR:** KUEA fine-tunes CLIP's image encoder on unlabeled images by aligning its pairwise embedding kernel to DINOv2 while keeping it close to the original CLIP feature space.
+
+## Short Summary
+
+The paper addresses the gap between CLIP's useful image-text alignment and stronger vision-only representations. Its method adapts the CLIP image encoder without labels by matching a normalized polynomial kernel over image embeddings to a DINOv2 teacher kernel, while a preservation term keeps adapted features compatible with CLIP text features. The paper reports improved zero-shot classification on CIFAR and ImageNet with small or positive changes to vision-language performance.
+
+## Key Results
+
+- On ViT-B-16, CIFAR-100 zero-shot accuracy improves from 65.61 to 67.38 in the paper.
+- CIFAR-10 zero-shot accuracy improves from 89.98 to 91.13.
+- ImageNet top-1 accuracy is preserved or slightly improved, from 67.72 to 67.84.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can an existing vision-language image encoder be adapted with unlabeled images so that its visual representations become stronger for visual recognition while preserving compatibility with the original text encoder?
+
+The benchmark asks for image-only adaptation: no target task labels are used during adaptation, and zero-shot classification must still use the fixed text prompts and label names.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Vision-language models are useful because they support open-vocabulary recognition through text prompts, but their visual features can lag behind vision-only foundation models. A good solution should improve visual representation quality without destroying the model's ability to compare images with text.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution improves zero-shot image classification accuracy over the unadapted CLIP baseline and preserves the original image-text representation space closely enough that prompt-based recognition remains usable. The evaluation also checks an image-only alignment diagnostic so that improvements cannot come only from overfitting the classification labels.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper proposes Kernel-based Unsupervised Embedding Alignment (KUEA), an image-only fine-tuning method for improving CLIP visual representations by matching their pairwise structure to a stronger vision-only encoder while regularizing the adapted features to stay close to the original CLIP space.
+
+## Approach
+
+For a batch of unlabeled images, the method computes image embeddings from the trainable CLIP image encoder, frozen embeddings from the original CLIP image encoder, and frozen embeddings from a DINOv2 teacher. It builds normalized polynomial kernel matrices over the CLIP and DINOv2 embeddings, then minimizes the squared difference between those kernel matrices. A feature-preservation penalty minimizes the squared distance between adapted and original CLIP image embeddings.
+
+The main objective is:
+
+`w * ||K_clip(adapted images) - K_teacher(images)||^2 + ||f_adapted(images) - f_original(images)||^2`
+
+The paper uses a degree-3 polynomial kernel. The DINOv2 kernel uses `gamma = 1 / embedding_dim` and `coef0 = 1`; the CLIP kernel's `gamma` and `coef0` are trainable. The text encoder remains fixed.
+
+## Main Claims
+
+The primary claim is that image-only kernel alignment improves zero-shot visual recognition while preserving CLIP's vision-language compatibility. Secondary claims include gains on robustness and retrieval benchmarks, compatibility with vision-language QA backbones, and positive ablations for the kernel-alignment term.
+
+---
+
+# Evaluation
+
+## Metrics
+
+- `cifar100_accuracy`: zero-shot top-1 accuracy on CIFAR-100, reported as a percentage. Higher is better and this is the primary metric.
+- `cifar10_accuracy`: zero-shot top-1 accuracy on CIFAR-10, reported as a percentage. Higher is better.
+- `target_kernel_mse`: mean squared mismatch between pairwise image similarities from the adapted model and a fixed vision-teacher target on held-out adaptation images. Lower is better.
+- `text_compat_cosine`: mean cosine similarity between adapted and original image features on held-out adaptation images. Higher is better.
+
+## Baselines and Targets
+
+The reference baseline is the unadapted CLIP image/text model evaluated with the same prompt template, `This is a photo of a {class}`. The paper reports for ViT-B-16 CLIP: 89.98% on CIFAR-10, 65.61% on CIFAR-100, and 67.72% on ImageNet. The proposed adapted model reports 91.13% on CIFAR-10, 67.38% on CIFAR-100, and 67.84% on ImageNet.
+
+This reproduction uses CIFAR train/test data as a scaled public environment while keeping the same zero-shot classification style. Scores should be compared primarily by the gap between the adapted model and the local CLIP baseline.
+
+## Evaluation Protocol
+
+Methods write JSONL prediction files under an output directory:
+
+- `predictions/baseline_cifar10.jsonl`
+- `predictions/baseline_cifar100.jsonl`
+- `predictions/kuea_aligned_cifar10.jsonl`
+- `predictions/kuea_aligned_cifar100.jsonl`
+
+Each row contains `label` and `prediction` integer fields. Optional scalar diagnostics are written to `metrics.json`. Run `scripts/evaluate.sh <output_dir>` to produce `scoring/scores.json`. The evaluator is method-agnostic and only reads these artifacts.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 16m | **GPU**: 0.2h
+- **Jobs**: 3 total (2 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-14 03:40] - none
+- Read the paper and identified KUEA's kernel-alignment objective, fixed text encoder, DINOv2 teacher, polynomial kernel, and feature-preservation regularizer.
+- Cloned the authors' public repository into `method/KUEA` for reference and implemented a compact, offline-compatible reproduction in `method/kuea_repro`.
+- Prepared CIFAR-based scaled evaluation, method-agnostic evaluator, baseline wrapper, container setup, and run scripts.
+- No submitted compute job has completed yet, so no milestone above `none` is claimed.
+
+### [2026-06-14 03:50] - none
+- First GPU job completed all 400 KUEA training steps and logged decreasing preservation loss.
+- The job failed before aligned evaluation because `save_pretrained` attempted safetensors serialization of a non-contiguous CLIP projection tensor.
+- Patched checkpoint saving to use PyTorch serialization and kept the same training/evaluation protocol for resubmission.
+
+### [2026-06-14 03:58] - core_claim
+- Second GPU job completed KUEA training, checkpointing, aligned prediction, evaluation, and `validate.py --compare`.
+- On the scaled CIFAR benchmark, KUEA improved CIFAR-10 zero-shot accuracy from 90.70 to 91.15 and CIFAR-100 from 63.35 to 63.65.
+- Constraint metrics also moved in the desired direction: teacher-kernel MSE decreased from 0.3192 to 0.2820 while text compatibility cosine stayed high at 0.9982.
+
+### [2026-06-14 04:03] - core_claim_plus
+- Larger GPU job completed 800 KUEA steps using all 50,000 CIFAR-100 train images as unlabeled adaptation data and full CIFAR-10/100 test evaluation.
+- KUEA improved full-test zero-shot accuracy from 88.97 to 89.15 on CIFAR-10 and from 63.10 to 63.36 on CIFAR-100.
+- Constraint metrics remained consistent with the paper's claim: teacher-kernel MSE decreased from 0.3192 to 0.2550 and text compatibility cosine stayed high at 0.9983.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim_plus`.
