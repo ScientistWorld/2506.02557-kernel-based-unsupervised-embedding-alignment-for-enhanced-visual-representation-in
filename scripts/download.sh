@@ -1,6 +1,6 @@
 #!/bin/bash
-# Estimated total download size: ~1.3 GB.
-# Estimated disk usage after extraction: ~1.5 GB.
+# Estimated total download size: ~2.1 GB.
+# Estimated disk usage after extraction: ~2.2 GB.
 
 set -e
 cd "$(dirname "$0")/.."

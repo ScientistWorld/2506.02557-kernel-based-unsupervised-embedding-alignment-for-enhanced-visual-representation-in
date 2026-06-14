@@ -6,6 +6,8 @@ The paper has been analyzed and the authors' released code is included in `metho
 
 The evaluation path is method-agnostic. Methods write prediction JSONL files and optional scalar diagnostics; `scripts/evaluate.sh` reads those artifacts through `eval/evaluate_outputs.py` and writes `scoring/scores.json`.
 
+Continuation audit on 2026-06-14 confirmed the implementation is not a surrogate, the evaluator does not import from `method/`, and both completed score entries come from prediction artifacts produced by the method jobs. `scripts/run.sh` now calls `scripts/reproduce.sh` so a fresh submitted job reruns both scaled experiments end-to-end.
+
 ## Results
 
 The completed compute jobs ran the scaled KUEA reproduction and wrote `scoring/scores.json`.
@@ -29,7 +31,7 @@ Reference paper results for ViT-B-16:
 
 ## Remaining
 
-Higher milestones would require reproducing more of the paper's experiment matrix, especially ImageNet-1K, robustness benchmarks, retrieval, probing, and VLM downstream evaluations. The current environment is intentionally scoped to public, self-contained CIFAR benchmarks for reusable optimization.
+Higher milestones would require reproducing more of the paper's experiment matrix, especially ImageNet-1K, out-of-distribution and fine-grained perception benchmarks, retrieval, probing, and VLM downstream evaluations. The current environment is intentionally scoped to public, self-contained CIFAR benchmarks for reusable optimization.
 
 ## Issues
 

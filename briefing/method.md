@@ -16,4 +16,4 @@ The paper uses a degree-3 polynomial kernel. The DINOv2 kernel uses `gamma = 1 /
 
 ## Main Claims
 
-The primary claim is that image-only kernel alignment improves zero-shot visual recognition while preserving CLIP's vision-language compatibility. Secondary claims include gains on robustness and retrieval benchmarks, compatibility with vision-language QA backbones, and positive ablations for the kernel-alignment term.
+The primary claim is that image-only kernel alignment improves zero-shot visual recognition while preserving CLIP's vision-language compatibility. Secondary claims include gains on out-of-distribution visual benchmarks, retrieval benchmarks, compatibility with vision-language QA backbones, and positive ablations for the kernel-alignment term.
