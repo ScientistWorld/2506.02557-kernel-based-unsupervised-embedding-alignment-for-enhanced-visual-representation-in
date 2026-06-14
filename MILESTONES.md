@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-14 04:46] - core_claim_plus
+- Ran a final packaging audit with parallel code-review agents and `python validate.py --compare`.
+- Fixed the default evaluator so `scoring/scores.json` includes balanced accuracy and majority-prediction constraint metrics for every completed experiment.
+- Fixed `scripts/run.sh` to regenerate method outputs with `scripts/reproduce.sh` before running train/test scoring views.
+
 ### [2026-06-14 04:23] - core_claim_plus
 - Continued from a reset to `core_claim` and audited the existing implementation, evaluator, scripts, scores, and environment.
 - Confirmed the method is a real KUEA implementation rather than a surrogate, and `python validate.py --compare` passes on the two completed scaled CIFAR experiments.

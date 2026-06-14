@@ -8,6 +8,8 @@ The evaluation path is method-agnostic. Methods write prediction JSONL files and
 
 Continuation audit on 2026-06-14 confirmed the implementation is not a surrogate, the evaluator does not import from `method/`, and both completed score entries come from prediction artifacts produced by the method jobs. `scripts/run.sh` now calls `scripts/reproduce.sh` so a fresh submitted job reruns both scaled experiments end-to-end.
 
+Final audit on 2026-06-14 04:46 UTC tightened the reusable scorer: the default `scoring/scores.json` now includes the balanced-accuracy and majority-prediction-rate constraint metrics declared in `scoring/reference.json`, not only the headline accuracies and alignment diagnostics. `python validate.py --compare` passes after this repair.
+
 ## Results
 
 The completed compute jobs ran the scaled KUEA reproduction and wrote `scoring/scores.json`.
@@ -16,11 +18,13 @@ Primary scaled CIFAR reproduction, 800 steps with all 50,000 CIFAR-100 train ima
 
 - CLIP baseline: CIFAR-10 88.97, CIFAR-100 63.10, teacher-kernel MSE 0.3192, feature-preservation cosine 1.0000.
 - KUEA aligned: CIFAR-10 89.15, CIFAR-100 63.36, teacher-kernel MSE 0.2550, feature-preservation cosine 0.9983.
+- Full-split constraint checks: CIFAR-100 balanced accuracy improves from 63.10 to 63.36 and majority-prediction rate decreases from 2.91 to 2.86.
 
 Additional adaptation setting, 800 steps with all 50,000 CIFAR-10 train images and full CIFAR-10/100 test sets:
 
 - CLIP baseline: CIFAR-10 88.97, CIFAR-100 63.10, teacher-kernel MSE 0.3086, feature-preservation cosine 1.0000.
 - KUEA aligned: CIFAR-10 88.85, CIFAR-100 63.29, teacher-kernel MSE 0.2444, feature-preservation cosine 0.9985.
+- Full-split constraint checks: CIFAR-100 balanced accuracy improves from 63.10 to 63.29 and majority-prediction rate decreases from 2.91 to 2.87.
 
 This supports `core_claim_plus`: the paper's actual kernel-alignment procedure improves the primary CIFAR-100 zero-shot metric in two adaptation settings while reducing teacher-kernel mismatch and preserving the original CLIP image-feature space. The CIFAR-10 metric is mixed in the second setting, with a small decrease, so the result should not be read as a uniform gain on every downstream dataset.
 

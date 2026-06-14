@@ -1,6 +1,5 @@
-# Final design handoff.
 action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Packaging audit passed: download.sh fetches CIFAR-10, CIFAR-100, CLIP, and DINOv2 from public sources and paths line up with the method."
+notes: "Final audit passed after fixing run.sh to reproduce before scoring and updating scores.json to include all declared benefit and constraint metrics."
