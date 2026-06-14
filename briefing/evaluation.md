@@ -20,4 +20,6 @@ Methods write JSONL prediction files under an output directory:
 - `predictions/*cifar10*.jsonl`
 - `predictions/*cifar100*.jsonl`
 
-Each row contains `label` and `prediction` integer fields. Include a `method` field to control the method key in `scores.json`; otherwise the evaluator infers it from the filename. Optional scalar diagnostics are written to `metrics.json` under the same method keys. Run `scripts/evaluate.sh <output_dir> <experiment_name>` to produce `scoring/scores.json`. The evaluator is method-agnostic and only reads these artifacts.
+Each row contains `label` and `prediction` integer fields. Include a `method` field to control the method key in `scores.json`; otherwise the evaluator infers it from the filename.
+
+To receive representation-diagnostic scores, also write a compatible image-encoder checkpoint under `checkpoints/<method>/`, or under the established reproduced-method checkpoint path. The evaluator computes these diagnostics from checkpoint artifacts and fixed probe data; method-written scalar summaries are ignored for scoring. Run `scripts/evaluate.sh <output_dir> <experiment_name>` to produce `scoring/scores.json`. The evaluator is method-agnostic and only reads submitted artifacts.

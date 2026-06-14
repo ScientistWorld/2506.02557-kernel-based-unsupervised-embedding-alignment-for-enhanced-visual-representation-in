@@ -1,5 +1,5 @@
-action: submit
-gpus: 1
-test: true
+action: done
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Regenerate scores with evaluator-computed kernel and feature-preservation diagnostics instead of method-reported scalar metrics."
+notes: "Final verification passed; workspace is ready as a core_claim_plus research gym."

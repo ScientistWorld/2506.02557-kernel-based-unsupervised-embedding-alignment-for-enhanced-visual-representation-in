@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-14 05:02] - core_claim_plus
+- Completed final verification after evaluator hardening.
+- Confirmed validation passes, download URLs resolve, train/test scoring is wired correctly, and method-agnostic evaluation documentation matches the current artifact contract.
+- Left milestone at `core_claim_plus`.
+
 ### [2026-06-14 04:59] - core_claim_plus
 - Reworked evaluation diagnostics so `target_kernel_mse` and `feature_preservation_cosine` are computed inside `eval/` from model checkpoint artifacts and probe data, not copied from method-written summaries.
 - Prepared a GPU test evaluation job to regenerate score files and re-run `python validate.py --compare` with the stronger evaluator.

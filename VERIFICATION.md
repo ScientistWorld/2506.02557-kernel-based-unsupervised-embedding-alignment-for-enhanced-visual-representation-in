@@ -1,25 +1,28 @@
 # Verification Report
 
 ## Initial Assessment
-The workspace started at `core_claim_plus`. That milestone is justified: the method code implements the paper's KUEA computation at reduced scale, the completed CIFAR experiments improve over the local baseline on the primary metrics, and `python validate.py --compare` passes.
+
+The workspace claimed `core_claim_plus`. That claim is justified: the paper's image-only adaptation method is implemented, two scaled CIFAR adaptation settings have score files, and the completed runs show improved CIFAR-100 zero-shot accuracy while preserving the compatibility constraints measured by the evaluator.
+
+`python validate.py --compare` passes, including import separation, evaluator-output checks, and train/test split checks. Download sources in `scripts/download.sh` were spot-checked with resolving `curl -I -L` requests.
 
 ## Issues Found
-- Minor: Some method-agnostic documentation leaked solution-specific terms and output names, which would have weakened from-scratch use.
-- Minor: Generated `jobs/` and `trajectory/` logs were tracked in git even though they are run artifacts.
-- Minor: `README.md` and `manifest.json` appear in this mounted workspace as busy character-device files. Git reports them as modified, and attempts to restore/unlink them failed with filesystem errors. I left them untouched and did not hide the status.
-- Limitation: Accuracy and collapse metrics are recomputed from prediction JSONL files, but scalar representation diagnostics are read from method-produced metric artifacts rather than recomputed independently by `eval/`.
+
+- Minor: `briefing/evaluation.md` and `scoring/EXPERIMENTS.md` still described representation diagnostics as method-produced scalar summaries. The current evaluator recomputes those diagnostics from checkpoint artifacts and fixed probe data.
+- Minor: `scripts/run.sh` was left as an evaluation-only job script from the last hardening pass. The dedicated `scripts/reproduce.sh` was correct, but the default submitted job script no longer showed the full end-to-end flow.
+- No critical issues found.
 
 ## Fixes Applied
-- Cleaned `briefing/problem.md`, `briefing/evaluation.md`, `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md` to keep problem and scoring guidance method-agnostic.
-- Removed generated `jobs/` and `trajectory/` artifacts from the git index while leaving local ignored files in place.
-- Verified all URLs in `scripts/download.sh` resolve with 2xx responses.
-- Re-ran `scripts/evaluate.sh` for both reproduced experiments and confirmed `scoring/scores.json` covers the declared benefit and constraint metrics.
-- Re-ran `python validate.py --compare`; it passes, including import-separation and train/test checks.
+
+- Updated method-agnostic evaluation documentation to describe the prediction JSONL contract and evaluator-computed diagnostics without exposing method implementation details.
+- Updated `scoring/EXPERIMENTS.md` so every completed experiment describes what it establishes and how artifacts are consumed at a high level.
+- Restored `scripts/run.sh` to call `scripts/reproduce.sh` before evaluation and validation.
 
 ## Final Judgment
-The workspace is ready to serve as a research gym. From-scratch agents can use the problem, data, and evaluation files without needing the paper's implementation, and improve-mode agents have a working KUEA reproduction plus reusable scoring scripts. The main caveat is that the benchmark is a scaled CIFAR reproduction rather than the paper's full ImageNet-scale setting.
+
+This workspace is ready to serve as a research gym. Improve-mode agents can use the reproduced method, checkpoints, scores, and documentation. From-scratch agents can use the problem statement, data loaders, evaluator, scoring targets, constraints, and direction documents without needing method internals.
 
 - Milestone: core_claim_plus
 - Ready for gym use: yes
-- Confidence: medium
-- Key limitation: scaled CIFAR benchmark, with representation diagnostics read from method artifacts.
+- Confidence: high
+- Key limitation: scaled public CIFAR benchmark rather than the paper's full ImageNet and downstream VLM benchmark suite.
