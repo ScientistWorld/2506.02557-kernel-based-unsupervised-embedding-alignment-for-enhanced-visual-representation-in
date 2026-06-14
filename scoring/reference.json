@@ -5,12 +5,16 @@
       "weight": 0.5,
       "primary_metric": "cifar100_accuracy",
       "metrics": {
-        "cifar10_accuracy": {"higher_is_better": true, "coefficient": 0.6},
+        "cifar10_accuracy": {"higher_is_better": true, "coefficient": 0.6, "description": "Zero-shot CIFAR-10 top-1 accuracy on the scored split."},
         "cifar10_balanced_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "Unweighted mean of CIFAR-10 per-class recall on the scored split, included to catch class-specific shortcutting."},
-        "cifar100_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "cifar10_majority_prediction_rate": {"higher_is_better": false, "coefficient": -0.15, "description": "Share of CIFAR-10 scored examples assigned to the single most common predicted class, penalizing collapse to frequent visible predictions."},
+        "cifar10_prediction_entropy": {"higher_is_better": true, "coefficient": 0.15, "description": "Normalized entropy of CIFAR-10 predicted labels on the scored split, rewarding broad class usage alongside accuracy."},
+        "cifar100_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Zero-shot CIFAR-100 top-1 accuracy on the scored split and the headline benefit metric."},
         "cifar100_balanced_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Unweighted mean of CIFAR-100 per-class recall on the scored split, included to reward broad zero-shot recognition rather than gains on a few classes."},
-        "target_kernel_mse": {"higher_is_better": false, "coefficient": -0.5},
-        "feature_preservation_cosine": {"higher_is_better": true, "coefficient": 0.5}
+        "cifar100_majority_prediction_rate": {"higher_is_better": false, "coefficient": -0.2, "description": "Share of CIFAR-100 scored examples assigned to the single most common predicted class, penalizing shortcut methods that concentrate predictions."},
+        "cifar100_prediction_entropy": {"higher_is_better": true, "coefficient": 0.2, "description": "Normalized entropy of CIFAR-100 predicted labels on the scored split, rewarding broad class usage alongside accuracy."},
+        "target_kernel_mse": {"higher_is_better": false, "coefficient": -0.5, "description": "Method-level alignment probe measuring mean squared error between adapted CLIP and DINOv2 target kernels."},
+        "feature_preservation_cosine": {"higher_is_better": true, "coefficient": 0.5, "description": "Method-level preservation probe measuring cosine similarity between adapted and original CLIP image features."}
       },
       "results": {
         "clip_baseline": {
@@ -30,12 +34,16 @@
       "weight": 0.5,
       "primary_metric": "cifar100_accuracy",
       "metrics": {
-        "cifar10_accuracy": {"higher_is_better": true, "coefficient": 0.6},
+        "cifar10_accuracy": {"higher_is_better": true, "coefficient": 0.6, "description": "Zero-shot CIFAR-10 top-1 accuracy on the scored split."},
         "cifar10_balanced_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "Unweighted mean of CIFAR-10 per-class recall on the scored split, included to catch class-specific shortcutting."},
-        "cifar100_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "cifar10_majority_prediction_rate": {"higher_is_better": false, "coefficient": -0.15, "description": "Share of CIFAR-10 scored examples assigned to the single most common predicted class, penalizing collapse to frequent visible predictions."},
+        "cifar10_prediction_entropy": {"higher_is_better": true, "coefficient": 0.15, "description": "Normalized entropy of CIFAR-10 predicted labels on the scored split, rewarding broad class usage alongside accuracy."},
+        "cifar100_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Zero-shot CIFAR-100 top-1 accuracy on the scored split and the headline benefit metric."},
         "cifar100_balanced_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Unweighted mean of CIFAR-100 per-class recall on the scored split, included to reward broad zero-shot recognition rather than gains on a few classes."},
-        "target_kernel_mse": {"higher_is_better": false, "coefficient": -0.5},
-        "feature_preservation_cosine": {"higher_is_better": true, "coefficient": 0.5}
+        "cifar100_majority_prediction_rate": {"higher_is_better": false, "coefficient": -0.2, "description": "Share of CIFAR-100 scored examples assigned to the single most common predicted class, penalizing shortcut methods that concentrate predictions."},
+        "cifar100_prediction_entropy": {"higher_is_better": true, "coefficient": 0.2, "description": "Normalized entropy of CIFAR-100 predicted labels on the scored split, rewarding broad class usage alongside accuracy."},
+        "target_kernel_mse": {"higher_is_better": false, "coefficient": -0.5, "description": "Method-level alignment probe measuring mean squared error between adapted CLIP and DINOv2 target kernels."},
+        "feature_preservation_cosine": {"higher_is_better": true, "coefficient": 0.5, "description": "Method-level preservation probe measuring cosine similarity between adapted and original CLIP image features."}
       },
       "results": {
         "clip_baseline": {

@@ -1,6 +1,7 @@
 import argparse
 import hashlib
 import json
+import math
 from collections import defaultdict
 from pathlib import Path
 
@@ -24,7 +25,16 @@ def in_train_slice(dataset, row_index):
 
 
 def collect_prediction_results(pred_dir):
-    grouped = defaultdict(lambda: defaultdict(lambda: {"correct": 0, "total": 0, "classes": defaultdict(lambda: {"correct": 0, "total": 0})}))
+    grouped = defaultdict(
+        lambda: defaultdict(
+            lambda: {
+                "correct": 0,
+                "total": 0,
+                "classes": defaultdict(lambda: {"correct": 0, "total": 0}),
+                "predictions": defaultdict(int),
+            }
+        )
+    )
     for path in sorted(pred_dir.glob("*.jsonl")):
         dataset = infer_dataset(path)
         if dataset is None:
@@ -41,6 +51,7 @@ def collect_prediction_results(pred_dir):
                 grouped[method][dataset]["total"] += 1
                 grouped[method][dataset]["classes"][label]["correct"] += correct
                 grouped[method][dataset]["classes"][label]["total"] += 1
+                grouped[method][dataset]["predictions"][row["prediction"]] += 1
 
     results = {}
     for method, per_dataset in grouped.items():
@@ -55,6 +66,12 @@ def collect_prediction_results(pred_dir):
             ]
             if recalls:
                 results[method][f"{dataset}_balanced_accuracy"] = 100.0 * sum(recalls) / len(recalls)
+            if counts["predictions"]:
+                majority = max(counts["predictions"].values()) / total
+                entropy = -sum((count / total) * math.log(count / total) for count in counts["predictions"].values())
+                max_entropy = math.log(max(len(counts["classes"]), 2))
+                results[method][f"{dataset}_majority_prediction_rate"] = 100.0 * majority
+                results[method][f"{dataset}_prediction_entropy"] = entropy / max_entropy
     return results
 
 
