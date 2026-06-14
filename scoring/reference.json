@@ -6,7 +6,9 @@
       "primary_metric": "cifar100_accuracy",
       "metrics": {
         "cifar10_accuracy": {"higher_is_better": true, "coefficient": 0.6},
+        "cifar10_balanced_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "Unweighted mean of CIFAR-10 per-class recall on the scored split, included to catch class-specific shortcutting."},
         "cifar100_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "cifar100_balanced_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Unweighted mean of CIFAR-100 per-class recall on the scored split, included to reward broad zero-shot recognition rather than gains on a few classes."},
         "target_kernel_mse": {"higher_is_better": false, "coefficient": -0.5},
         "feature_preservation_cosine": {"higher_is_better": true, "coefficient": 0.5}
       },
@@ -29,7 +31,9 @@
       "primary_metric": "cifar100_accuracy",
       "metrics": {
         "cifar10_accuracy": {"higher_is_better": true, "coefficient": 0.6},
+        "cifar10_balanced_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "Unweighted mean of CIFAR-10 per-class recall on the scored split, included to catch class-specific shortcutting."},
         "cifar100_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "cifar100_balanced_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Unweighted mean of CIFAR-100 per-class recall on the scored split, included to reward broad zero-shot recognition rather than gains on a few classes."},
         "target_kernel_mse": {"higher_is_better": false, "coefficient": -0.5},
         "feature_preservation_cosine": {"higher_is_better": true, "coefficient": 0.5}
       },
