@@ -3,4 +3,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "CPU post-hoc split scoring: run evaluate_train.sh and evaluate_test.sh over both KUEA CIFAR output directories; populate scores_train/test."
+notes: "CPU post-hoc split scoring rerun after dropping saturated entropy metrics; rewrite scores_train/test for both KUEA CIFAR experiments."

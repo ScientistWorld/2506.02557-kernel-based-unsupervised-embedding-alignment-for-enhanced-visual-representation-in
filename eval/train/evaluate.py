@@ -1,7 +1,6 @@
 import argparse
 import hashlib
 import json
-import math
 from collections import defaultdict
 from pathlib import Path
 
@@ -68,10 +67,7 @@ def collect_prediction_results(pred_dir):
                 results[method][f"{dataset}_balanced_accuracy"] = 100.0 * sum(recalls) / len(recalls)
             if counts["predictions"]:
                 majority = max(counts["predictions"].values()) / total
-                entropy = -sum((count / total) * math.log(count / total) for count in counts["predictions"].values())
-                max_entropy = math.log(max(len(counts["classes"]), 2))
                 results[method][f"{dataset}_majority_prediction_rate"] = 100.0 * majority
-                results[method][f"{dataset}_prediction_entropy"] = entropy / max_entropy
     return results
 
 
