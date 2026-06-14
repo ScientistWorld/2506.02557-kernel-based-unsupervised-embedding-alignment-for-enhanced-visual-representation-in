@@ -8,7 +8,14 @@ The evaluation path is method-agnostic. Methods write prediction JSONL files and
 
 ## Results
 
-The first compute job completed 400 KUEA training steps but failed before aligned evaluation and scoring due to a checkpoint serialization error. No valid `scoring/scores.json` has been produced yet.
+The second compute job completed the scaled KUEA reproduction and wrote `scoring/scores.json`.
+
+Scaled CIFAR reproduction:
+
+- CLIP baseline: CIFAR-10 90.70, CIFAR-100 63.35, teacher-kernel MSE 0.3192, text compatibility cosine 1.0000.
+- KUEA aligned: CIFAR-10 91.15, CIFAR-100 63.65, teacher-kernel MSE 0.2820, text compatibility cosine 0.9982.
+
+This supports the core claim on the scaled public benchmark: zero-shot recognition improves while alignment to the vision teacher improves and CLIP feature compatibility remains high.
 
 Reference paper results for ViT-B-16:
 
@@ -17,7 +24,7 @@ Reference paper results for ViT-B-16:
 
 ## Remaining
 
-Run the first GPU job to verify the environment and produce `scoring/scores.json`. If the method runs successfully but does not improve over baseline, inspect the alignment diagnostics, increase steps/data scale, and resubmit.
+Run a larger follow-up job with all CIFAR-100 train images, full CIFAR test splits, and more optimization steps to strengthen the result beyond the minimum.
 
 ## Issues
 

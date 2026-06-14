@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -14,6 +14,11 @@
 - First GPU job completed all 400 KUEA training steps and logged decreasing preservation loss.
 - The job failed before aligned evaluation because `save_pretrained` attempted safetensors serialization of a non-contiguous CLIP projection tensor.
 - Patched checkpoint saving to use PyTorch serialization and kept the same training/evaluation protocol for resubmission.
+
+### [2026-06-14 03:58] - core_claim
+- Second GPU job completed KUEA training, checkpointing, aligned prediction, evaluation, and `validate.py --compare`.
+- On the scaled CIFAR benchmark, KUEA improved CIFAR-10 zero-shot accuracy from 90.70 to 91.15 and CIFAR-100 from 63.35 to 63.65.
+- Constraint metrics also moved in the desired direction: teacher-kernel MSE decreased from 0.3192 to 0.2820 while text compatibility cosine stayed high at 0.9982.
 
 ## Stop Justification
 - Not stopped.

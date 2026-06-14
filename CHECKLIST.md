@@ -9,7 +9,7 @@
 ## Scoring
 - [x] `scoring/reference.json` - paper's reported numbers
 - [x] Workspace validated via `python validate.py`
-- [ ] `scoring/scores.json` - reproduced numbers
+- [x] `scoring/scores.json` - reproduced numbers
 - [x] `scoring/EXPERIMENTS.md`
 - [x] `scoring/TARGETS.md`
 - [x] `scoring/CONSTRAINTS.md`
@@ -34,8 +34,8 @@
 - [x] Pretrained models downloaded locally
 
 ## Milestones
-- [ ] `method_runs` - executes end-to-end without errors
-- [ ] `core_claim` - minimum experiment supports central claim
+- [x] `method_runs` - executes end-to-end without errors
+- [x] `core_claim` - minimum experiment supports central claim
 - [ ] `core_claim_plus` - additional settings
 - [ ] `secondary_claims`
 - [ ] `majority`
