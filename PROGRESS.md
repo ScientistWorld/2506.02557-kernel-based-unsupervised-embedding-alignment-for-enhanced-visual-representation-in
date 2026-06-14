@@ -8,7 +8,7 @@ The evaluation path is method-agnostic. Methods write prediction JSONL files and
 
 ## Results
 
-No compute job has completed yet. The first submitted job is intended to train and evaluate the scaled KUEA reproduction on CIFAR.
+The first compute job completed 400 KUEA training steps but failed before aligned evaluation and scoring due to a checkpoint serialization error. No valid `scoring/scores.json` has been produced yet.
 
 Reference paper results for ViT-B-16:
 
@@ -22,6 +22,8 @@ Run the first GPU job to verify the environment and produce `scoring/scores.json
 ## Issues
 
 The original ImageNet training protocol is too large for an initial reproducible smoke test and ImageNet is not self-contained for a fresh public download. The first environment uses CIFAR-100 train images as the unlabeled adaptation set and evaluates on CIFAR-10/100.
+
+The first GPU job failed at checkpoint saving: Transformers' safetensors path rejected a non-contiguous `visual_projection.weight`. The method had finished training, but aligned predictions were not written. The reproduction now saves the aligned CLIP checkpoint with PyTorch serialization.
 
 ## Deviations from Paper
 

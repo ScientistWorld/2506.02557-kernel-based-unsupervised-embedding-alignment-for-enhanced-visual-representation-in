@@ -161,7 +161,7 @@ def train(args):
 
     ckpt_dir = out_dir / "checkpoints"
     ckpt_dir.mkdir(exist_ok=True)
-    clip.save_pretrained(ckpt_dir / "aligned_clip")
+    clip.save_pretrained(ckpt_dir / "aligned_clip", safe_serialization=False)
     clip_processor.save_pretrained(ckpt_dir / "aligned_clip")
 
     aligned10 = predict_dataset(clip.eval(), clip_processor, test10, pred_dir / "kuea_aligned_cifar10.jsonl", args.eval_batch_size, device, "kuea_aligned")
