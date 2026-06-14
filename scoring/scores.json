@@ -4,13 +4,21 @@
       "results": {
         "clip_baseline": {
           "cifar10_accuracy": 88.97,
+          "cifar10_balanced_accuracy": 88.97,
+          "cifar10_majority_prediction_rate": 11.690000000000001,
           "cifar100_accuracy": 63.1,
+          "cifar100_balanced_accuracy": 63.1,
+          "cifar100_majority_prediction_rate": 2.91,
           "feature_preservation_cosine": 1.0,
           "target_kernel_mse": 0.3191637955605984
         },
         "kuea_aligned": {
           "cifar10_accuracy": 89.15,
+          "cifar10_balanced_accuracy": 89.14999999999999,
+          "cifar10_majority_prediction_rate": 11.709999999999999,
           "cifar100_accuracy": 63.36,
+          "cifar100_balanced_accuracy": 63.36,
+          "cifar100_majority_prediction_rate": 2.86,
           "feature_preservation_cosine": 0.9983443170785904,
           "target_kernel_mse": 0.25495373643934727
         }
@@ -20,13 +28,21 @@
       "results": {
         "clip_baseline": {
           "cifar10_accuracy": 88.97,
+          "cifar10_balanced_accuracy": 88.97,
+          "cifar10_majority_prediction_rate": 11.690000000000001,
           "cifar100_accuracy": 63.1,
+          "cifar100_balanced_accuracy": 63.1,
+          "cifar100_majority_prediction_rate": 2.91,
           "feature_preservation_cosine": 1.0,
           "target_kernel_mse": 0.30858011543750763
         },
         "kuea_aligned": {
           "cifar10_accuracy": 88.85,
+          "cifar10_balanced_accuracy": 88.85,
+          "cifar10_majority_prediction_rate": 11.68,
           "cifar100_accuracy": 63.29,
+          "cifar100_balanced_accuracy": 63.29,
+          "cifar100_majority_prediction_rate": 2.87,
           "feature_preservation_cosine": 0.9985350146889687,
           "target_kernel_mse": 0.24438894540071487
         }

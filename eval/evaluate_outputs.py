@@ -25,7 +25,16 @@ def infer_dataset(path):
 
 
 def collect_prediction_results(pred_dir):
-    grouped = defaultdict(lambda: defaultdict(lambda: {"correct": 0, "total": 0}))
+    grouped = defaultdict(
+        lambda: defaultdict(
+            lambda: {
+                "correct": 0,
+                "total": 0,
+                "classes": defaultdict(lambda: {"correct": 0, "total": 0}),
+                "predictions": defaultdict(int),
+            }
+        )
+    )
     for path in sorted(pred_dir.glob("*.jsonl")):
         dataset = infer_dataset(path)
         if dataset is None:
@@ -34,8 +43,13 @@ def collect_prediction_results(pred_dir):
             for line in f:
                 row = json.loads(line)
                 method = row.get("method") or path.stem.rsplit(f"_{dataset}", 1)[0]
-                grouped[method][dataset]["correct"] += int(row["label"] == row["prediction"])
+                label = row["label"]
+                correct = int(label == row["prediction"])
+                grouped[method][dataset]["correct"] += correct
                 grouped[method][dataset]["total"] += 1
+                grouped[method][dataset]["classes"][label]["correct"] += correct
+                grouped[method][dataset]["classes"][label]["total"] += 1
+                grouped[method][dataset]["predictions"][row["prediction"]] += 1
 
     results = {}
     for method, per_dataset in grouped.items():
@@ -43,6 +57,16 @@ def collect_prediction_results(pred_dir):
         for dataset, counts in per_dataset.items():
             total = max(counts["total"], 1)
             results[method][f"{dataset}_accuracy"] = 100.0 * counts["correct"] / total
+            recalls = [
+                class_counts["correct"] / class_counts["total"]
+                for class_counts in counts["classes"].values()
+                if class_counts["total"] > 0
+            ]
+            if recalls:
+                results[method][f"{dataset}_balanced_accuracy"] = 100.0 * sum(recalls) / len(recalls)
+            if counts["predictions"]:
+                majority = max(counts["predictions"].values()) / total
+                results[method][f"{dataset}_majority_prediction_rate"] = 100.0 * majority
     return results
 
 
