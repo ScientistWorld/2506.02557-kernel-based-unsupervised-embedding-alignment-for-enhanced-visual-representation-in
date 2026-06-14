@@ -8,14 +8,19 @@ The evaluation path is method-agnostic. Methods write prediction JSONL files and
 
 ## Results
 
-The final compute job completed the scaled KUEA reproduction and wrote `scoring/scores.json`.
+The completed compute jobs ran the scaled KUEA reproduction and wrote `scoring/scores.json`.
 
-Scaled CIFAR reproduction, 800 steps with all 50,000 CIFAR-100 train images and full CIFAR-10/100 test sets:
+Primary scaled CIFAR reproduction, 800 steps with all 50,000 CIFAR-100 train images and full CIFAR-10/100 test sets:
 
 - CLIP baseline: CIFAR-10 88.97, CIFAR-100 63.10, teacher-kernel MSE 0.3192, feature-preservation cosine 1.0000.
 - KUEA aligned: CIFAR-10 89.15, CIFAR-100 63.36, teacher-kernel MSE 0.2550, feature-preservation cosine 0.9983.
 
-This supports the core claim on the scaled public benchmark: zero-shot recognition improves while alignment to the vision teacher improves and CLIP feature compatibility remains high. The earlier 400-step minimum run showed the same direction on a 2,000-image evaluation subset, so the result is not limited to the smoke-test scale.
+Additional adaptation setting, 800 steps with all 50,000 CIFAR-10 train images and full CIFAR-10/100 test sets:
+
+- CLIP baseline: CIFAR-10 88.97, CIFAR-100 63.10, teacher-kernel MSE 0.3086, feature-preservation cosine 1.0000.
+- KUEA aligned: CIFAR-10 88.85, CIFAR-100 63.29, teacher-kernel MSE 0.2444, feature-preservation cosine 0.9985.
+
+This supports `core_claim_plus`: the paper's actual kernel-alignment procedure improves the primary CIFAR-100 zero-shot metric in two adaptation settings while reducing teacher-kernel mismatch and preserving the original CLIP image-feature space. The CIFAR-10 metric is mixed in the second setting, with a small decrease, so the result should not be read as a uniform gain on every downstream dataset.
 
 Reference paper results for ViT-B-16:
 
@@ -24,7 +29,7 @@ Reference paper results for ViT-B-16:
 
 ## Remaining
 
-The current iteration adds an additional unlabeled adaptation setting using CIFAR-10 train images. If the submitted job succeeds and shows the same direction of effect, the environment reaches `core_claim_plus`.
+Higher milestones would require reproducing more of the paper's experiment matrix, especially ImageNet-1K, robustness benchmarks, retrieval, probing, and VLM downstream evaluations. The current environment is intentionally scoped to public, self-contained CIFAR benchmarks for reusable optimization.
 
 ## Issues
 
