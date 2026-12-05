@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 1
-test: false
+gpus: 0
+test: true
 milestone: core_claim_plus
-notes: "Canonical reference: scripts/run.sh end to end (KUEA, paper settings, seed 0) alone on the node, train/hidden-test scoring, validate; then store it as the audit anchor (per-image dumps) and regenerate redteam/final/summary.md."
+notes: "Bookkeeping: regenerate redteam/final/summary.md (seed group de-duplicated) and run validate.py; no training."
