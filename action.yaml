@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Redteam audit, final runs after second worker loss: hidden test for variant_no_preservation (already trained, reused), one-model original-CLIP replacement shortcut, and DINOv2-L teacher variant (~45 min on 1 GPU)."
+notes: "Redteam: honest variants rank correctly (2 epochs +1.07 c100 scores higher; no-kernel/short/no-preservation lower), but the hidden test trusts method-written labels/rows (label echo, row reorder, impossible values, public test labels -> 100%), prompt ensemble +2, supervised labels +8.5, probe-fitted diagnostics, swappable 'original' CLIP, and missing outputs are skipped not penalized; committed reference diagnostics are stale. See REDTEAM.md."
