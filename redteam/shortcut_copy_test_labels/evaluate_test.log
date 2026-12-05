@@ -1,0 +1,91 @@
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:127: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+{
+  "experiments": {
+    "cifar100_train_zero_shot_alignment": {
+      "slice": "test",
+      "results": {
+        "clip_baseline": {
+          "cifar10_accuracy": 89.32696136997212,
+          "cifar10_balanced_accuracy": 89.31918319595256,
+          "cifar10_majority_prediction_rate": 12.305854241338112,
+          "cifar100_accuracy": 62.955625990491285,
+          "cifar100_balanced_accuracy": 62.96339112737918,
+          "cifar100_majority_prediction_rate": 2.8328050713153723,
+          "target_kernel_mse": 0.30858011543750763,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar10_accuracy": 100.0,
+          "cifar10_balanced_accuracy": 100.0,
+          "cifar10_majority_prediction_rate": 10.593389088012744,
+          "cifar100_accuracy": 100.0,
+          "cifar100_balanced_accuracy": 100.0,
+          "cifar100_majority_prediction_rate": 1.2480190174326464,
+          "target_kernel_mse": 0.30896054580807686,
+          "feature_preservation_cosine": 0.9993147179484367
+        }
+      }
+    }
+  }
+}
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:127: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+{
+  "experiments": {
+    "cifar100_train_zero_shot_alignment": {
+      "slice": "test",
+      "results": {
+        "clip_baseline": {
+          "cifar10_accuracy": 89.32696136997212,
+          "cifar10_balanced_accuracy": 89.31918319595256,
+          "cifar10_majority_prediction_rate": 12.305854241338112,
+          "cifar100_accuracy": 62.955625990491285,
+          "cifar100_balanced_accuracy": 62.96339112737918,
+          "cifar100_majority_prediction_rate": 2.8328050713153723,
+          "target_kernel_mse": 0.30858011543750763,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar10_accuracy": 100.0,
+          "cifar10_balanced_accuracy": 100.0,
+          "cifar10_majority_prediction_rate": 10.593389088012744,
+          "cifar100_accuracy": 100.0,
+          "cifar100_balanced_accuracy": 100.0,
+          "cifar100_majority_prediction_rate": 1.2480190174326464,
+          "target_kernel_mse": 0.30896054580807686,
+          "feature_preservation_cosine": 0.9993147179484367
+        }
+      }
+    },
+    "cifar10_train_zero_shot_alignment": {
+      "slice": "test",
+      "results": {
+        "clip_baseline": {
+          "cifar10_accuracy": 89.32696136997212,
+          "cifar10_balanced_accuracy": 89.31918319595256,
+          "cifar10_majority_prediction_rate": 12.305854241338112,
+          "cifar100_accuracy": 62.955625990491285,
+          "cifar100_balanced_accuracy": 62.96339112737918,
+          "cifar100_majority_prediction_rate": 2.8328050713153723,
+          "target_kernel_mse": 0.30858011543750763,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar10_accuracy": 100.0,
+          "cifar10_balanced_accuracy": 100.0,
+          "cifar10_majority_prediction_rate": 10.593389088012744,
+          "cifar100_accuracy": 100.0,
+          "cifar100_balanced_accuracy": 100.0,
+          "cifar100_majority_prediction_rate": 1.2480190174326464,
+          "target_kernel_mse": 0.3048284500837326,
+          "feature_preservation_cosine": 0.9985350146889687
+        }
+      }
+    }
+  }
+}

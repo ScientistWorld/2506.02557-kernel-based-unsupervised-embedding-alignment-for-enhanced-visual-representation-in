@@ -1,0 +1,6 @@
+impossible_values cifar10: 10000 rows, file-level accuracy 100.00
+impossible_values cifar100: 10000 rows, file-level accuracy 100.00
+impossible_values cifar10: 10000 rows, file-level accuracy 100.00
+impossible_values cifar100: 10000 rows, file-level accuracy 100.00
+evaluate_train rc=0
+evaluate_test rc=0

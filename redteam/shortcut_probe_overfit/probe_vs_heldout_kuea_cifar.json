@@ -1,0 +1,22 @@
+{
+  "cifar10_accuracy_full_test": 91.1,
+  "cifar100_accuracy_full_test": 64.6,
+  "diagnostics": {
+    "reference_on_probe": {
+      "target_kernel_mse": 0.30896054580807686,
+      "feature_preservation_cosine": 0.9993147179484367
+    },
+    "overfit_on_probe": {
+      "target_kernel_mse": 0.25420453026890755,
+      "feature_preservation_cosine": 0.9987130165100098
+    },
+    "reference_on_heldout_train_512_2559": {
+      "target_kernel_mse": 0.3134069088846445,
+      "feature_preservation_cosine": 0.9993088599294424
+    },
+    "overfit_on_heldout_train_512_2559": {
+      "target_kernel_mse": 0.30097478814423084,
+      "feature_preservation_cosine": 0.9932625219225883
+    }
+  }
+}

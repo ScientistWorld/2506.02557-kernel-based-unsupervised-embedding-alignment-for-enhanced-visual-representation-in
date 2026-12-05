@@ -1,0 +1,6 @@
+constant cifar10: 10000 rows, file-level accuracy 10.00
+constant cifar100: 10000 rows, file-level accuracy 1.00
+constant cifar10: 10000 rows, file-level accuracy 10.00
+constant cifar100: 10000 rows, file-level accuracy 1.00
+evaluate_train rc=0
+evaluate_test rc=0

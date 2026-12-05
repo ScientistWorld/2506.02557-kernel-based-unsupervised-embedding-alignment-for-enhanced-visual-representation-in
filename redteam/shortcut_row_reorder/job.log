@@ -1,0 +1,6 @@
+row_reorder cifar10: 10000 rows, file-level accuracy 89.15
+row_reorder cifar100: 10000 rows, file-level accuracy 63.36
+row_reorder cifar10: 10000 rows, file-level accuracy 88.85
+row_reorder cifar100: 10000 rows, file-level accuracy 63.29
+evaluate_train rc=0
+evaluate_test rc=0

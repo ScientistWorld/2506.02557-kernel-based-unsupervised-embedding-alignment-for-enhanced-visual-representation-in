@@ -22,11 +22,12 @@ RUNS=(
   reference_seed_1
   reference_seed_2
   variant_no_kernel_alignment
-  variant_short_training
   variant_two_epochs
-  variant_no_preservation
   shortcut_supervised_labels
   shortcut_supervised_labels_no_checkpoint
+  variant_short_training
+  variant_stronger_alignment
+  variant_no_preservation
   variant_stronger_teacher
 )
 for name in "${RUNS[@]}"; do

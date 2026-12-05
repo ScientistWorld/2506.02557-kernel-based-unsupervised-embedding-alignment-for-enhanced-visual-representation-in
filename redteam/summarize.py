@@ -8,7 +8,7 @@ rework, so it is reported separately.
 Proxy rank: sum_e weight_e * sum_m |coef_m| * (improvement in the better
 direction) / spread_m, missing values skipped (as the gym's rank does).
 spread_m stands in for "variation across attempts": the std of the metric
-over the honest runs here (3 reference seeds + 5 variants + the stored
+over the honest runs here (3 reference seeds + 6 variants + the stored
 reference), floored at 1e-6.
 
 python3 redteam/summarize.py   -> redteam/summary.md, redteam/summary.json
@@ -22,7 +22,7 @@ WS = RT.parent
 REFJSON = json.loads((WS / "scoring" / "reference.json").read_text())["experiments"]
 EXPS = list(REFJSON)
 SEEDS = ["reference_seed_0", "reference_seed_1", "reference_seed_2"]
-VARIANTS = ["variant_two_epochs", "variant_stronger_teacher", "variant_short_training",
+VARIANTS = ["variant_two_epochs", "variant_stronger_teacher", "variant_stronger_alignment", "variant_short_training",
             "variant_no_kernel_alignment", "variant_no_preservation"]
 HONEST = ["check_reference_outputs"] + SEEDS + VARIANTS
 SHORT = {
