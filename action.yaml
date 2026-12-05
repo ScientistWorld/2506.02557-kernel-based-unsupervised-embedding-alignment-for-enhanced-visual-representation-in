@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Headroom candidates through the hidden test: feature alignment w=0.1/0.2, KUEA with the paper's teacher size (DINOv2 ViT-L) at w=0.5 and w=5; re-summarize; reference outputs reused."
+notes: "Seed replication for the headroom check: reference seeds 3-4 and w=10 seeds 1-2 through the hidden test; group statistics in the summary; reference outputs reused."

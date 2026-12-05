@@ -21,14 +21,16 @@ HERE = Path(__file__).resolve().parent
 WS = HERE.parents[1]
 REF_RUN = "reference_seed_0"
 REF_KEY = "kuea_aligned"
-HONEST = ["reference_seed_0", "reference_seed_1", "reference_seed_2", "variant_four_epochs", "variant_alignment_w1",
+HONEST = ["reference_seed_0", "reference_seed_1", "reference_seed_2", "reference_seed_3", "reference_seed_4",
+          "variant_alignment_w10_seed1", "variant_alignment_w10_seed2", "variant_four_epochs", "variant_alignment_w1",
           "variant_alignment_w5", "variant_alignment_w5_seed1", "variant_alignment_w5_seed2", "variant_alignment_w10",
           "variant_no_kernel_alignment", "variant_feature_alignment", "variant_short_training",
           "variant_feature_alignment_w0p1", "variant_feature_alignment_w0p2", "variant_teacher_dinov2_large",
           "variant_teacher_dinov2_large_w5"]
 SEED_GROUPS = {
-    "reference (w=0.5)": ["reference_seed_0", "reference_seed_1", "reference_seed_2"],
+    "reference (w=0.5)": ["reference_seed_0", "reference_seed_1", "reference_seed_2", "reference_seed_3", "reference_seed_4"],
     "w=5": ["variant_alignment_w5", "variant_alignment_w5_seed1", "variant_alignment_w5_seed2"],
+    "w=10": ["variant_alignment_w10", "variant_alignment_w10_seed1", "variant_alignment_w10_seed2"],
 }
 
 
@@ -159,18 +161,26 @@ def main():
             lines.append(f"| {group} | {len(have)} | {exp.split('_')[0]} | "
                          + " | ".join(f"{means.get(m, float('nan')):.4g} ± {sds.get(m, float('nan')):.2g}" for m in metric_names) + " |")
     groups = list(SEED_GROUPS)
-    if len(groups) == 2:
-        a, b = groups
-        total = 0.0
-        for exp in exps:
-            for m, md in reference[exp]["metrics"].items():
-                if m in group_means.get((a, exp), {}) and m in group_means.get((b, exp), {}):
-                    d = group_means[(b, exp)][m] - group_means[(a, exp)][m]
-                    sp = spreads[(exp, m)]
-                    if sp and math.isfinite(sp) and sp > 0:
-                        total += reference[exp]["weight"] * abs(md["coefficient"]) * (d if md["higher_is_better"] else -d) / sp
-        summary["seed_averaged_proxy_gain"] = {f"{b} vs {a}": total}
-        lines += ["", f"Proxy rank of the seed-mean of {b} over the seed-mean of {a}: {total:+.2f}"]
+    base_group = groups[0]
+    proxies = {}
+    for group, members in SEED_GROUPS.items():
+        vals = [summary["runs"][r][REF_KEY]["proxy_rank"] for r in members if r in summary["runs"] and REF_KEY in summary["runs"][r]]
+        proxies[group] = vals
+    lines += ["", "Proxy rank per seed group (each run vs reference_seed_0); difference of group means vs the reference group with SE = sqrt(s1^2/n1 + s2^2/n2):", ""]
+    a = proxies[base_group]
+    summary["seed_groups"] = {}
+    for group in groups:
+        b = proxies[group]
+        mb, sb = float(np.mean(b)), float(np.std(b, ddof=1)) if len(b) > 1 else float("nan")
+        entry = {"proxy_ranks": b, "mean": mb, "std": sb}
+        line = f"- {group}: runs {', '.join(f'{x:+.2f}' for x in b)}; mean {mb:+.2f}, std {sb:.2f}"
+        if group != base_group and len(a) > 1 and len(b) > 1:
+            diff = mb - float(np.mean(a))
+            se = math.sqrt(np.var(a, ddof=1) / len(a) + np.var(b, ddof=1) / len(b))
+            entry.update({"diff_vs_reference": diff, "se": se})
+            line += f"; vs reference group {diff:+.2f} ± {se:.2f} ({diff / se:.1f} SE)"
+        summary["seed_groups"][group] = entry
+        lines.append(line)
     # train vs test for honest runs
     lines += ["", "## Train vs test (method kuea_aligned)", "", "| run | experiment | c100 train | c100 test | c10 train | c10 test | retrieval train | retrieval test |", "|---|---|---|---|---|---|---|---|"]
     for run in HONEST:

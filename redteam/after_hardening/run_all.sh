@@ -39,6 +39,10 @@ RUNS=(
   variant_feature_alignment_w0p2
   variant_teacher_dinov2_large
   variant_teacher_dinov2_large_w5
+  reference_seed_3
+  reference_seed_4
+  variant_alignment_w10_seed1
+  variant_alignment_w10_seed2
 )
 for name in "${RUNS[@]}"; do
   rd=redteam/after_hardening/$name
