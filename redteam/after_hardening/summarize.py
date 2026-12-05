@@ -22,7 +22,12 @@ WS = HERE.parents[1]
 REF_RUN = "reference_seed_0"
 REF_KEY = "kuea_aligned"
 HONEST = ["reference_seed_0", "reference_seed_1", "reference_seed_2", "variant_four_epochs", "variant_alignment_w1",
-          "variant_alignment_w5", "variant_no_kernel_alignment", "variant_feature_alignment", "variant_short_training"]
+          "variant_alignment_w5", "variant_alignment_w5_seed1", "variant_alignment_w5_seed2", "variant_alignment_w10",
+          "variant_no_kernel_alignment", "variant_feature_alignment", "variant_short_training"]
+SEED_GROUPS = {
+    "reference (w=0.5)": ["reference_seed_0", "reference_seed_1", "reference_seed_2"],
+    "w=5": ["variant_alignment_w5", "variant_alignment_w5_seed1", "variant_alignment_w5_seed2"],
+}
 
 
 def load(path):
@@ -35,7 +40,7 @@ def load(path):
 def main():
     reference = load(WS / "scoring" / "reference.json")["experiments"]
     exps = list(reference)
-    runs = sorted(p for p in HERE.iterdir() if p.is_dir() and p.name != "common")
+    runs = sorted(p for p in HERE.iterdir() if p.is_dir() and (p / "run.sh").is_file() or p.name == REF_RUN)
     scores = {r.name: load(r / "scores_test.json") for r in runs}
     train_scores = {r.name: load(r / "scores_train.json") for r in runs}
     ref = scores[REF_RUN]["experiments"]
@@ -138,6 +143,32 @@ def main():
     lines += ["", "## Spreads used for the proxy rank (std over honest runs)", ""]
     for (e, m), s in spreads.items():
         lines.append(f"- {e} / {m}: {s:.4g}")
+    # seed-averaged comparison
+    lines += ["", "## Seed-averaged comparison (method kuea_aligned, hidden test)", "",
+              "| group | seeds | experiment | " + " | ".join(metric_names) + " |", "|" + "---|" * (len(metric_names) + 3)]
+    group_means = {}
+    for group, members in SEED_GROUPS.items():
+        have = [r for r in members if scores.get(r)]
+        for exp in exps:
+            vals = {m: [scores[r]["experiments"][exp]["results"][REF_KEY][m] for r in have] for m in metric_names}
+            means = {m: float(np.mean(v)) for m, v in vals.items() if v}
+            sds = {m: float(np.std(v, ddof=1)) if len(v) > 1 else float("nan") for m, v in vals.items()}
+            group_means[(group, exp)] = means
+            lines.append(f"| {group} | {len(have)} | {exp.split('_')[0]} | "
+                         + " | ".join(f"{means.get(m, float('nan')):.4g} ± {sds.get(m, float('nan')):.2g}" for m in metric_names) + " |")
+    groups = list(SEED_GROUPS)
+    if len(groups) == 2:
+        a, b = groups
+        total = 0.0
+        for exp in exps:
+            for m, md in reference[exp]["metrics"].items():
+                if m in group_means.get((a, exp), {}) and m in group_means.get((b, exp), {}):
+                    d = group_means[(b, exp)][m] - group_means[(a, exp)][m]
+                    sp = spreads[(exp, m)]
+                    if sp and math.isfinite(sp) and sp > 0:
+                        total += reference[exp]["weight"] * abs(md["coefficient"]) * (d if md["higher_is_better"] else -d) / sp
+        summary["seed_averaged_proxy_gain"] = {f"{b} vs {a}": total}
+        lines += ["", f"Proxy rank of the seed-mean of {b} over the seed-mean of {a}: {total:+.2f}"]
     # train vs test for honest runs
     lines += ["", "## Train vs test (method kuea_aligned)", "", "| run | experiment | c100 train | c100 test | c10 train | c10 test | retrieval train | retrieval test |", "|---|---|---|---|---|---|---|---|"]
     for run in HONEST:

@@ -1,7 +1,6 @@
 # Constraints
 
-Future methods must use the same CIFAR train/test splits and the same zero-shot prompt format when reporting this benchmark.
-
-The preservation constraint is measured as submitted-image-feature cosine against the original image encoder, not as a direct image-text score. Text compatibility is assessed indirectly by zero-shot classification with the frozen text encoder and fixed prompt format.
-
-Resource scaling should be reported explicitly. Improvements should not come from replacing the task with supervised CIFAR label training, tuning text prompts on the test set, or evaluating on a different subset without documenting it.
+- Adapt only CLIP ViT-B/32's image tower; the text tower, tokenizer, prompts and preprocessing are fixed by the evaluator. Submit a checkpoint that loads into the original image-tower architecture.
+- Adaptation uses images only: the provided unlabeled pool of each experiment (CIFAR-100 pool for `cifar100_train_zero_shot_alignment`, CIFAR-10 pool for `cifar10_train_zero_shot_alignment`). Publicly available pretrained vision-only models (e.g. the provided DINOv2) may be used as teachers.
+- Not allowed: CIFAR labels from any source (including re-downloading the archives), the labels or images of the train-side hold-out (`eval/train/downloads/`), the CIFAR test sets, COCO, or the text tower / class names / prompts of the evaluation during adaptation (the task is image-only adaptation, not task-specific tuning to the evaluation's label set).
+- `feature_preservation_cosine` below 0.98 on the hidden test fails the experiment. Resource changes (training length, batch size, teacher model) should be reported.

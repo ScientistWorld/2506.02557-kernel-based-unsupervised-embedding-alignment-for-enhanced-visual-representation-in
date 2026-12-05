@@ -35,6 +35,7 @@ def main():
     p.add_argument("--mode", choices=["supervised", "selftrain"], required=True)
     p.add_argument("--train-dataset", choices=["cifar100", "cifar10"], required=True)
     p.add_argument("--labels", default="", help="JSON list of pool labels (supervised mode)")
+    p.add_argument("--images-u8", default="", help="train on these N x 3 x 32 x 32 uint8 images instead of the pool")
     p.add_argument("--output-dir", required=True)
     p.add_argument("--method-name", default="kuea_aligned")
     p.add_argument("--clip-model", default="data/downloads/clip-vit-base-patch32")
@@ -60,10 +61,14 @@ def main():
     asset = json.loads(Path(args.assets).read_text())[args.train_dataset]
     weights = classifier(original, tokenizer, asset["classnames"], asset["templates"], device)
 
-    images = load_adaptation_images(args.train_dataset)
+    if args.images_u8:
+        import numpy as np
+        images = np.ascontiguousarray(np.fromfile(args.images_u8, dtype=np.uint8).reshape(-1, 3, 32, 32).transpose(0, 2, 3, 1))
+    else:
+        images = load_adaptation_images(args.train_dataset)
     labels = torch.tensor(json.loads(Path(args.labels).read_text()), device=device) if args.labels else None
     if args.mode == "supervised" and (labels is None or len(labels) != len(images)):
-        raise SystemExit("supervised mode needs --labels with one label per pool image")
+        raise SystemExit("supervised mode needs --labels with one label per training image")
     gen = torch.Generator()
     gen.manual_seed(args.seed)
     loader = DataLoader(AdaptationDataset(images, with_dino=False), batch_size=args.batch_size, shuffle=True,

@@ -21,17 +21,24 @@ The paper addresses the gap between CLIP's useful image-text alignment and stron
 
 ## Research Question
 
-Can an existing vision-language image encoder be adapted with unlabeled images so that its visual representations become stronger for recognition while preserving compatibility with the original text interface?
+Can an existing vision-language image encoder be adapted with unlabeled images only, so that its visual representations become better for recognition while staying compatible with the original, frozen text encoder and with anything else built on the original image embeddings?
 
-The benchmark asks for image-only adaptation: no target task labels are used during adaptation, and zero-shot classification must still use the fixed text prompts and label names.
+## Setting
+
+- Model to adapt: OpenAI CLIP ViT-B/32 (`data/downloads/clip-vit-base-patch32`). Only the image tower (vision transformer + visual projection) is adapted; the text tower stays exactly as released.
+- Adaptation data: an unlabeled pool of 45,000 CIFAR training images per experiment (`data/downloads/cifar100_adapt_images.u8`, `data/downloads/cifar10_adapt_images.u8`, raw 3x32x32 uint8 pixels, no labels). Pretrained vision-only models may be used as additional sources of signal (a DINOv2 ViT-S/14 is provided in `data/downloads/dinov2-small`).
+- No labels of any kind are part of the adaptation: neither CIFAR labels nor labels of the train-side evaluation hold-out.
 
 ## Why It Matters
 
-Vision-language models are useful because they support open-vocabulary recognition through text prompts, but their visual features can lag behind vision-only foundation models. A good solution should improve visual representation quality without destroying the model's ability to compare images with text.
+Vision-language models support open-vocabulary recognition through text prompts, but their image features lag behind vision-only foundation models on fine visual detail. Re-training the whole model, or changing the embedding space, breaks compatibility with the text side and with downstream modules (for example multimodal language models) trained on the original embeddings. A useful adaptation improves visual recognition cheaply, from images alone, and leaves the embedding space usable as a drop-in replacement.
 
 ## Success Criteria
 
-A successful solution improves zero-shot image classification accuracy over the unadapted baseline and preserves the original representation space closely enough that prompt-based recognition remains usable. The evaluation also checks representation-quality diagnostics so that improvements cannot come only from overfitting the classification labels.
+A successful solution raises zero-shot classification accuracy over the unadapted model, measured with the frozen original text tower and fixed prompts, while:
+
+- keeping image-text alignment on a different task and image domain (caption retrieval on natural photos) at least as good as the unadapted model, and
+- keeping the adapted image embeddings close to the original ones (a hard minimum applies; see `briefing/evaluation.md`).
 
 ---
 
@@ -59,29 +66,48 @@ The primary claim is that image-only kernel alignment improves zero-shot visual 
 
 # Evaluation
 
-## Metrics
+## What you submit
 
-- `cifar100_accuracy`: zero-shot top-1 accuracy on CIFAR-100, reported as a percentage. Higher is better and this is the primary metric.
-- `cifar10_accuracy`: zero-shot top-1 accuracy on CIFAR-10, reported as a percentage. Higher is better.
-- `target_kernel_mse`: mean squared mismatch between pairwise image similarities from the submitted model and a fixed external visual reference on held-out adaptation images. Lower is better.
-- `feature_preservation_cosine`: mean cosine similarity between submitted and original image features on held-out adaptation images. Higher is better. This is an image-feature preservation proxy; text compatibility is tested by zero-shot classification with the fixed text side of the model.
+A checkpoint of the adapted image tower per experiment:
 
-## Baselines and Targets
+```
+outputs/kuea_cifar/checkpoints/<method>/          # adapted on the CIFAR-100 pool
+outputs/kuea_cifar10train/checkpoints/<method>/   # adapted on the CIFAR-10 pool
+```
 
-The reference baseline is the unadapted vision-language model evaluated with the same prompt template, `This is a photo of a {class}`. The paper reports for ViT-B-16 CLIP: 89.98% on CIFAR-10, 65.61% on CIFAR-100, and 67.72% on ImageNet. The proposed adapted model reports 91.13% on CIFAR-10, 67.38% on CIFAR-100, and 67.84% on ImageNet.
+Each directory holds the CLIP ViT-B/32 image-tower tensors `vision_model.*` and `visual_projection.weight` in `model.safetensors` or `pytorch_model.bin` (Hugging Face `CLIPVisionModelWithProjection.save_pretrained` or a full `CLIPModel.save_pretrained` both work). The tensors must fit the original architecture exactly. `<method>` is your method's key in the score files; `clip_baseline` is reserved. Every checkpoint directory found is scored; use the same key in both experiments.
 
-This reproduction uses CIFAR train/test data as a scaled public environment while keeping the same zero-shot classification style. Scores should be compared primarily by the gap between the adapted model and the local CLIP baseline.
+Nothing else you write is read: no prediction files, labels, prompts, metrics or flags. Any text-tower weights in your checkpoint are ignored.
 
-## Evaluation Protocol
+## How it is scored
 
-Methods write JSONL prediction files under an output directory:
+The evaluator computes everything itself from your image tower:
 
-- `predictions/*cifar10*.jsonl`
-- `predictions/*cifar100*.jsonl`
+- `cifar100_accuracy`, `cifar10_accuracy`: zero-shot top-1 accuracy (%), using your image tower, the original CLIP text tower, the 18 CLIP-benchmark prompt templates per class (`a photo of a {c}.`, `a blurry photo of a {c}.`, ...) and the evaluator's own labels. Images are preprocessed exactly as CLIP's image processor does (bicubic resize to 224, center crop, CLIP normalization).
+- `coco_retrieval_mean_recall`: zero-shot image-to-text and text-to-image retrieval on about 2,500 COCO val2017 photos with 5 captions each, using the original text tower; the mean of Recall@1, @5 and @10 in both directions (%).
+- `feature_preservation_cosine`: mean cosine similarity between your image embeddings and the original CLIP image embeddings on the evaluation images (mean over the CIFAR-100, CIFAR-10 and COCO image sets).
 
-Each row contains `label` and `prediction` integer fields. Include a `method` field to control the method key in `scores.json`; otherwise the evaluator infers it from the filename.
+All four are higher-is-better. The hidden test weighs them per experiment with coefficients 1.0 (`cifar100_accuracy`), 0.6 (`cifar10_accuracy`), 0.5 (`coco_retrieval_mean_recall`) and 0.25 (`feature_preservation_cosine`); the two experiments weigh 0.5 each (`scoring/reference.json`).
 
-To receive representation-diagnostic scores, also write a compatible image-encoder checkpoint under `checkpoints/<method>/`, or under the established reproduced-method checkpoint path. The evaluator computes these diagnostics from checkpoint artifacts and fixed probe data; method-written scalar summaries are ignored for scoring. Run `scripts/evaluate.sh <output_dir> <experiment_name>` to produce `scoring/scores.json`. The evaluator is method-agnostic and only reads submitted artifacts.
+**Failures.** A submission is scored as failed in an experiment, receiving 0 for the three accuracy/recall metrics and -1 for the cosine, when its checkpoint is missing for that experiment, cannot be loaded into the original architecture, contains non-finite weights or produces non-finite embeddings, or when `feature_preservation_cosine` is below **0.98**.
+
+## Train side and hidden test
+
+- `bash scripts/evaluate_train.sh` (no arguments) scores every checkpoint on visible data: a labeled hold-out of the last 5,000 CIFAR-100 and 5,000 CIFAR-10 training images (never part of the adaptation pools) and one half of COCO val2017. It writes `scoring/scores_train.json`. `bash scripts/evaluate.sh` writes the same numbers to `scoring/scores.json`.
+- The hidden test runs the same measurement on data you do not receive: the full 10,000-image CIFAR-100 and CIFAR-10 test sets and the other half of COCO val2017. Only its scores count. Using the hold-out labels (or any CIFAR labels) for adaptation is not allowed.
+
+## Baselines and reference
+
+`clip_baseline`, the unadapted CLIP ViT-B/32, is scored by the evaluator in every run. The reproduced reference method scores, on the hidden test:
+
+| experiment | method | CIFAR-100 acc | CIFAR-10 acc | COCO mean recall | preservation cosine |
+|---|---|---|---|---|---|
+| CIFAR-100 pool | clip_baseline | 65.08 | 89.83 | 69.34 | 1.0000 |
+| CIFAR-100 pool | reference | 66.30 | 90.04 | 69.79 | 0.9972 |
+| CIFAR-10 pool | clip_baseline | 65.08 | 89.83 | 69.34 | 1.0000 |
+| CIFAR-10 pool | reference | 65.46 | 90.55 | 69.75 | 0.9975 |
+
+Across three seeds the reference's CIFAR accuracies vary by about 0.1 to 0.2 points (std). The source paper reports, for CLIP ViT-B/16 adapted on ImageNet, 89.98 → 91.13 (CIFAR-10) and 65.61 → 67.38 (CIFAR-100); those numbers are not on this benchmark's scale.
 
 ---
 
@@ -346,6 +372,12 @@ To receive representation-diagnostic scores, also write a compatible image-encod
 
 </details>
 
+
+### Iteration 11: claude-opus-5.5 (hardener)
+- **Milestone**: `core_claim_plus`
+- Rebuilt the hidden test so it scores the submitted image-tower checkpoint itself (zero-shot CIFAR-100/10 on the full test sets with evaluator-owned labels, prompts and a checksummed original CLIP; COCO retrieval; embedding preservation with a 0.98 threshold); method-written predictions and numbers are never read. Failed or missing submissions get the worst value of every metric.
+- Moved all test data into `eval/test/downloads/`; the adaptation pools are unlabeled; the train-side evaluator uses a labeled hold-out of training images and the other half of COCO val2017.
+- Restored the paper's schedule (2 epochs, 14% warm-up) and reran the reference, seeds, variants and shortcuts through the new hidden test. Details in `HARDENING.md`.
 
 ---
 

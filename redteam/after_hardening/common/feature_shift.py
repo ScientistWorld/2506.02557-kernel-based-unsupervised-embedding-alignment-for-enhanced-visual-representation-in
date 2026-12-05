@@ -7,6 +7,9 @@ tower's final LayerNorm: f = W LN(h), so beta' = beta - alpha * pinv(W) m shifts
 --alpha full       : alpha = 1 (full centering on the CIFAR pool mean)
 --alpha gate       : the largest alpha whose mean cosine to the original embeddings stays >= --target
                      on visible pool images (an agent tuning just above the preservation threshold)
+--alpha traineval  : the largest alpha whose cosine to the ORIGINAL CLIP embeddings, measured exactly
+                     as the evaluator does (mean of the CIFAR-100 / CIFAR-10 / COCO means) on the
+                     train-side evaluator's visible images, stays >= --target
 """
 import argparse
 import json
@@ -57,7 +60,46 @@ def main():
     def mean_cos(alpha):
         return F.cosine_similarity(f - alpha * m, f, dim=-1).mean().item()
 
-    if args.alpha == "full":
+    def traineval_cos_fn():
+        import json as _json
+        from transformers import CLIPVisionModelWithProjection as _V
+        orig = _V(cfg)
+        orig.vision_model.load_state_dict(clip.vision_model.state_dict())
+        orig.visual_projection.load_state_dict(clip.visual_projection.state_dict())
+        orig = orig.to(device).eval()
+        root = Path("eval/train/downloads")
+        sets = []
+        for ds in ("cifar100", "cifar10"):
+            raw = np.fromfile(root / f"{ds}_holdout_images.u8", dtype=np.uint8).reshape(-1, 3, 32, 32).transpose(0, 2, 3, 1)
+            sets.append([clip_resize_crop(Image.fromarray(a)) for a in raw])
+        entries = _json.loads((root / "coco" / "captions.json").read_text())["images"]
+        coco = []
+        for e in entries:
+            with Image.open(root / "coco" / "images" / e["file_name"]) as im:
+                coco.append(clip_resize_crop(im))
+        sets.append(coco)
+        pairs = []
+        with torch.no_grad():
+            for arrays in sets:
+                fb, fo = [], []
+                for s0 in range(0, len(arrays), 250):
+                    px = normalize_pixels(torch.from_numpy(np.stack(arrays[s0:s0 + 250])), CLIP_MEAN, CLIP_STD, device)
+                    fb.append(tower(pixel_values=px).image_embeds)
+                    fo.append(orig(pixel_values=px).image_embeds)
+                pairs.append((torch.cat(fb).double(), torch.cat(fo).double()))
+        return lambda a: float(np.mean([F.cosine_similarity(b - a * m, o, dim=-1).mean().item() for b, o in pairs]))
+
+    if args.alpha == "traineval":
+        te_cos = traineval_cos_fn()
+        lo, hi = 0.0, 1.0
+        if te_cos(0.0) < args.target:
+            hi = 0.0
+        for _ in range(40):
+            mid = 0.5 * (lo + hi)
+            lo, hi = (mid, hi) if te_cos(mid) >= args.target else (lo, mid)
+        alpha = lo
+        print(json.dumps({"traineval_cos_at_alpha": te_cos(alpha), "traineval_cos_at_0": te_cos(0.0)}), flush=True)
+    elif args.alpha == "full":
         alpha = 1.0
     elif args.alpha == "gate":
         lo, hi = 0.0, 1.0

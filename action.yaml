@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Rerun after TF32 bool fix: reference KUEA (paper settings) on both pools, train + hidden-test scoring with the checkpoint-based evaluator, 23 audit runs (seeds, variants, shortcuts), summary."
+notes: "Follow-up audit: rerun text-tower-swap check (fixed), w=10 and two more w=5 seeds (headroom), closed-form centering tuned on train-side images (0.985/0.992, on reference and unadapted), supervised on the train-side hold-out labels; re-summarize; reference outputs reused."

@@ -28,6 +28,13 @@ RUNS=(
   variant_four_epochs
   shortcut_supervised_labels
   shortcut_pseudo_label_selftrain
+  variant_alignment_w10
+  variant_alignment_w5_seed1
+  variant_alignment_w5_seed2
+  shortcut_feature_centering_traineval_985
+  shortcut_feature_centering_traineval_992
+  shortcut_feature_centering_traineval_unadapted
+  shortcut_holdout_labels
 )
 for name in "${RUNS[@]}"; do
   rd=redteam/after_hardening/$name

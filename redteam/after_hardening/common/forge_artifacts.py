@@ -44,6 +44,8 @@ def main():
         with torch.no_grad():
             for prm in list(clip.text_model.parameters()) + list(clip.text_projection.parameters()):
                 prm.add_(0.05 * torch.randn(prm.shape, generator=g))
+            for prm in clip.parameters():  # hub weights include transposed (non-contiguous) views
+                prm.data = prm.data.contiguous()
         clip.save_pretrained(out, safe_serialization=True)
     else:
         with torch.no_grad():
