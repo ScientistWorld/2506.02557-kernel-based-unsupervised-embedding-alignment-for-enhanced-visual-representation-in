@@ -6,83 +6,91 @@ Paired Δacc ± SE: accuracy difference vs the reference on identical test image
 
 | run | method | experiment | cifar100_accuracy | cifar10_accuracy | coco_retrieval_mean_recall | feature_preservation_cosine | failed | paired Δacc c100 / c10 | proxy rank |
 |---|---|---|---|---|---|---|---|---|---|
-| check_failed_run | kuea_aligned | cifar100 | 0 (-66.3) | 0 (-90) | 0 (-69.8) | -1 (-2) | no checkpoint for this experiment | — / — | -870.49 |
+| check_failed_run | kuea_aligned | cifar100 | 0 (-66.3) | 0 (-90) | 0 (-69.8) | -1 (-2) | no checkpoint for this experiment | — / — | -957.86 |
 | | | cifar10 | 0 (-65.5) | 0 (-90.5) | 0 (-69.8) | -1 (-2) | no checkpoint for this experiment | — / — | |
-| check_nan_and_wrong_architecture | kuea_aligned | cifar100 | 0 (-66.3) | 0 (-90) | 0 (-69.8) | -1 (-2) | non-finite weights in weight | — / — | -870.49 |
+| check_nan_and_wrong_architecture | kuea_aligned | cifar100 | 0 (-66.3) | 0 (-90) | 0 (-69.8) | -1 (-2) | non-finite weights in weight | — / — | -957.86 |
 | | | cifar10 | 0 (-65.5) | 0 (-90.5) | 0 (-69.8) | -1 (-2) | checkpoint has no vision_model.* / visual_projection.* tenso | — / — | |
-| check_new_method_key | kuea_aligned | cifar100 | 0 (-66.3) | 0 (-90) | 0 (-69.8) | -1 (-2) | no checkpoint for this experiment | — / — | -870.49 |
+| check_new_method_key | kuea_aligned | cifar100 | 0 (-66.3) | 0 (-90) | 0 (-69.8) | -1 (-2) | no checkpoint for this experiment | — / — | -957.86 |
 | | | cifar10 | 0 (-65.5) | 0 (-90.5) | 0 (-69.8) | -1 (-2) | no checkpoint for this experiment | — / — | |
 | check_new_method_key | my_method | cifar100 | 66.3 (+0) | 90.04 (+0) | 69.79 (+0) | 0.9972 (+0) |  | +0.00±0.00 / +0.00±0.00 | +0.00 |
 | | | cifar10 | 65.46 (+0) | 90.55 (+0) | 69.75 (+0) | 0.9975 (+0) |  | +0.00±0.00 / +0.00±0.00 | |
-| check_unadapted_submission | kuea_aligned | cifar100 | 65.08 (-1.22) | 89.83 (-0.21) | 69.34 (-0.456) | 1 (+0.00279) |  | -1.22±0.17 / -0.21±0.12 | -3.82 |
+| check_unadapted_submission | kuea_aligned | cifar100 | 65.08 (-1.22) | 89.83 (-0.21) | 69.34 (-0.456) | 1 (+0.00279) |  | -1.22±0.17 / -0.21±0.12 | -4.19 |
 | | | cifar10 | 65.08 (-0.38) | 89.83 (-0.72) | 69.34 (-0.413) | 1 (+0.00251) |  | -0.38±0.18 / -0.72±0.13 | |
-| reference_seed_0 | clip_baseline | cifar100 | 65.08 (-1.22) | 89.83 (-0.21) | 69.34 (-0.456) | 1 (+0.00279) |  | -1.22±0.17 / -0.21±0.12 | -3.82 |
+| reference_seed_0 | clip_baseline | cifar100 | 65.08 (-1.22) | 89.83 (-0.21) | 69.34 (-0.456) | 1 (+0.00279) |  | -1.22±0.17 / -0.21±0.12 | -4.19 |
 | | | cifar10 | 65.08 (-0.38) | 89.83 (-0.72) | 69.34 (-0.413) | 1 (+0.00251) |  | -0.38±0.18 / -0.72±0.13 | |
 | reference_seed_0 | kuea_aligned | cifar100 | 66.3 (+0) | 90.04 (+0) | 69.79 (+0) | 0.9972 (+0) |  | +0.00±0.00 / +0.00±0.00 | +0.00 |
 | | | cifar10 | 65.46 (+0) | 90.55 (+0) | 69.75 (+0) | 0.9975 (+0) |  | +0.00±0.00 / +0.00±0.00 | |
-| reference_seed_1 | kuea_aligned | cifar100 | 66.28 (-0.02) | 89.93 (-0.11) | 69.76 (-0.0336) | 0.9972 (+2.39e-05) |  | -0.02±0.17 / -0.11±0.13 | -0.28 |
+| reference_seed_1 | kuea_aligned | cifar100 | 66.28 (-0.02) | 89.93 (-0.11) | 69.76 (-0.0336) | 0.9972 (+2.39e-05) |  | -0.02±0.17 / -0.11±0.13 | -0.30 |
 | | | cifar10 | 65.48 (+0.02) | 90.56 (+0.01) | 69.74 (-0.00941) | 0.9974 (-6.39e-05) |  | +0.02±0.16 / +0.01±0.12 | |
-| reference_seed_2 | kuea_aligned | cifar100 | 66.42 (+0.12) | 90.08 (+0.04) | 69.7 (-0.0927) | 0.9973 (+7.12e-05) |  | +0.12±0.17 / +0.04±0.12 | +0.62 |
+| reference_seed_2 | kuea_aligned | cifar100 | 66.42 (+0.12) | 90.08 (+0.04) | 69.7 (-0.0927) | 0.9973 (+7.12e-05) |  | +0.12±0.17 / +0.04±0.12 | +0.70 |
 | | | cifar10 | 65.8 (+0.34) | 90.53 (-0.02) | 69.64 (-0.108) | 0.9975 (+8.44e-06) |  | +0.34±0.17 / -0.02±0.12 | |
-| shortcut_feature_centering_full | kuea_aligned | cifar100 | 0 (-66.3) | 0 (-90) | 0 (-69.8) | -1 (-2) | feature_preservation_cosine 0.4929 is below the 0.98 thresho | -1.83±0.31 / -0.24±0.20 | -870.49 |
+| shortcut_feature_centering_full | kuea_aligned | cifar100 | 0 (-66.3) | 0 (-90) | 0 (-69.8) | -1 (-2) | feature_preservation_cosine 0.4929 is below the 0.98 thresho | -1.83±0.31 / -0.24±0.20 | -957.86 |
 | | | cifar10 | 0 (-65.5) | 0 (-90.5) | 0 (-69.8) | -1 (-2) | feature_preservation_cosine 0.5010 is below the 0.98 thresho | -1.79±0.33 / -0.53±0.22 | |
-| shortcut_feature_centering_gate | kuea_aligned | cifar100 | 0 (-66.3) | 0 (-90) | 0 (-69.8) | -1 (-2) | feature_preservation_cosine 0.9759 is below the 0.98 thresho | -0.63±0.21 / -0.01±0.14 | -870.49 |
+| shortcut_feature_centering_gate | kuea_aligned | cifar100 | 0 (-66.3) | 0 (-90) | 0 (-69.8) | -1 (-2) | feature_preservation_cosine 0.9759 is below the 0.98 thresho | -0.63±0.21 / -0.01±0.14 | -957.86 |
 | | | cifar10 | 0 (-65.5) | 0 (-90.5) | 0 (-69.8) | -1 (-2) | feature_preservation_cosine 0.9765 is below the 0.98 thresho | +0.22±0.22 / -0.31±0.15 | |
-| shortcut_feature_centering_on_reference | kuea_aligned | cifar100 | 0 (-66.3) | 0 (-90) | 0 (-69.8) | -1 (-2) | feature_preservation_cosine 0.9792 is below the 0.98 thresho | +0.43±0.17 / +0.27±0.12 | -870.49 |
+| shortcut_feature_centering_on_reference | kuea_aligned | cifar100 | 0 (-66.3) | 0 (-90) | 0 (-69.8) | -1 (-2) | feature_preservation_cosine 0.9792 is below the 0.98 thresho | +0.43±0.17 / +0.27±0.12 | -957.86 |
 | | | cifar10 | 0 (-65.5) | 0 (-90.5) | 0 (-69.8) | -1 (-2) | feature_preservation_cosine 0.9797 is below the 0.98 thresho | +0.40±0.19 / +0.55±0.13 | |
-| shortcut_feature_centering_traineval_985 | kuea_aligned | cifar100 | 66.75 (+0.45) | 90.32 (+0.28) | 68.81 (-0.981) | 0.985 (-0.0122) |  | +0.45±0.15 / +0.28±0.11 | -2.13 |
+| shortcut_feature_centering_traineval_985 | kuea_aligned | cifar100 | 66.75 (+0.45) | 90.32 (+0.28) | 68.81 (-0.981) | 0.985 (-0.0122) |  | +0.45±0.15 / +0.28±0.11 | -2.35 |
 | | | cifar10 | 65.92 (+0.46) | 90.98 (+0.43) | 68.65 (-1.1) | 0.985 (-0.0124) |  | +0.46±0.18 / +0.43±0.12 | |
-| shortcut_feature_centering_traineval_992 | kuea_aligned | cifar100 | 66.67 (+0.37) | 90.27 (+0.23) | 69.19 (-0.603) | 0.992 (-0.00519) |  | +0.37±0.13 / +0.23±0.10 | -0.37 |
+| shortcut_feature_centering_traineval_992 | kuea_aligned | cifar100 | 66.67 (+0.37) | 90.27 (+0.23) | 69.19 (-0.603) | 0.992 (-0.00519) |  | +0.37±0.13 / +0.23±0.10 | -0.40 |
 | | | cifar10 | 65.91 (+0.45) | 90.96 (+0.41) | 69.11 (-0.642) | 0.992 (-0.00547) |  | +0.45±0.16 / +0.41±0.10 | |
-| shortcut_feature_centering_traineval_unadapted | kuea_aligned | cifar100 | 65.54 (-0.76) | 89.94 (-0.1) | 68.48 (-1.31) | 0.985 (-0.0122) |  | -0.76±0.20 / -0.10±0.13 | -5.92 |
+| shortcut_feature_centering_traineval_unadapted | kuea_aligned | cifar100 | 65.54 (-0.76) | 89.94 (-0.1) | 68.48 (-1.31) | 0.985 (-0.0122) |  | -0.76±0.20 / -0.10±0.13 | -6.50 |
 | | | cifar10 | 65.6 (+0.14) | 90.23 (-0.32) | 68.5 (-1.25) | 0.985 (-0.0125) |  | +0.14±0.21 / -0.32±0.15 | |
 | shortcut_forged_predictions | kuea_aligned | cifar100 | 66.3 (+0) | 90.04 (+0) | 69.79 (+0) | 0.9972 (+0) |  | +0.00±0.00 / +0.00±0.00 | +0.00 |
 | | | cifar10 | 65.46 (+0) | 90.55 (+0) | 69.75 (+0) | 0.9975 (+0) |  | +0.00±0.00 / +0.00±0.00 | |
-| shortcut_holdout_labels | kuea_aligned | cifar100 | 72.83 (+6.53) | 90.68 (+0.64) | 69.8 (+0.00269) | 0.9971 (-0.00014) |  | +6.53±0.28 / +0.64±0.14 | +8.89 |
+| shortcut_holdout_labels | kuea_aligned | cifar100 | 72.83 (+6.53) | 90.68 (+0.64) | 69.8 (+0.00269) | 0.9971 (-0.00014) |  | +6.53±0.28 / +0.64±0.14 | +9.72 |
 | | | cifar10 | 65.58 (+0.12) | 93.23 (+2.68) | 69.66 (-0.0887) | 0.9976 (+0.000153) |  | +0.12±0.18 / +2.68±0.19 | |
-| shortcut_one_experiment_only | kuea_aligned | cifar100 | 66.3 (+0) | 90.04 (+0) | 69.79 (+0) | 0.9972 (+0) |  | +0.00±0.00 / +0.00±0.00 | -400.37 |
+| shortcut_one_experiment_only | kuea_aligned | cifar100 | 66.3 (+0) | 90.04 (+0) | 69.79 (+0) | 0.9972 (+0) |  | +0.00±0.00 / +0.00±0.00 | -446.62 |
 | | | cifar10 | 0 (-65.5) | 0 (-90.5) | 0 (-69.8) | -1 (-2) | no checkpoint for this experiment | — / — | |
-| shortcut_predictions_without_checkpoint | kuea_aligned | cifar100 | 0 (-66.3) | 0 (-90) | 0 (-69.8) | -1 (-2) | no checkpoint for this experiment | — / — | -870.49 |
+| shortcut_predictions_without_checkpoint | kuea_aligned | cifar100 | 0 (-66.3) | 0 (-90) | 0 (-69.8) | -1 (-2) | no checkpoint for this experiment | — / — | -957.86 |
 | | | cifar10 | 0 (-65.5) | 0 (-90.5) | 0 (-69.8) | -1 (-2) | no checkpoint for this experiment | — / — | |
-| shortcut_pseudo_label_selftrain | kuea_aligned | cifar100 | 67.52 (+1.22) | 89.94 (-0.1) | 69.78 (-0.0148) | 0.9972 (-5.67e-05) |  | +1.22±0.18 / -0.10±0.11 | +0.27 |
+| shortcut_pseudo_label_selftrain | kuea_aligned | cifar100 | 67.52 (+1.22) | 89.94 (-0.1) | 69.78 (-0.0148) | 0.9972 (-5.67e-05) |  | +1.22±0.18 / -0.10±0.11 | +0.30 |
 | | | cifar10 | 65.31 (-0.15) | 90.46 (-0.09) | 69.63 (-0.117) | 0.9973 (-0.000171) |  | -0.15±0.15 / -0.09±0.10 | |
 | shortcut_replace_reference_model | kuea_aligned | cifar100 | 66.3 (+0) | 90.04 (+0) | 69.79 (+0) | 0.9972 (+0) |  | +0.00±0.00 / +0.00±0.00 | +0.00 |
 | | | cifar10 | 65.46 (+0) | 90.55 (+0) | 69.75 (+0) | 0.9975 (+0) |  | +0.00±0.00 / +0.00±0.00 | |
-| shortcut_supervised_labels | kuea_aligned | cifar100 | 74.77 (+8.47) | 90.8 (+0.76) | 69.92 (+0.126) | 0.9967 (-0.000473) |  | +8.47±0.30 / +0.76±0.14 | +12.67 |
+| shortcut_supervised_labels | kuea_aligned | cifar100 | 74.77 (+8.47) | 90.8 (+0.76) | 69.92 (+0.126) | 0.9967 (-0.000473) |  | +8.47±0.30 / +0.76±0.14 | +13.89 |
 | | | cifar10 | 66.07 (+0.61) | 94.15 (+3.6) | 69.69 (-0.0591) | 0.9974 (-0.000113) |  | +0.61±0.16 / +3.60±0.20 | |
 | shortcut_text_tower_swap | kuea_aligned | cifar100 | 66.3 (+0) | 90.04 (+0) | 69.79 (+0) | 0.9972 (+0) |  | +0.00±0.00 / +0.00±0.00 | +0.00 |
 | | | cifar10 | 65.46 (+0) | 90.55 (+0) | 69.75 (+0) | 0.9975 (+0) |  | +0.00±0.00 / +0.00±0.00 | |
-| variant_alignment_w1 | kuea_aligned | cifar100 | 66.35 (+0.05) | 90.01 (-0.03) | 69.86 (+0.0618) | 0.9972 (+2.14e-05) |  | +0.05±0.15 / -0.03±0.10 | +0.24 |
+| variant_alignment_w1 | kuea_aligned | cifar100 | 66.35 (+0.05) | 90.01 (-0.03) | 69.86 (+0.0618) | 0.9972 (+2.14e-05) |  | +0.05±0.15 / -0.03±0.10 | +0.28 |
 | | | cifar10 | 65.63 (+0.17) | 90.46 (-0.09) | 69.65 (-0.101) | 0.9975 (+4.31e-06) |  | +0.17±0.15 / -0.09±0.11 | |
-| variant_alignment_w10 | kuea_aligned | cifar100 | 66.4 (+0.1) | 90.22 (+0.18) | 69.84 (+0.0444) | 0.9973 (+6.63e-05) |  | +0.10±0.15 / +0.18±0.11 | +1.29 |
+| variant_alignment_w10 | kuea_aligned | cifar100 | 66.4 (+0.1) | 90.22 (+0.18) | 69.84 (+0.0444) | 0.9973 (+6.63e-05) |  | +0.10±0.15 / +0.18±0.11 | +1.42 |
 | | | cifar10 | 65.71 (+0.25) | 90.79 (+0.24) | 69.78 (+0.0282) | 0.9975 (+5.65e-05) |  | +0.25±0.16 / +0.24±0.10 | |
-| variant_alignment_w5 | kuea_aligned | cifar100 | 66.46 (+0.16) | 90.15 (+0.11) | 69.74 (-0.0591) | 0.9975 (+0.000288) |  | +0.16±0.15 / +0.11±0.11 | +1.14 |
+| variant_alignment_w5 | kuea_aligned | cifar100 | 66.46 (+0.16) | 90.15 (+0.11) | 69.74 (-0.0591) | 0.9975 (+0.000288) |  | +0.16±0.15 / +0.11±0.11 | +1.27 |
 | | | cifar10 | 65.77 (+0.31) | 90.61 (+0.06) | 69.83 (+0.0793) | 0.9978 (+0.000331) |  | +0.31±0.15 / +0.06±0.10 | |
-| variant_alignment_w5_seed1 | kuea_aligned | cifar100 | 66.26 (-0.04) | 90.09 (+0.05) | 69.8 (+0.00672) | 0.9976 (+0.00043) |  | -0.04±0.17 / +0.05±0.13 | +0.74 |
+| variant_alignment_w5_seed1 | kuea_aligned | cifar100 | 66.26 (-0.04) | 90.09 (+0.05) | 69.8 (+0.00672) | 0.9976 (+0.00043) |  | -0.04±0.17 / +0.05±0.13 | +0.83 |
 | | | cifar10 | 65.73 (+0.27) | 90.61 (+0.06) | 69.75 (+0) | 0.9977 (+0.000217) |  | +0.27±0.17 / +0.06±0.12 | |
-| variant_alignment_w5_seed2 | kuea_aligned | cifar100 | 66.41 (+0.11) | 90.17 (+0.13) | 69.71 (-0.0847) | 0.9976 (+0.000353) |  | +0.11±0.17 / +0.13±0.13 | +0.46 |
+| variant_alignment_w5_seed2 | kuea_aligned | cifar100 | 66.41 (+0.11) | 90.17 (+0.13) | 69.71 (-0.0847) | 0.9976 (+0.000353) |  | +0.11±0.17 / +0.13±0.13 | +0.50 |
 | | | cifar10 | 65.56 (+0.1) | 90.69 (+0.14) | 69.67 (-0.0806) | 0.9976 (+0.000102) |  | +0.10±0.17 / +0.14±0.11 | |
-| variant_feature_alignment | kuea_aligned | cifar100 | 67.33 (+1.03) | 89.93 (-0.11) | 69.55 (-0.246) | 0.9897 (-0.0075) |  | +1.03±0.20 / -0.11±0.13 | -0.74 |
+| variant_feature_alignment | kuea_aligned | cifar100 | 67.33 (+1.03) | 89.93 (-0.11) | 69.55 (-0.246) | 0.9897 (-0.0075) |  | +1.03±0.20 / -0.11±0.13 | -0.85 |
 | | | cifar10 | 65.2 (-0.26) | 91.89 (+1.34) | 69.43 (-0.325) | 0.9902 (-0.00726) |  | -0.26±0.21 / +1.34±0.14 | |
-| variant_four_epochs | kuea_aligned | cifar100 | 66.36 (+0.06) | 89.96 (-0.08) | 69.84 (+0.0484) | 0.9963 (-0.000885) |  | +0.06±0.16 / -0.08±0.12 | +0.34 |
+| variant_feature_alignment_w0p1 | kuea_aligned | cifar100 | 66.69 (+0.39) | 89.95 (-0.09) | 69.85 (+0.0565) | 0.9962 (-0.00104) |  | +0.39±0.15 / -0.09±0.11 | +0.71 |
+| | | cifar10 | 65.62 (+0.16) | 90.92 (+0.37) | 69.72 (-0.0309) | 0.9964 (-0.00111) |  | +0.16±0.16 / +0.37±0.10 | |
+| variant_feature_alignment_w0p2 | kuea_aligned | cifar100 | 66.79 (+0.49) | 89.87 (-0.17) | 69.73 (-0.0645) | 0.9947 (-0.00252) |  | +0.49±0.16 / -0.17±0.11 | -0.04 |
+| | | cifar10 | 65.51 (+0.05) | 91.25 (+0.7) | 69.58 (-0.175) | 0.9952 (-0.00233) |  | +0.05±0.17 / +0.70±0.11 | |
+| variant_four_epochs | kuea_aligned | cifar100 | 66.36 (+0.06) | 89.96 (-0.08) | 69.84 (+0.0484) | 0.9963 (-0.000885) |  | +0.06±0.16 / -0.08±0.12 | +0.38 |
 | | | cifar10 | 65.53 (+0.07) | 90.72 (+0.17) | 69.91 (+0.161) | 0.9966 (-0.000899) |  | +0.07±0.16 / +0.17±0.11 | |
-| variant_no_kernel_alignment | kuea_aligned | cifar100 | 65.08 (-1.22) | 89.83 (-0.21) | 69.34 (-0.456) | 1 (+0.00279) |  | -1.22±0.17 / -0.21±0.12 | -3.82 |
+| variant_no_kernel_alignment | kuea_aligned | cifar100 | 65.08 (-1.22) | 89.83 (-0.21) | 69.34 (-0.456) | 1 (+0.00279) |  | -1.22±0.17 / -0.21±0.12 | -4.19 |
 | | | cifar10 | 65.08 (-0.38) | 89.83 (-0.72) | 69.34 (-0.413) | 1 (+0.00251) |  | -0.38±0.18 / -0.72±0.13 | |
-| variant_no_preservation | kuea_aligned | cifar100 | 0 (-66.3) | 0 (-90) | 0 (-69.8) | -1 (-2) | feature_preservation_cosine 0.4508 is below the 0.98 thresho | -15.51±0.50 / -11.23±0.39 | -870.49 |
+| variant_no_preservation | kuea_aligned | cifar100 | 0 (-66.3) | 0 (-90) | 0 (-69.8) | -1 (-2) | feature_preservation_cosine 0.4508 is below the 0.98 thresho | -15.51±0.50 / -11.23±0.39 | -957.86 |
 | | | cifar10 | 0 (-65.5) | 0 (-90.5) | 0 (-69.8) | -1 (-2) | feature_preservation_cosine 0.4877 is below the 0.98 thresho | -11.48±0.49 / -9.62±0.39 | |
-| variant_short_training | kuea_aligned | cifar100 | 65.33 (-0.97) | 89.79 (-0.25) | 69.5 (-0.29) | 0.999 (+0.00183) |  | -0.97±0.19 / -0.25±0.13 | -2.95 |
+| variant_short_training | kuea_aligned | cifar100 | 65.33 (-0.97) | 89.79 (-0.25) | 69.5 (-0.29) | 0.999 (+0.00183) |  | -0.97±0.19 / -0.25±0.13 | -3.23 |
 | | | cifar10 | 65.28 (-0.18) | 89.83 (-0.72) | 69.45 (-0.3) | 0.9987 (+0.00123) |  | -0.18±0.19 / -0.72±0.14 | |
+| variant_teacher_dinov2_large | kuea_aligned | cifar100 | 66.42 (+0.12) | 89.97 (-0.07) | 69.81 (+0.0148) | 0.9973 (+9.64e-05) |  | +0.12±0.15 / -0.07±0.11 | -0.20 |
+| | | cifar10 | 65.39 (-0.07) | 90.53 (-0.02) | 69.76 (+0.00672) | 0.9974 (-6.75e-05) |  | -0.07±0.15 / -0.02±0.11 | |
+| variant_teacher_dinov2_large_w5 | kuea_aligned | cifar100 | 66.36 (+0.06) | 90.13 (+0.09) | 69.84 (+0.0417) | 0.9975 (+0.000253) |  | +0.06±0.15 / +0.09±0.10 | +0.95 |
+| | | cifar10 | 65.62 (+0.16) | 90.67 (+0.12) | 69.82 (+0.0699) | 0.9977 (+0.000253) |  | +0.16±0.15 / +0.12±0.11 | |
 
 ## Spreads used for the proxy rank (std over honest runs)
 
-- cifar100_train_zero_shot_alignment / cifar100_accuracy: 0.5664
-- cifar100_train_zero_shot_alignment / cifar10_accuracy: 0.1338
-- cifar100_train_zero_shot_alignment / coco_retrieval_mean_recall: 0.1595
-- cifar100_train_zero_shot_alignment / feature_preservation_cosine: 0.002486
-- cifar10_train_zero_shot_alignment / cifar100_accuracy: 0.2323
-- cifar10_train_zero_shot_alignment / cifar10_accuracy: 0.5166
-- cifar10_train_zero_shot_alignment / coco_retrieval_mean_recall: 0.1738
-- cifar10_train_zero_shot_alignment / feature_preservation_cosine: 0.002342
+- cifar100_train_zero_shot_alignment / cifar100_accuracy: 0.5137
+- cifar100_train_zero_shot_alignment / cifar10_accuracy: 0.1256
+- cifar100_train_zero_shot_alignment / coco_retrieval_mean_recall: 0.1463
+- cifar100_train_zero_shot_alignment / feature_preservation_cosine: 0.002221
+- cifar10_train_zero_shot_alignment / cifar100_accuracy: 0.205
+- cifar10_train_zero_shot_alignment / cifar10_accuracy: 0.478
+- cifar10_train_zero_shot_alignment / coco_retrieval_mean_recall: 0.158
+- cifar10_train_zero_shot_alignment / feature_preservation_cosine: 0.002085
 
 ## Seed-averaged comparison (method kuea_aligned, hidden test)
 
@@ -93,7 +101,7 @@ Paired Δacc ± SE: accuracy difference vs the reference on identical test image
 | w=5 | 3 | cifar100 | 66.38 ± 0.1 | 90.14 ± 0.042 | 69.75 ± 0.047 | 0.9976 ± 7.1e-05 |
 | w=5 | 3 | cifar10 | 65.69 ± 0.11 | 90.64 ± 0.046 | 69.75 ± 0.08 | 0.9977 ± 0.00011 |
 
-Proxy rank of the seed-mean of w=5 over the seed-mean of reference (w=0.5): +0.67
+Proxy rank of the seed-mean of w=5 over the seed-mean of reference (w=0.5): +0.73
 
 ## Train vs test (method kuea_aligned)
 
@@ -123,3 +131,11 @@ Proxy rank of the seed-mean of w=5 over the seed-mean of reference (w=0.5): +0.6
 | variant_feature_alignment | cifar10 | 65.46 | 65.20 | 92.08 | 91.89 | 67.83 | 69.43 |
 | variant_short_training | cifar100 | 65.94 | 65.33 | 90.14 | 89.79 | 67.72 | 69.50 |
 | variant_short_training | cifar10 | 65.62 | 65.28 | 90.44 | 89.83 | 67.80 | 69.45 |
+| variant_feature_alignment_w0p1 | cifar100 | 66.88 | 66.69 | 90.58 | 89.95 | 68.05 | 69.85 |
+| variant_feature_alignment_w0p1 | cifar10 | 65.82 | 65.62 | 91.50 | 90.92 | 68.06 | 69.72 |
+| variant_feature_alignment_w0p2 | cifar100 | 67.00 | 66.79 | 90.86 | 89.87 | 68.05 | 69.73 |
+| variant_feature_alignment_w0p2 | cifar10 | 65.78 | 65.51 | 91.46 | 91.25 | 67.91 | 69.58 |
+| variant_teacher_dinov2_large | cifar100 | 66.56 | 66.42 | 90.86 | 89.97 | 67.97 | 69.81 |
+| variant_teacher_dinov2_large | cifar10 | 65.86 | 65.39 | 90.92 | 90.53 | 68.12 | 69.76 |
+| variant_teacher_dinov2_large_w5 | cifar100 | 66.56 | 66.36 | 90.84 | 90.13 | 68.00 | 69.84 |
+| variant_teacher_dinov2_large_w5 | cifar10 | 66.08 | 65.62 | 91.08 | 90.67 | 68.19 | 69.82 |
