@@ -15,11 +15,11 @@
           "feature_preservation_cosine": 1.0
         },
         "kuea_aligned": {
-          "cifar100_accuracy": 67.36999999999999,
-          "cifar10_accuracy": 89.95,
-          "transfer_zero_shot_accuracy": 57.83570032869585,
-          "coco_retrieval_mean_recall": 69.63844050963719,
-          "feature_preservation_cosine": 0.9900674404349378
+          "cifar100_accuracy": 67.29,
+          "cifar10_accuracy": 89.75999999999999,
+          "transfer_zero_shot_accuracy": 57.26786216575513,
+          "coco_retrieval_mean_recall": 70.03225733836491,
+          "feature_preservation_cosine": 0.9900744160016378
         }
       },
       "failures": {},
@@ -33,12 +33,28 @@
           "eurosat_accuracy": 51.34228187919463
         },
         "kuea_aligned": {
-          "caltech101_accuracy": 82.10768220617203,
-          "fer2013_accuracy": 36.11725663716815,
-          "pets_accuracy": 86.47026732133115,
-          "dtd_accuracy": 42.093784078516904,
-          "resisc45_accuracy": 49.330357142857146,
-          "eurosat_accuracy": 50.89485458612975
+          "caltech101_accuracy": 82.23900196979645,
+          "fer2013_accuracy": 33.54535398230089,
+          "pets_accuracy": 86.7430441898527,
+          "dtd_accuracy": 42.20283533260633,
+          "resisc45_accuracy": 52.00892857142857,
+          "eurosat_accuracy": 46.868008948545864
+        }
+      },
+      "uncorrected": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.07999897003174,
+          "cifar10_accuracy": 89.82999920845032,
+          "transfer_zero_shot_accuracy": 59.560130536556244,
+          "coco_retrieval_mean_recall": 69.33870961268742,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 67.28000044822693,
+          "cifar10_accuracy": 89.92999792098999,
+          "transfer_zero_shot_accuracy": 57.84184286991755,
+          "coco_retrieval_mean_recall": 69.57392444213231,
+          "feature_preservation_cosine": 0.9900744160016378
         }
       }
     },
@@ -53,11 +69,11 @@
           "feature_preservation_cosine": 1.0
         },
         "kuea_aligned": {
-          "cifar100_accuracy": 64.97,
-          "cifar10_accuracy": 92.02,
-          "transfer_zero_shot_accuracy": 58.00211806418943,
-          "coco_retrieval_mean_recall": 69.37768807013829,
-          "feature_preservation_cosine": 0.9908697114349693
+          "cifar100_accuracy": 65.56,
+          "cifar10_accuracy": 91.97999999999999,
+          "transfer_zero_shot_accuracy": 57.30787358313063,
+          "coco_retrieval_mean_recall": 69.85080589850743,
+          "feature_preservation_cosine": 0.9909485975901285
         }
       },
       "failures": {},
@@ -71,12 +87,28 @@
           "eurosat_accuracy": 51.34228187919463
         },
         "kuea_aligned": {
-          "caltech101_accuracy": 81.77938279711097,
-          "fer2013_accuracy": 37.334070796460175,
-          "pets_accuracy": 86.57937806873977,
-          "dtd_accuracy": 42.420937840785164,
-          "resisc45_accuracy": 49.93622448979592,
-          "eurosat_accuracy": 49.96271439224459
+          "caltech101_accuracy": 81.87787261982929,
+          "fer2013_accuracy": 35.508849557522126,
+          "pets_accuracy": 86.79759956355701,
+          "dtd_accuracy": 42.20283533260633,
+          "resisc45_accuracy": 52.00892857142857,
+          "eurosat_accuracy": 45.45115585384042
+        }
+      },
+      "uncorrected": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.07999897003174,
+          "cifar10_accuracy": 89.82999920845032,
+          "transfer_zero_shot_accuracy": 59.560130536556244,
+          "coco_retrieval_mean_recall": 69.33870961268742,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 65.25999903678894,
+          "cifar10_accuracy": 91.97999835014343,
+          "transfer_zero_shot_accuracy": 57.99552450577418,
+          "coco_retrieval_mean_recall": 69.45564498504002,
+          "feature_preservation_cosine": 0.9909485975901285
         }
       }
     }

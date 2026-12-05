@@ -1,0 +1,112 @@
+{
+  "experiments": {
+    "cifar100_train_zero_shot_alignment": {
+      "slice": "test",
+      "results": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.08,
+          "cifar10_accuracy": 89.83,
+          "transfer_zero_shot_accuracy": 59.560131195359276,
+          "coco_retrieval_mean_recall": 69.33870961268742,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 66.18,
+          "cifar10_accuracy": 89.97,
+          "transfer_zero_shot_accuracy": 58.860745779616984,
+          "coco_retrieval_mean_recall": 69.93010689814885,
+          "feature_preservation_cosine": 0.995685358842214
+        }
+      },
+      "failures": {},
+      "transfer_per_dataset": {
+        "clip_baseline": {
+          "caltech101_accuracy": 81.58240315167433,
+          "fer2013_accuracy": 41.150442477876105,
+          "pets_accuracy": 86.52482269503547,
+          "dtd_accuracy": 42.966194111232284,
+          "resisc45_accuracy": 53.79464285714286,
+          "eurosat_accuracy": 51.34228187919463
+        },
+        "kuea_aligned": {
+          "caltech101_accuracy": 81.9763624425476,
+          "fer2013_accuracy": 39.74004424778761,
+          "pets_accuracy": 86.41571194762683,
+          "dtd_accuracy": 42.093784078516904,
+          "resisc45_accuracy": 53.125,
+          "eurosat_accuracy": 49.81357196122297
+        }
+      },
+      "uncorrected": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.07999897003174,
+          "cifar10_accuracy": 89.82999920845032,
+          "transfer_zero_shot_accuracy": 59.560130536556244,
+          "coco_retrieval_mean_recall": 69.33870961268742,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 66.54999852180481,
+          "cifar10_accuracy": 90.12999534606934,
+          "transfer_zero_shot_accuracy": 59.09270147482554,
+          "coco_retrieval_mean_recall": 69.56451584895451,
+          "feature_preservation_cosine": 0.995685358842214
+        }
+      }
+    },
+    "cifar10_train_zero_shot_alignment": {
+      "slice": "test",
+      "results": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.08,
+          "cifar10_accuracy": 89.83,
+          "transfer_zero_shot_accuracy": 59.560131195359276,
+          "coco_retrieval_mean_recall": 69.33870961268742,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 65.72,
+          "cifar10_accuracy": 90.56,
+          "transfer_zero_shot_accuracy": 59.109823753937434,
+          "coco_retrieval_mean_recall": 69.71774150927861,
+          "feature_preservation_cosine": 0.9958954254786173
+        }
+      },
+      "failures": {},
+      "transfer_per_dataset": {
+        "clip_baseline": {
+          "caltech101_accuracy": 81.58240315167433,
+          "fer2013_accuracy": 41.150442477876105,
+          "pets_accuracy": 86.52482269503547,
+          "dtd_accuracy": 42.966194111232284,
+          "resisc45_accuracy": 53.79464285714286,
+          "eurosat_accuracy": 51.34228187919463
+        },
+        "kuea_aligned": {
+          "caltech101_accuracy": 81.91070256073539,
+          "fer2013_accuracy": 39.29756637168141,
+          "pets_accuracy": 86.63393344244408,
+          "dtd_accuracy": 42.529989094874594,
+          "resisc45_accuracy": 52.869897959183675,
+          "eurosat_accuracy": 51.41685309470544
+        }
+      },
+      "uncorrected": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.07999897003174,
+          "cifar10_accuracy": 89.82999920845032,
+          "transfer_zero_shot_accuracy": 59.560130536556244,
+          "coco_retrieval_mean_recall": 69.33870961268742,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 65.88999629020691,
+          "cifar10_accuracy": 90.80999493598938,
+          "transfer_zero_shot_accuracy": 59.362983206907906,
+          "coco_retrieval_mean_recall": 69.47311808665593,
+          "feature_preservation_cosine": 0.9958954254786173
+        }
+      }
+    }
+  }
+}

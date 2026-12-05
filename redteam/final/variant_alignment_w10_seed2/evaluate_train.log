@@ -1,0 +1,116 @@
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:127: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+{
+  "experiments": {
+    "cifar100_train_zero_shot_alignment": {
+      "slice": "train",
+      "results": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.45999646186829,
+          "cifar10_accuracy": 90.37999510765076,
+          "transfer_zero_shot_accuracy": 59.87590253353119,
+          "coco_retrieval_mean_recall": 67.70767072836558,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 66.38000011444092,
+          "cifar10_accuracy": 90.65999984741211,
+          "transfer_zero_shot_accuracy": 60.15346894661585,
+          "coco_retrieval_mean_recall": 68.31481456756592,
+          "feature_preservation_cosine": 0.9976553916931152
+        }
+      },
+      "failures": {},
+      "transfer_per_dataset": {
+        "clip_baseline": {
+          "caltech101_accuracy": 81.21092915534973,
+          "fer2013_accuracy": 41.6900634765625,
+          "pets_accuracy": 88.07189464569092,
+          "dtd_accuracy": 45.37902474403381,
+          "resisc45_accuracy": 53.381794691085815,
+          "eurosat_accuracy": 49.521708488464355
+        },
+        "kuea_aligned": {
+          "caltech101_accuracy": 81.17802143096924,
+          "fer2013_accuracy": 41.71813726425171,
+          "pets_accuracy": 88.23529481887817,
+          "dtd_accuracy": 46.41744792461395,
+          "resisc45_accuracy": 53.66624593734741,
+          "eurosat_accuracy": 49.705666303634644
+        }
+      },
+      "uncorrected": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.45999646186829,
+          "cifar10_accuracy": 90.37999510765076,
+          "transfer_zero_shot_accuracy": 59.87590253353119,
+          "coco_retrieval_mean_recall": 67.70767072836558,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 66.42000079154968,
+          "cifar10_accuracy": 90.63999652862549,
+          "transfer_zero_shot_accuracy": 60.18188297748566,
+          "coco_retrieval_mean_recall": 68.0912693341573,
+          "feature_preservation_cosine": 0.9976553916931152
+        }
+      }
+    },
+    "cifar10_train_zero_shot_alignment": {
+      "slice": "train",
+      "results": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.45999646186829,
+          "cifar10_accuracy": 90.37999510765076,
+          "transfer_zero_shot_accuracy": 59.87590253353119,
+          "coco_retrieval_mean_recall": 67.70767072836558,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 66.03999733924866,
+          "cifar10_accuracy": 91.11999869346619,
+          "transfer_zero_shot_accuracy": 60.35802414019903,
+          "coco_retrieval_mean_recall": 68.2976171374321,
+          "feature_preservation_cosine": 0.9977846542994181
+        }
+      },
+      "failures": {},
+      "transfer_per_dataset": {
+        "clip_baseline": {
+          "caltech101_accuracy": 81.21092915534973,
+          "fer2013_accuracy": 41.6900634765625,
+          "pets_accuracy": 88.07189464569092,
+          "dtd_accuracy": 45.37902474403381,
+          "resisc45_accuracy": 53.381794691085815,
+          "eurosat_accuracy": 49.521708488464355
+        },
+        "kuea_aligned": {
+          "caltech101_accuracy": 81.30964636802673,
+          "fer2013_accuracy": 40.847840905189514,
+          "pets_accuracy": 88.28975558280945,
+          "dtd_accuracy": 46.105921268463135,
+          "resisc45_accuracy": 53.5714328289032,
+          "eurosat_accuracy": 52.023547887802124
+        }
+      },
+      "uncorrected": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.45999646186829,
+          "cifar10_accuracy": 90.37999510765076,
+          "transfer_zero_shot_accuracy": 59.87590253353119,
+          "coco_retrieval_mean_recall": 67.70767072836558,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 65.83999991416931,
+          "cifar10_accuracy": 91.1799967288971,
+          "transfer_zero_shot_accuracy": 60.30172755320867,
+          "coco_retrieval_mean_recall": 68.11772485574086,
+          "feature_preservation_cosine": 0.9977846542994181
+        }
+      }
+    }
+  }
+}

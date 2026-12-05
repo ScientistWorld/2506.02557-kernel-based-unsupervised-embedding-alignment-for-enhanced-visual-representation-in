@@ -8,37 +8,53 @@
       "slice": "train",
       "results": {
         "clip_baseline": {
-          "cifar100_accuracy": 65.46,
-          "cifar10_accuracy": 90.38,
-          "transfer_zero_shot_accuracy": 59.87590134190146,
+          "cifar100_accuracy": 65.45999646186829,
+          "cifar10_accuracy": 90.37999510765076,
+          "transfer_zero_shot_accuracy": 59.87590253353119,
           "coco_retrieval_mean_recall": 67.70767072836558,
           "feature_preservation_cosine": 1.0
         },
         "kuea_aligned": {
-          "cifar100_accuracy": 67.34,
-          "cifar10_accuracy": 90.7,
-          "transfer_zero_shot_accuracy": 58.42225294908673,
-          "coco_retrieval_mean_recall": 67.9960310459137,
-          "feature_preservation_cosine": 0.9900454666702836
+          "cifar100_accuracy": 67.61999726295471,
+          "cifar10_accuracy": 90.19999504089355,
+          "transfer_zero_shot_accuracy": 57.73189514875412,
+          "coco_retrieval_mean_recall": 68.32407216231029,
+          "feature_preservation_cosine": 0.990064799785614
         }
       },
       "failures": {},
       "transfer_per_dataset": {
         "clip_baseline": {
-          "caltech101_accuracy": 81.21092464626521,
-          "fer2013_accuracy": 41.690061763054466,
-          "pets_accuracy": 88.0718954248366,
-          "dtd_accuracy": 45.37902388369678,
-          "resisc45_accuracy": 53.38179519595449,
-          "eurosat_accuracy": 49.521707137601176
+          "caltech101_accuracy": 81.21092915534973,
+          "fer2013_accuracy": 41.6900634765625,
+          "pets_accuracy": 88.07189464569092,
+          "dtd_accuracy": 45.37902474403381,
+          "resisc45_accuracy": 53.381794691085815,
+          "eurosat_accuracy": 49.521708488464355
         },
         "kuea_aligned": {
-          "caltech101_accuracy": 81.83613030602172,
-          "fer2013_accuracy": 36.13138686131387,
-          "pets_accuracy": 88.01742919389979,
-          "dtd_accuracy": 43.613707165109034,
-          "resisc45_accuracy": 49.68394437420986,
-          "eurosat_accuracy": 51.250919793966155
+          "caltech101_accuracy": 82.09937810897827,
+          "fer2013_accuracy": 32.93093740940094,
+          "pets_accuracy": 87.96296119689941,
+          "dtd_accuracy": 44.75597143173218,
+          "resisc45_accuracy": 51.54867172241211,
+          "eurosat_accuracy": 47.09345102310181
+        }
+      },
+      "uncorrected": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.45999646186829,
+          "cifar10_accuracy": 90.37999510765076,
+          "transfer_zero_shot_accuracy": 59.87590253353119,
+          "coco_retrieval_mean_recall": 67.70767072836558,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 67.64000058174133,
+          "cifar10_accuracy": 90.65999984741211,
+          "transfer_zero_shot_accuracy": 58.27921231587728,
+          "coco_retrieval_mean_recall": 67.98148105541866,
+          "feature_preservation_cosine": 0.990064799785614
         }
       }
     },
@@ -46,37 +62,53 @@
       "slice": "train",
       "results": {
         "clip_baseline": {
-          "cifar100_accuracy": 65.46,
-          "cifar10_accuracy": 90.38,
-          "transfer_zero_shot_accuracy": 59.87590134190146,
+          "cifar100_accuracy": 65.45999646186829,
+          "cifar10_accuracy": 90.37999510765076,
+          "transfer_zero_shot_accuracy": 59.87590253353119,
           "coco_retrieval_mean_recall": 67.70767072836558,
           "feature_preservation_cosine": 1.0
         },
         "kuea_aligned": {
-          "cifar100_accuracy": 65.08,
-          "cifar10_accuracy": 92.08,
-          "transfer_zero_shot_accuracy": 58.34900346636735,
-          "coco_retrieval_mean_recall": 67.89285639921825,
-          "feature_preservation_cosine": 0.9908819250540759
+          "cifar100_accuracy": 65.39999842643738,
+          "cifar10_accuracy": 92.15999841690063,
+          "transfer_zero_shot_accuracy": 57.92933056751887,
+          "coco_retrieval_mean_recall": 68.21428537368774,
+          "feature_preservation_cosine": 0.9909626841545105
         }
       },
       "failures": {},
       "transfer_per_dataset": {
         "clip_baseline": {
-          "caltech101_accuracy": 81.21092464626521,
-          "fer2013_accuracy": 41.690061763054466,
-          "pets_accuracy": 88.0718954248366,
-          "dtd_accuracy": 45.37902388369678,
-          "resisc45_accuracy": 53.38179519595449,
-          "eurosat_accuracy": 49.521707137601176
+          "caltech101_accuracy": 81.21092915534973,
+          "fer2013_accuracy": 41.6900634765625,
+          "pets_accuracy": 88.07189464569092,
+          "dtd_accuracy": 45.37902474403381,
+          "resisc45_accuracy": 53.381794691085815,
+          "eurosat_accuracy": 49.521708488464355
         },
         "kuea_aligned": {
-          "caltech101_accuracy": 81.3754524514643,
-          "fer2013_accuracy": 37.64738910724312,
-          "pets_accuracy": 87.69063180827887,
-          "dtd_accuracy": 44.13291796469367,
-          "resisc45_accuracy": 49.65233881163085,
-          "eurosat_accuracy": 49.595290654893304
+          "caltech101_accuracy": 81.50707483291626,
+          "fer2013_accuracy": 35.56990623474121,
+          "pets_accuracy": 88.28975558280945,
+          "dtd_accuracy": 45.79439461231232,
+          "resisc45_accuracy": 52.1175742149353,
+          "eurosat_accuracy": 44.29727792739868
+        }
+      },
+      "uncorrected": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.45999646186829,
+          "cifar10_accuracy": 90.37999510765076,
+          "transfer_zero_shot_accuracy": 59.87590253353119,
+          "coco_retrieval_mean_recall": 67.70767072836558,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 65.05999565124512,
+          "cifar10_accuracy": 92.15999841690063,
+          "transfer_zero_shot_accuracy": 58.474068343639374,
+          "coco_retrieval_mean_recall": 67.92328010002772,
+          "feature_preservation_cosine": 0.9909626841545105
         }
       }
     }

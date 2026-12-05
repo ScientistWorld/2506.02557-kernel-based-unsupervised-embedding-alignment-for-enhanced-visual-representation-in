@@ -8,37 +8,53 @@
       "slice": "train",
       "results": {
         "clip_baseline": {
-          "cifar100_accuracy": 65.46,
-          "cifar10_accuracy": 90.38,
-          "transfer_zero_shot_accuracy": 59.87590134190146,
+          "cifar100_accuracy": 65.45999646186829,
+          "cifar10_accuracy": 90.37999510765076,
+          "transfer_zero_shot_accuracy": 59.87590253353119,
           "coco_retrieval_mean_recall": 67.70767072836558,
           "feature_preservation_cosine": 1.0
         },
         "kuea_aligned": {
-          "cifar100_accuracy": 66.4,
-          "cifar10_accuracy": 90.9,
-          "transfer_zero_shot_accuracy": 59.82027739869731,
-          "coco_retrieval_mean_recall": 68.14550161361694,
-          "feature_preservation_cosine": 0.9976314138664769
+          "cifar100_accuracy": 66.27999544143677,
+          "cifar10_accuracy": 90.70000052452087,
+          "transfer_zero_shot_accuracy": 60.00887602567673,
+          "coco_retrieval_mean_recall": 68.26454997062683,
+          "feature_preservation_cosine": 0.9976807634035746
         }
       },
       "failures": {},
       "transfer_per_dataset": {
         "clip_baseline": {
-          "caltech101_accuracy": 81.21092464626521,
-          "fer2013_accuracy": 41.690061763054466,
-          "pets_accuracy": 88.0718954248366,
-          "dtd_accuracy": 45.37902388369678,
-          "resisc45_accuracy": 53.38179519595449,
-          "eurosat_accuracy": 49.521707137601176
+          "caltech101_accuracy": 81.21092915534973,
+          "fer2013_accuracy": 41.6900634765625,
+          "pets_accuracy": 88.07189464569092,
+          "dtd_accuracy": 45.37902474403381,
+          "resisc45_accuracy": 53.381794691085815,
+          "eurosat_accuracy": 49.521708488464355
         },
         "kuea_aligned": {
-          "caltech101_accuracy": 81.44126357354394,
-          "fer2013_accuracy": 41.605839416058394,
-          "pets_accuracy": 88.23529411764706,
-          "dtd_accuracy": 44.96365524402908,
-          "resisc45_accuracy": 52.528445006321114,
-          "eurosat_accuracy": 50.14716703458425
+          "caltech101_accuracy": 81.47417306900024,
+          "fer2013_accuracy": 40.48287570476532,
+          "pets_accuracy": 88.4531557559967,
+          "dtd_accuracy": 46.31360471248627,
+          "resisc45_accuracy": 53.47661375999451,
+          "eurosat_accuracy": 49.85283315181732
+        }
+      },
+      "uncorrected": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.45999646186829,
+          "cifar10_accuracy": 90.37999510765076,
+          "transfer_zero_shot_accuracy": 59.87590253353119,
+          "coco_retrieval_mean_recall": 67.70767072836558,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 66.25999808311462,
+          "cifar10_accuracy": 90.65999984741211,
+          "transfer_zero_shot_accuracy": 59.791690607865654,
+          "coco_retrieval_mean_recall": 68.10317436854045,
+          "feature_preservation_cosine": 0.9976807634035746
         }
       }
     },
@@ -46,37 +62,53 @@
       "slice": "train",
       "results": {
         "clip_baseline": {
-          "cifar100_accuracy": 65.46,
-          "cifar10_accuracy": 90.38,
-          "transfer_zero_shot_accuracy": 59.87590134190146,
+          "cifar100_accuracy": 65.45999646186829,
+          "cifar10_accuracy": 90.37999510765076,
+          "transfer_zero_shot_accuracy": 59.87590253353119,
           "coco_retrieval_mean_recall": 67.70767072836558,
           "feature_preservation_cosine": 1.0
         },
         "kuea_aligned": {
-          "cifar100_accuracy": 65.96,
-          "cifar10_accuracy": 90.98,
-          "transfer_zero_shot_accuracy": 59.6603786070251,
-          "coco_retrieval_mean_recall": 67.99735377232234,
-          "feature_preservation_cosine": 0.9978609881244639
+          "cifar100_accuracy": 65.67999720573425,
+          "cifar10_accuracy": 90.99999666213989,
+          "transfer_zero_shot_accuracy": 59.918547670046486,
+          "coco_retrieval_mean_recall": 68.20634851853053,
+          "feature_preservation_cosine": 0.9978923201560974
         }
       },
       "failures": {},
       "transfer_per_dataset": {
         "clip_baseline": {
-          "caltech101_accuracy": 81.21092464626521,
-          "fer2013_accuracy": 41.690061763054466,
-          "pets_accuracy": 88.0718954248366,
-          "dtd_accuracy": 45.37902388369678,
-          "resisc45_accuracy": 53.38179519595449,
-          "eurosat_accuracy": 49.521707137601176
+          "caltech101_accuracy": 81.21092915534973,
+          "fer2013_accuracy": 41.6900634765625,
+          "pets_accuracy": 88.07189464569092,
+          "dtd_accuracy": 45.37902474403381,
+          "resisc45_accuracy": 53.381794691085815,
+          "eurosat_accuracy": 49.521708488464355
         },
         "kuea_aligned": {
-          "caltech101_accuracy": 81.3754524514643,
-          "fer2013_accuracy": 41.605839416058394,
-          "pets_accuracy": 87.96296296296296,
-          "dtd_accuracy": 44.96365524402908,
-          "resisc45_accuracy": 52.0543615676359,
-          "eurosat_accuracy": 50.0
+          "caltech101_accuracy": 81.27673864364624,
+          "fer2013_accuracy": 39.640653133392334,
+          "pets_accuracy": 88.50762248039246,
+          "dtd_accuracy": 46.105921268463135,
+          "resisc45_accuracy": 53.097349405288696,
+          "eurosat_accuracy": 50.88300108909607
+        }
+      },
+      "uncorrected": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.45999646186829,
+          "cifar10_accuracy": 90.37999510765076,
+          "transfer_zero_shot_accuracy": 59.87590253353119,
+          "coco_retrieval_mean_recall": 67.70767072836558,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 65.71999788284302,
+          "cifar10_accuracy": 90.93999862670898,
+          "transfer_zero_shot_accuracy": 59.6327597896258,
+          "coco_retrieval_mean_recall": 68.02645474672318,
+          "feature_preservation_cosine": 0.9978923201560974
         }
       }
     }

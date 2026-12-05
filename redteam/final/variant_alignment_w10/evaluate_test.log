@@ -15,11 +15,11 @@
           "feature_preservation_cosine": 1.0
         },
         "kuea_aligned": {
-          "cifar100_accuracy": 66.4,
-          "cifar10_accuracy": 90.0,
-          "transfer_zero_shot_accuracy": 59.19161429172447,
-          "coco_retrieval_mean_recall": 69.75671996672948,
-          "feature_preservation_cosine": 0.9976967742263629
+          "cifar100_accuracy": 66.31,
+          "cifar10_accuracy": 90.14999999999999,
+          "transfer_zero_shot_accuracy": 59.26625711911529,
+          "coco_retrieval_mean_recall": 69.84005322058995,
+          "feature_preservation_cosine": 0.9976979692776998
         }
       },
       "failures": {},
@@ -33,12 +33,28 @@
           "eurosat_accuracy": 51.34228187919463
         },
         "kuea_aligned": {
-          "caltech101_accuracy": 82.07485226526592,
-          "fer2013_accuracy": 41.92477876106195,
-          "pets_accuracy": 86.30660120021822,
-          "dtd_accuracy": 41.657579062159215,
-          "resisc45_accuracy": 52.10459183673469,
-          "eurosat_accuracy": 51.08128262490679
+          "caltech101_accuracy": 81.84504267892318,
+          "fer2013_accuracy": 40.81858407079646,
+          "pets_accuracy": 86.08837970540098,
+          "dtd_accuracy": 42.420937840785164,
+          "resisc45_accuracy": 53.15688775510205,
+          "eurosat_accuracy": 51.26771066368382
+        }
+      },
+      "uncorrected": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.07999897003174,
+          "cifar10_accuracy": 89.82999920845032,
+          "transfer_zero_shot_accuracy": 59.560130536556244,
+          "coco_retrieval_mean_recall": 69.33870961268742,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 66.26999974250793,
+          "cifar10_accuracy": 90.16000032424927,
+          "transfer_zero_shot_accuracy": 59.0670054157575,
+          "coco_retrieval_mean_recall": 69.68548347552617,
+          "feature_preservation_cosine": 0.9976979692776998
         }
       }
     },
@@ -53,11 +69,11 @@
           "feature_preservation_cosine": 1.0
         },
         "kuea_aligned": {
-          "cifar100_accuracy": 65.95,
-          "cifar10_accuracy": 90.60000000000001,
-          "transfer_zero_shot_accuracy": 59.24023089398164,
-          "coco_retrieval_mean_recall": 69.61155881484349,
-          "feature_preservation_cosine": 0.9980479555027459
+          "cifar100_accuracy": 65.74,
+          "cifar10_accuracy": 90.67,
+          "transfer_zero_shot_accuracy": 59.384484035180414,
+          "coco_retrieval_mean_recall": 69.85080589850743,
+          "feature_preservation_cosine": 0.998050332069397
         }
       },
       "failures": {},
@@ -71,12 +87,28 @@
           "eurosat_accuracy": 51.34228187919463
         },
         "kuea_aligned": {
-          "caltech101_accuracy": 82.17334208798425,
-          "fer2013_accuracy": 41.758849557522126,
-          "pets_accuracy": 86.7430441898527,
-          "dtd_accuracy": 42.20283533260633,
-          "resisc45_accuracy": 51.817602040816325,
-          "eurosat_accuracy": 50.74571215510812
+          "caltech101_accuracy": 82.00919238345371,
+          "fer2013_accuracy": 40.652654867256636,
+          "pets_accuracy": 86.96126568466994,
+          "dtd_accuracy": 42.529989094874594,
+          "resisc45_accuracy": 52.77423469387755,
+          "eurosat_accuracy": 51.37956748695004
+        }
+      },
+      "uncorrected": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.07999897003174,
+          "cifar10_accuracy": 89.82999920845032,
+          "transfer_zero_shot_accuracy": 59.560130536556244,
+          "coco_retrieval_mean_recall": 69.33870961268742,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 65.77000021934509,
+          "cifar10_accuracy": 90.72999954223633,
+          "transfer_zero_shot_accuracy": 59.12748376528422,
+          "coco_retrieval_mean_recall": 69.68010713656743,
+          "feature_preservation_cosine": 0.998050332069397
         }
       }
     }

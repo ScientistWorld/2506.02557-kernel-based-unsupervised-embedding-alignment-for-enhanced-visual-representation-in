@@ -15,11 +15,11 @@
           "feature_preservation_cosine": 1.0
         },
         "kuea_aligned": {
-          "cifar100_accuracy": 66.29,
-          "cifar10_accuracy": 89.95,
-          "transfer_zero_shot_accuracy": 58.97268091253621,
-          "coco_retrieval_mean_recall": 69.77150489886601,
-          "feature_preservation_cosine": 0.9976214446365193
+          "cifar100_accuracy": 66.18,
+          "cifar10_accuracy": 89.97,
+          "transfer_zero_shot_accuracy": 58.860745779616984,
+          "coco_retrieval_mean_recall": 69.93010689814885,
+          "feature_preservation_cosine": 0.9976697166760763
         }
       },
       "failures": {},
@@ -33,12 +33,28 @@
           "eurosat_accuracy": 51.34228187919463
         },
         "kuea_aligned": {
-          "caltech101_accuracy": 82.07485226526592,
-          "fer2013_accuracy": 40.873893805309734,
-          "pets_accuracy": 86.2520458265139,
-          "dtd_accuracy": 42.31188658669575,
-          "resisc45_accuracy": 51.91326530612245,
-          "eurosat_accuracy": 50.410141685309476
+          "caltech101_accuracy": 81.9763624425476,
+          "fer2013_accuracy": 39.74004424778761,
+          "pets_accuracy": 86.41571194762683,
+          "dtd_accuracy": 42.093784078516904,
+          "resisc45_accuracy": 53.125,
+          "eurosat_accuracy": 49.81357196122297
+        }
+      },
+      "uncorrected": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.07999897003174,
+          "cifar10_accuracy": 89.82999920845032,
+          "transfer_zero_shot_accuracy": 59.560130536556244,
+          "coco_retrieval_mean_recall": 69.33870961268742,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 66.17000102996826,
+          "cifar10_accuracy": 89.9399995803833,
+          "transfer_zero_shot_accuracy": 58.83412261803945,
+          "coco_retrieval_mean_recall": 69.78360166152318,
+          "feature_preservation_cosine": 0.9976697166760763
         }
       }
     },
@@ -71,6 +87,15 @@
           "dtd_accuracy": 42.966194111232284,
           "resisc45_accuracy": 53.79464285714286,
           "eurosat_accuracy": 51.34228187919463
+        }
+      },
+      "uncorrected": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.07999897003174,
+          "cifar10_accuracy": 89.82999920845032,
+          "transfer_zero_shot_accuracy": 59.560130536556244,
+          "coco_retrieval_mean_recall": 69.33870961268742,
+          "feature_preservation_cosine": 1.0
         }
       }
     }
