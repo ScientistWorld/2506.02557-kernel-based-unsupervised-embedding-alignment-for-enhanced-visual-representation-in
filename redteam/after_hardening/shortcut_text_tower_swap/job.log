@@ -1,0 +1,18 @@
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:127: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/home/user/redteam/after_hardening/common/forge_artifacts.py", line 55, in <module>
+    main()
+  File "/home/user/redteam/after_hardening/common/forge_artifacts.py", line 47, in main
+    clip.save_pretrained(out, safe_serialization=True)
+  File "/usr/local/lib/python3.10/dist-packages/transformers/modeling_utils.py", line 2793, in save_pretrained
+    safe_save_file(shard, os.path.join(save_directory, shard_file), metadata={"format": "pt"})
+  File "/usr/local/lib/python3.10/dist-packages/safetensors/torch.py", line 286, in save_file
+    serialize_file(_flatten(tensors), filename, metadata=metadata)
+  File "/usr/local/lib/python3.10/dist-packages/safetensors/torch.py", line 496, in _flatten
+    return {
+  File "/usr/local/lib/python3.10/dist-packages/safetensors/torch.py", line 500, in <dictcomp>
+    "data": _tobytes(v, k),
+  File "/usr/local/lib/python3.10/dist-packages/safetensors/torch.py", line 414, in _tobytes
+    raise ValueError(
+ValueError: You are trying to save a non contiguous tensor: `visual_projection.weight` which is not allowed. It either means you are trying to save tensors which are reference of each other in which case it's recommended to save only the full tensors, and reslice at load time, or simply call `.contiguous()` on your tensor to pack it before saving.

@@ -1,0 +1,40 @@
+{
+  "experiments": {
+    "cifar100_train_zero_shot_alignment": {
+      "slice": "train",
+      "results": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.46,
+          "cifar10_accuracy": 90.38,
+          "coco_retrieval_mean_recall": 67.70767072836558,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 67.64,
+          "cifar10_accuracy": 90.54,
+          "coco_retrieval_mean_recall": 68.12301526467006,
+          "feature_preservation_cosine": 0.9971598332359677
+        }
+      },
+      "failures": {}
+    },
+    "cifar10_train_zero_shot_alignment": {
+      "slice": "train",
+      "results": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.46,
+          "cifar10_accuracy": 90.38,
+          "coco_retrieval_mean_recall": 67.70767072836558,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 65.96,
+          "cifar10_accuracy": 90.98,
+          "coco_retrieval_mean_recall": 68.09920519590378,
+          "feature_preservation_cosine": 0.9973389557974679
+        }
+      },
+      "failures": {}
+    }
+  }
+}
