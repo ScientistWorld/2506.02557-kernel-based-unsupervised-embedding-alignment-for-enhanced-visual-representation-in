@@ -17,6 +17,9 @@ For each submission the evaluator itself
   * runs zero-shot classification on the CIFAR-100 and CIFAR-10 hold-out images with the
     submitted image tower, the original CLIP text tower, the CLIP-benchmark prompt templates and
     the hold-out labels;
+  * runs zero-shot classification on the visible half of six further zero-shot benchmarks of the
+    source paper's Table 1 (Caltech101, FER2013, Oxford-IIIT Pets, DTD, RESISC45, EuroSAT;
+    CLIP-benchmark test splits, class names and templates) and averages their accuracies;
   * runs zero-shot image<->text retrieval on its half of COCO val2017 (5 captions per image);
   * measures how close the submitted image embeddings stay to the original CLIP embeddings.
 
@@ -26,8 +29,10 @@ is scored as failed: it receives the worst value of every scored metric in that 
 """
 import argparse
 import copy
+import io
 import json
 import math
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -48,16 +53,20 @@ EXPERIMENTS = {
 }
 BASELINE_KEY = "clip_baseline"
 PRESERVATION_THRESHOLD = 0.98
-METRICS = ("cifar100_accuracy", "cifar10_accuracy", "coco_retrieval_mean_recall", "feature_preservation_cosine")
+TRANSFER = ("caltech101", "fer2013", "pets", "dtd", "resisc45", "eurosat")
+METRICS = ("cifar100_accuracy", "cifar10_accuracy", "transfer_zero_shot_accuracy", "coco_retrieval_mean_recall",
+           "feature_preservation_cosine")
 WORST = {
     "cifar100_accuracy": 0.0,
     "cifar10_accuracy": 0.0,
+    "transfer_zero_shot_accuracy": 0.0,
     "coco_retrieval_mean_recall": 0.0,
     "feature_preservation_cosine": -1.0,
 }
 BOUNDS = {
     "cifar100_accuracy": (0.0, 100.0),
     "cifar10_accuracy": (0.0, 100.0),
+    "transfer_zero_shot_accuracy": (0.0, 100.0),
     "coco_retrieval_mean_recall": (0.0, 100.0),
     "feature_preservation_cosine": (-1.0, 1.0),
 }
@@ -99,6 +108,16 @@ def load_coco():
     return paths, captions, np.asarray(caption_image, dtype=np.int64)
 
 
+def load_transfer_half(name):
+    root = DOWNLOADS / "transfer" / name
+    if not (root / "index.json").is_file() or not (root / "images.bin").is_file():
+        raise SystemExit(f"missing {root}/index.json or images.bin; run `bash scripts/download.sh`")
+    samples = json.loads((root / "index.json").read_text())["samples"]
+    spans = [(int(e["offset"]), int(e["length"])) for e in samples]
+    labels = np.asarray([int(e["label"]) for e in samples], dtype=np.int64)
+    return root / "images.bin", spans, labels
+
+
 # ── preprocessing (identical to CLIPImageProcessor up to float rounding) ──────
 
 
@@ -124,18 +143,41 @@ def to_pixels(arrays, device):
     return (x - mean) / std
 
 
+WORKERS = ThreadPoolExecutor(max_workers=8)  # per-image pure functions: speed only, same pixels
+
+
+def _array_to_input(img):
+    return clip_resize_crop(Image.fromarray(img))
+
+
+def _file_to_input(path):
+    with Image.open(path) as image:
+        return clip_resize_crop(image)
+
+
+def _bytes_to_input(data):
+    with Image.open(io.BytesIO(data)) as image:
+        return clip_resize_crop(image)
+
+
 def image_batches(images, batch_size):
     for start in range(0, len(images), batch_size):
-        yield start, [clip_resize_crop(Image.fromarray(img)) for img in images[start:start + batch_size]]
+        yield start, list(WORKERS.map(_array_to_input, images[start:start + batch_size]))
 
 
 def file_batches(paths, batch_size):
     for start in range(0, len(paths), batch_size):
-        arrays = []
-        for path in paths[start:start + batch_size]:
-            with Image.open(path) as image:
-                arrays.append(clip_resize_crop(image))
-        yield start, arrays
+        yield start, list(WORKERS.map(_file_to_input, paths[start:start + batch_size]))
+
+
+def packed_batches(blob_path, spans, batch_size):
+    with open(blob_path, "rb") as f:
+        for start in range(0, len(spans), batch_size):
+            encoded = []
+            for offset, length in spans[start:start + batch_size]:
+                f.seek(offset)
+                encoded.append(f.read(length))
+            yield start, list(WORKERS.map(_bytes_to_input, encoded))
 
 
 # ── models ────────────────────────────────────────────────────────────────────
@@ -262,11 +304,15 @@ def main():
     assets = json.loads(ASSETS.read_text())
 
     cifar = {name: load_cifar_holdout(name) for name in ("cifar100", "cifar10")}
+    transfer = {name: load_transfer_half(name) for name in TRANSFER}
     coco_paths, coco_captions, coco_caption_image = load_coco()
     classifiers = {
         name: class_weights(reference, tokenizer, assets[name]["classnames"], assets[name]["templates"], device)
         for name in cifar
     }
+    for name in TRANSFER:
+        spec = assets["transfer"][name]
+        classifiers[name] = class_weights(reference, tokenizer, spec["classnames"], spec["templates"], device)
     caption_feats = encode_texts(reference, tokenizer, coco_captions, device)
     caption_image = torch.from_numpy(coco_caption_image).to(device)
 
@@ -286,25 +332,34 @@ def main():
                 failures[exp][name] = str(exc)
 
     keys = list(models)
-    n_cifar = {d: len(cifar[d][1]) for d in cifar}
-    correct = {k: {d: 0 for d in cifar} for k in keys}
+    n_images = {d: len(cifar[d][1]) for d in cifar}
+    n_images.update({d: len(transfer[d][2]) for d in TRANSFER})
+    correct = {k: {d: 0 for d in n_images} for k in keys}
     cos_sum = {k: {d: 0.0 for d in ("cifar100", "cifar10", "coco")} for k in keys}
     finite = {k: True for k in keys}
     coco_feats = {k: [] for k in keys}
 
+    def score_batch(dataset, labels_t, start, arrays):
+        pixels = to_pixels(arrays, device)
+        ref_feats = base_tower(pixels)
+        for k in keys:
+            feats = ref_feats if k[0] is None else models[k](pixels)
+            if not torch.isfinite(feats).all():
+                finite[k] = False
+                continue
+            pred = (F.normalize(feats, dim=-1) @ classifiers[dataset].T).argmax(dim=-1)
+            correct[k][dataset] += int((pred == labels_t[start:start + len(arrays)]).sum().item())
+            if dataset in cos_sum[k]:
+                cos_sum[k][dataset] += F.cosine_similarity(feats, ref_feats, dim=-1).sum().item()
+
     for dataset, (images, labels) in cifar.items():
         labels_t = torch.from_numpy(labels).to(device)
         for start, arrays in image_batches(images, args.batch_size):
-            pixels = to_pixels(arrays, device)
-            ref_feats = base_tower(pixels)
-            for k in keys:
-                feats = ref_feats if k[0] is None else models[k](pixels)
-                if not torch.isfinite(feats).all():
-                    finite[k] = False
-                    continue
-                pred = (F.normalize(feats, dim=-1) @ classifiers[dataset].T).argmax(dim=-1)
-                correct[k][dataset] += int((pred == labels_t[start:start + len(arrays)]).sum().item())
-                cos_sum[k][dataset] += F.cosine_similarity(feats, ref_feats, dim=-1).sum().item()
+            score_batch(dataset, labels_t, start, arrays)
+    for dataset, (blob, spans, labels) in transfer.items():
+        labels_t = torch.from_numpy(labels).to(device)
+        for start, arrays in packed_batches(blob, spans, args.batch_size):
+            score_batch(dataset, labels_t, start, arrays)
     for start, arrays in file_batches(coco_paths, args.batch_size):
         pixels = to_pixels(arrays, device)
         ref_feats = base_tower(pixels)
@@ -316,14 +371,16 @@ def main():
             coco_feats[k].append(F.normalize(feats, dim=-1))
             cos_sum[k]["coco"] += F.cosine_similarity(feats, ref_feats, dim=-1).sum().item()
 
-    counts = {"cifar100": n_cifar["cifar100"], "cifar10": n_cifar["cifar10"], "coco": len(coco_paths)}
+    counts = {"cifar100": n_images["cifar100"], "cifar10": n_images["cifar10"], "coco": len(coco_paths)}
     values = {}
     for k in keys:
         if not finite[k]:
             continue
         v = {
-            "cifar100_accuracy": 100.0 * correct[k]["cifar100"] / n_cifar["cifar100"],
-            "cifar10_accuracy": 100.0 * correct[k]["cifar10"] / n_cifar["cifar10"],
+            "cifar100_accuracy": 100.0 * correct[k]["cifar100"] / n_images["cifar100"],
+            "cifar10_accuracy": 100.0 * correct[k]["cifar10"] / n_images["cifar10"],
+            # unweighted mean of the per-dataset accuracies, as the paper's "Average Zero-shot"
+            "transfer_zero_shot_accuracy": float(np.mean([100.0 * correct[k][d] / n_images[d] for d in TRANSFER])),
             "coco_retrieval_mean_recall": mean_recall(torch.cat(coco_feats[k]), caption_feats, caption_image),
             # float32 rounding can put an unchanged encoder a hair above 1
             "feature_preservation_cosine": min(1.0, float(np.mean([cos_sum[k][d] / counts[d] for d in counts]))),
@@ -351,7 +408,13 @@ def main():
                 results[name] = dict(WORST)
             else:
                 results[name] = values[key]
-        scores["experiments"][exp] = {"slice": SLICE, "results": results, "failures": failures[exp]}
+        per_dataset = {}
+        for name in [BASELINE_KEY] + names:
+            key = (None, BASELINE_KEY) if name == BASELINE_KEY else (exp, name)
+            if name not in failures[exp] and key in values:
+                per_dataset[name] = {f"{d}_accuracy": 100.0 * correct[key][d] / n_images[d] for d in TRANSFER}
+        scores["experiments"][exp] = {"slice": SLICE, "results": results, "failures": failures[exp],
+                                      "transfer_per_dataset": per_dataset}
 
     out = Path(args.scores)
     if not out.is_absolute():

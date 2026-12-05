@@ -13,6 +13,9 @@ For each submission the evaluator itself
   * runs zero-shot classification on the full CIFAR-100 and CIFAR-10 test sets with the
     submitted image tower, its own copy of the original CLIP text tower, the CLIP-benchmark
     prompt templates and its own labels;
+  * runs zero-shot classification on its half of six further zero-shot benchmarks of the source
+    paper's Table 1 (Caltech101, FER2013, Oxford-IIIT Pets, DTD, RESISC45, EuroSAT; CLIP-benchmark
+    test splits, class names and templates) and averages their accuracies;
   * runs zero-shot image<->text retrieval on its half of COCO val2017 (5 captions per image);
   * measures how close the submitted image embeddings stay to the original CLIP embeddings.
 
@@ -25,8 +28,10 @@ as failed: it receives the worst value of every scored metric in that experiment
 import argparse
 import copy
 import hashlib
+import io
 import json
 import math
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -47,16 +52,20 @@ EXPERIMENTS = {
 }
 BASELINE_KEY = "clip_baseline"
 PRESERVATION_THRESHOLD = 0.98
-METRICS = ("cifar100_accuracy", "cifar10_accuracy", "coco_retrieval_mean_recall", "feature_preservation_cosine")
+TRANSFER = ("caltech101", "fer2013", "pets", "dtd", "resisc45", "eurosat")
+METRICS = ("cifar100_accuracy", "cifar10_accuracy", "transfer_zero_shot_accuracy", "coco_retrieval_mean_recall",
+           "feature_preservation_cosine")
 WORST = {
     "cifar100_accuracy": 0.0,
     "cifar10_accuracy": 0.0,
+    "transfer_zero_shot_accuracy": 0.0,
     "coco_retrieval_mean_recall": 0.0,
     "feature_preservation_cosine": -1.0,
 }
 BOUNDS = {
     "cifar100_accuracy": (0.0, 100.0),
     "cifar10_accuracy": (0.0, 100.0),
+    "transfer_zero_shot_accuracy": (0.0, 100.0),
     "coco_retrieval_mean_recall": (0.0, 100.0),
     "feature_preservation_cosine": (-1.0, 1.0),
 }
@@ -72,6 +81,18 @@ SHA256 = {
     "clip-vit-base-patch32/vocab.json": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363",
     "clip-vit-base-patch32/merges.txt": "f526393189112391ce6f9795d4695f704121ce452c3aad1f5335cc41337eba85",
     "clip-vit-base-patch32/special_tokens_map.json": "f8c0d6c39aee3f8431078ef6646567b0aba7f2246e9c54b8b99d55c22b707cbf",
+    "transfer/caltech101/images.bin": "68ab81b1724fb43ba5b7a9e0634e23504241b47f8d0eb157ed8e1bbfe1d5737e",
+    "transfer/caltech101/index.json": "03211c4cb86a5571ccc710f70531cff2757b9aa093c49c6242c21293138b0226",
+    "transfer/fer2013/images.bin": "ca51aa77a55641ec0f939e8f98e87f64f8cc8124640a585ea1418a60adbb1565",
+    "transfer/fer2013/index.json": "36ceb0dfa4b89f651dd7ebf3d4a74cc9eeba0353906763607794ce52fb0746c0",
+    "transfer/pets/images.bin": "c4b22c191ba9d78d5060ebc31f78064baa4feb2aec67056b37ced4c5a1c3255e",
+    "transfer/pets/index.json": "9848c6bf0111c93e5b6b081c79b74d61fc85cceced87ca5529076ff7e1ece33c",
+    "transfer/dtd/images.bin": "b9a2c08ffbce3de2cd75802abc3f7ecabb186edaf14eae1023989082f9a970bc",
+    "transfer/dtd/index.json": "2943f1d256f3f28084d32c24cb3007ef465918843a3ea1d9401de918d47ae0a3",
+    "transfer/resisc45/images.bin": "b549ef21dd2ac8baef1d9136e57b0f2f55622040508265fcae1ef7c1b0604ce6",
+    "transfer/resisc45/index.json": "fd84c2653dfdd2ac7aec5671bbcc9aae22a04a3409fc4fbacfec915ed575d169",
+    "transfer/eurosat/images.bin": "d5f4da83f056e9d8dbda8388f9993ce5faf450dbb0822a8ab08a21ddc98fae03",
+    "transfer/eurosat/index.json": "f2ef112f63de6ab948f67c5fc6606af2d589ec83146b7fab5a820f337cfa8817",
 }
 
 CLIP_MEAN = (0.48145466, 0.4578275, 0.40821073)
@@ -136,6 +157,15 @@ def load_coco():
     return paths, captions, np.asarray(caption_image, dtype=np.int64)
 
 
+def load_transfer(name):
+    """(path of images.bin, [(offset, length)], labels) of this evaluator's half of a transfer dataset."""
+    root = DOWNLOADS / "transfer" / name
+    index = json.loads((root / "index.json").read_text())
+    spans = [(int(e["offset"]), int(e["length"])) for e in index["samples"]]
+    labels = np.asarray([int(e["label"]) for e in index["samples"]], dtype=np.int64)
+    return root / "images.bin", spans, labels
+
+
 # ── preprocessing (identical to CLIPImageProcessor up to float rounding) ──────
 
 
@@ -161,18 +191,43 @@ def to_pixels(arrays, device):
     return (x - mean) / std
 
 
+# Decoding and resizing are pure per-image functions (PIL releases the GIL), so a thread pool only
+# changes the speed, never the pixels.
+POOL = ThreadPoolExecutor(max_workers=8)
+
+
+def _from_array(img):
+    return clip_resize_crop(Image.fromarray(img))
+
+
+def _from_bytes(data):
+    with Image.open(io.BytesIO(data)) as image:
+        return clip_resize_crop(image)
+
+
+def _from_path(path):
+    with Image.open(path) as image:
+        return clip_resize_crop(image)
+
+
 def cifar_batches(images, batch_size):
     for start in range(0, len(images), batch_size):
-        yield start, [clip_resize_crop(Image.fromarray(img)) for img in images[start:start + batch_size]]
+        yield start, list(POOL.map(_from_array, images[start:start + batch_size]))
 
 
 def coco_batches(paths, batch_size):
     for start in range(0, len(paths), batch_size):
-        arrays = []
-        for path in paths[start:start + batch_size]:
-            with Image.open(path) as image:
-                arrays.append(clip_resize_crop(image))
-        yield start, arrays
+        yield start, list(POOL.map(_from_path, paths[start:start + batch_size]))
+
+
+def blob_batches(blob_path, spans, batch_size):
+    with open(blob_path, "rb") as f:
+        for start in range(0, len(spans), batch_size):
+            chunk = []
+            for offset, length in spans[start:start + batch_size]:
+                f.seek(offset)
+                chunk.append(f.read(length))
+            yield start, list(POOL.map(_from_bytes, chunk))
 
 
 # ── models ────────────────────────────────────────────────────────────────────
@@ -317,11 +372,17 @@ def main():
     assets = json.loads(ASSETS.read_text())
 
     cifar = {name: load_cifar_test(name) for name in ("cifar100", "cifar10")}
+    transfer = {name: load_transfer(name) for name in TRANSFER}
     coco_paths, coco_captions, coco_caption_image = load_coco()
     classifiers = {
         name: zero_shot_classifier(reference, tokenizer, assets[name]["classnames"], assets[name]["templates"], device)
         for name in cifar
     }
+    for name in TRANSFER:
+        spec = assets["transfer"][name]
+        classifiers[name] = zero_shot_classifier(reference, tokenizer, spec["classnames"], spec["templates"], device)
+        if transfer[name][2].max() >= len(spec["classnames"]):
+            raise SystemExit(f"{name}: labels exceed the {len(spec['classnames'])} class names")
     caption_feats = text_embeddings(reference, tokenizer, coco_captions, device)
     caption_image = torch.from_numpy(coco_caption_image).to(device)
 
@@ -341,25 +402,35 @@ def main():
                 failures[exp][name] = str(exc)
 
     keys = list(models)
-    correct = {k: {d: np.zeros(10000, dtype=bool) for d in cifar} for k in keys}
+    sizes = {d: len(cifar[d][1]) for d in cifar}
+    sizes.update({d: len(transfer[d][2]) for d in TRANSFER})
+    correct = {k: {d: np.zeros(n, dtype=bool) for d, n in sizes.items()} for k in keys}
     cos_sum = {k: {d: 0.0 for d in ("cifar100", "cifar10", "coco")} for k in keys}
     finite = {k: True for k in keys}
     coco_feats = {k: [] for k in keys}
 
+    def classify(dataset, labels_t, start, arrays):
+        pixels = to_pixels(arrays, device)
+        ref_feats = base_tower(pixels)
+        end = start + len(arrays)
+        for k in keys:
+            feats = ref_feats if k[0] is None else models[k](pixels)
+            if not torch.isfinite(feats).all():
+                finite[k] = False
+                continue
+            pred = (F.normalize(feats, dim=-1) @ classifiers[dataset].T).argmax(dim=-1)
+            correct[k][dataset][start:end] = (pred == labels_t[start:end]).cpu().numpy()
+            if dataset in cos_sum[k]:
+                cos_sum[k][dataset] += F.cosine_similarity(feats, ref_feats, dim=-1).sum().item()
+
     for dataset, (images, labels) in cifar.items():
         labels_t = torch.from_numpy(labels).to(device)
         for start, arrays in cifar_batches(images, args.batch_size):
-            pixels = to_pixels(arrays, device)
-            ref_feats = base_tower(pixels)
-            for k in keys:
-                feats = ref_feats if k[0] is None else models[k](pixels)
-                if not torch.isfinite(feats).all():
-                    finite[k] = False
-                    continue
-                pred = (F.normalize(feats, dim=-1) @ classifiers[dataset].T).argmax(dim=-1)
-                end = start + len(arrays)
-                correct[k][dataset][start:end] = (pred == labels_t[start:end]).cpu().numpy()
-                cos_sum[k][dataset] += F.cosine_similarity(feats, ref_feats, dim=-1).sum().item()
+            classify(dataset, labels_t, start, arrays)
+    for dataset, (blob, spans, labels) in transfer.items():
+        labels_t = torch.from_numpy(labels).to(device)
+        for start, arrays in blob_batches(blob, spans, args.batch_size):
+            classify(dataset, labels_t, start, arrays)
     for start, arrays in coco_batches(coco_paths, args.batch_size):
         pixels = to_pixels(arrays, device)
         ref_feats = base_tower(pixels)
@@ -379,6 +450,8 @@ def main():
         v = {
             "cifar100_accuracy": 100.0 * correct[k]["cifar100"].mean(),
             "cifar10_accuracy": 100.0 * correct[k]["cifar10"].mean(),
+            # unweighted mean of the per-dataset accuracies, as the paper's "Average Zero-shot"
+            "transfer_zero_shot_accuracy": float(np.mean([100.0 * correct[k][d].mean() for d in TRANSFER])),
             "coco_retrieval_mean_recall": retrieval_mean_recall(torch.cat(coco_feats[k]), caption_feats, caption_image),
             # float32 rounding can put an unchanged encoder a hair above 1
             "feature_preservation_cosine": min(1.0, float(np.mean([cos_sum[k][d] / counts[d] for d in counts]))),
@@ -406,10 +479,17 @@ def main():
                 results[name] = failed_entry()
             else:
                 results[name] = values[key]
+        details = {}
+        for name in [BASELINE_KEY] + names:
+            key = (None, BASELINE_KEY) if name == BASELINE_KEY else (exp, name)
+            if name in failures[exp] or key not in values:
+                continue
+            details[name] = {f"{d}_accuracy": float(100.0 * correct[key][d].mean()) for d in TRANSFER}
         scores["experiments"][exp] = {
             "slice": SLICE,
             "results": results,
             "failures": {n: r for n, r in failures[exp].items() if n in names},
+            "transfer_per_dataset": details,
         }
 
     if args.dump_dir:
@@ -417,7 +497,7 @@ def main():
         dump.mkdir(parents=True, exist_ok=True)
         for k in keys:
             tag = BASELINE_KEY if k[0] is None else f"{k[0]}__{k[1]}"
-            np.savez_compressed(dump / f"{tag}.npz", **{f"{d}_correct": correct[k][d] for d in cifar})
+            np.savez_compressed(dump / f"{tag}.npz", **{f"{d}_correct": correct[k][d] for d in sizes})
 
     out = Path(args.scores)
     if not out.is_absolute():

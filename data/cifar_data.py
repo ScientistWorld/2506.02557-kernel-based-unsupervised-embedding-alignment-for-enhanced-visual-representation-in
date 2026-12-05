@@ -13,7 +13,8 @@ resize of the uint8 image, integer center crop), but runs the float rescale/norm
 GPU, which is much faster than the processors' per-image numpy path:
 
 * CLIP: resize shortest edge to 224, center crop 224, CLIP mean/std.
-* DINOv2: resize shortest edge to 256, center crop 224, ImageNet mean/std.
+* DINOv2's own processor: resize shortest edge to 256, center crop 224, ImageNet mean/std
+  (`AdaptationDataset(with_dino=True)`; a model may instead feed a teacher the CLIP view).
 """
 from pathlib import Path
 

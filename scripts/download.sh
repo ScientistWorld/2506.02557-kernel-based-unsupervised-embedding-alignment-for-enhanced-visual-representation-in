@@ -1,14 +1,15 @@
 #!/bin/bash
 # Fetches every input the gym needs from public sources. Idempotent: anything already in place
-# is skipped, anything missing is downloaded. Estimated download ~2.3 GB, disk use ~2 GB.
+# is skipped, anything missing is downloaded. Estimated download ~4.5 GB, disk use ~4.5 GB.
 #
 #   data/downloads/cifar100_adapt_images.u8  45k unlabeled CIFAR-100 training images (adaptation pool)
 #   data/downloads/cifar10_adapt_images.u8   45k unlabeled CIFAR-10 training images (adaptation pool)
 #   data/downloads/clip-vit-base-patch32/    CLIP ViT-B/32 (openai), the model to adapt
 #   data/downloads/dinov2-small/             DINOv2 ViT-S/14, the vision-only teacher
 #   eval/train/downloads/                    labeled hold-out (last 5k CIFAR training images per
-#                                            dataset) and one half of COCO val2017, for the
-#                                            train-side evaluator
+#                                            dataset), one half of COCO val2017 and one half of the
+#                                            CLIP-benchmark test splits of six zero-shot transfer
+#                                            datasets, for the train-side evaluator
 #   eval/test/downloads/                     hidden-test inputs (only if eval/test/fetch_data.sh
 #                                            is present)
 #
@@ -73,6 +74,29 @@ PY
   fi
 fi
 
+# Zero-shot transfer datasets (six of the paper's Table 1 benchmarks, CLIP-benchmark WebDataset test
+# splits at pinned revisions): the even-hash half for the train-side evaluator.
+TRANSFER_SETS="caltech101:wds_vtab-caltech101:96c3ed2decb80d5fe120fb8a0179f25c82cbee78
+fer2013:wds_fer2013:9399b94167523fe5c40b3a857e24ef931ee4395b
+pets:wds_vtab-pets:3fbd1f21f076311402bb2bf2a9d1a04b72a4266d
+dtd:wds_vtab-dtd:29062156eb1fd4d076e6923f1b4960ca5de919d7
+resisc45:wds_vtab-resisc45:bede752d93059bf4df1102caf39fa03c570ec0d4
+eurosat:wds_vtab-eurosat:8b9fc2f2ea9dcb1b70a56fc1ebe445492004c326"
+fetch_transfer_shards() {  # fetch_transfer_shards <repo> <rev> -> $STAGE/transfer/<repo>/test_<i>.tar
+  local dir="$STAGE/transfer/$1" base="https://huggingface.co/datasets/clip-benchmark/$1/resolve/$2"
+  fetch "$base/test/nshards.txt" "$dir/nshards.txt"
+  local n; n=$(tr -dc '0-9' < "$dir/nshards.txt")
+  for ((i = 0; i < n; i++)); do fetch "$base/test/$i.tar" "$dir/test_$i.tar"; done
+}
+for entry in $TRANSFER_SETS; do
+  IFS=: read -r name repo rev <<< "$entry"
+  if [ ! -s "eval/train/downloads/transfer/$name/index.json" ]; then
+    fetch_transfer_shards "$repo" "$rev"
+    python3 data/prepare_transfer.py --shards-dir "$STAGE/transfer/$repo" --name "$name" \
+      --repo "clip-benchmark/$repo" --out eval/train/downloads/transfer
+  fi
+done
+
 # Models (pinned revisions).
 CLIP_REV=3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268
 for f in config.json pytorch_model.bin preprocessor_config.json tokenizer.json tokenizer_config.json vocab.json merges.txt special_tokens_map.json; do
@@ -85,7 +109,7 @@ done
 
 # Hidden-test inputs (eval/test is not shipped to agents; skipped when absent).
 if [ -f eval/test/fetch_data.sh ]; then
-  # Reuse the CIFAR archives already in the stage directory.
+  # Reuse the CIFAR archives and transfer shards already in the stage directory.
   bash eval/test/fetch_data.sh "$STAGE"
 fi
 echo "downloads ready"

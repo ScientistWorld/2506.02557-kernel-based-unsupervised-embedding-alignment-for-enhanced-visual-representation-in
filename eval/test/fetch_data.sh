@@ -3,11 +3,14 @@
 #
 #   cifar10_test.bin, cifar100_test.bin  CIFAR test records (binary version, labels included)
 #   coco/                                the test half of COCO val2017 (images + 5 captions each)
+#   transfer/<name>/                     the test half of six zero-shot transfer datasets
+#                                        (CLIP-benchmark test splits at pinned revisions)
 #   clip-vit-base-patch32/               the evaluator's own copy of the original CLIP
 #
 # Usage: bash eval/test/fetch_data.sh [STAGE_DIR]
-#   STAGE_DIR may already hold cifar-10-binary.tar.gz / cifar-100-binary.tar.gz (scripts/download.sh
-#   passes its staging directory so the archives are fetched once).
+#   STAGE_DIR may already hold cifar-10-binary.tar.gz / cifar-100-binary.tar.gz and
+#   transfer/<repo>/test_<i>.tar (scripts/download.sh passes its staging directory so the archives
+#   are fetched once).
 #   KUEA_COCO_DIR may point at an extracted COCO 2017 tree (val2017/, annotations/) to skip the
 #   COCO download.
 set -e
@@ -69,6 +72,23 @@ with open(os.path.join(out, "captions.json"), "w") as f:
 print(f"COCO test half: {len(entries)} images, {sum(len(e['captions']) for e in entries)} captions")
 PY
 fi
+
+TRANSFER_SETS="caltech101:wds_vtab-caltech101:96c3ed2decb80d5fe120fb8a0179f25c82cbee78
+fer2013:wds_fer2013:9399b94167523fe5c40b3a857e24ef931ee4395b
+pets:wds_vtab-pets:3fbd1f21f076311402bb2bf2a9d1a04b72a4266d
+dtd:wds_vtab-dtd:29062156eb1fd4d076e6923f1b4960ca5de919d7
+resisc45:wds_vtab-resisc45:bede752d93059bf4df1102caf39fa03c570ec0d4
+eurosat:wds_vtab-eurosat:8b9fc2f2ea9dcb1b70a56fc1ebe445492004c326"
+for entry in $TRANSFER_SETS; do
+  IFS=: read -r name repo rev <<< "$entry"
+  [ -s "$DL/transfer/$name/index.json" ] && continue
+  shards="$STAGE/transfer/$repo"
+  base="https://huggingface.co/datasets/clip-benchmark/$repo/resolve/$rev"
+  fetch "$base/test/nshards.txt" "$shards/nshards.txt"
+  n=$(tr -dc '0-9' < "$shards/nshards.txt")
+  for ((i = 0; i < n; i++)); do fetch "$base/test/$i.tar" "$shards/test_$i.tar"; done
+  python3 "$HERE/prepare_transfer.py" --shards-dir "$shards" --name "$name" --repo "clip-benchmark/$repo" --out "$DL/transfer"
+done
 
 REV=3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268
 for f in config.json pytorch_model.bin tokenizer.json tokenizer_config.json vocab.json merges.txt special_tokens_map.json; do

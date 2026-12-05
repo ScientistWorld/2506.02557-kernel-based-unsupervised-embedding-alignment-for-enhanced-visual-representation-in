@@ -16,6 +16,11 @@
           "coefficient": 0.6,
           "description": "Zero-shot top-1 accuracy (%) on the 10k CIFAR-10 test images, same protocol (paper Table 1)."
         },
+        "transfer_zero_shot_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Generalization: mean zero-shot top-1 accuracy (%) over six further zero-shot benchmarks of the paper's Table 1 (Caltech101, FER2013, Oxford-IIIT Pets, DTD, RESISC45, EuroSAT), on the evaluator's half of each CLIP-benchmark test split (about 15k images in all), with the original text tower and CLIP-benchmark's class names and templates. Unweighted mean of the six accuracies, as the paper's 'Average Zero-shot' (Table 1): the adaptation must not trade general zero-shot recognition for gains on the adaptation domain."
+        },
         "coco_retrieval_mean_recall": {
           "higher_is_better": true,
           "coefficient": 0.5,
@@ -45,16 +50,18 @@
         }
       },
       "_paper_reported": {
-        "source": "Table 1 (zero-shot, CLIP-benchmark) and Table 2 (MSCOCO 5k retrieval), CLIP ViT-B-16 adapted on ImageNet-1K with DINOv2 ViT-L/14-reg; not on this gym's scale.",
+        "source": "Table 1 (zero-shot, CLIP-benchmark; transfer = mean of its Caltech, FER, OxfordPets, DTD, RESISC, EuroSAT columns) and Table 2 (MSCOCO 5k retrieval), CLIP ViT-B-16 adapted on ImageNet-1K with DINOv2 ViT-L/14-reg; not on this gym's scale.",
         "clip_baseline": {
           "cifar10_accuracy": 89.98,
           "cifar100_accuracy": 65.61,
-          "coco_retrieval_mean_recall": 59.58
+          "coco_retrieval_mean_recall": 59.58,
+          "transfer_zero_shot_accuracy": 62.77
         },
         "kuea_aligned": {
           "cifar10_accuracy": 91.13,
           "cifar100_accuracy": 67.38,
-          "coco_retrieval_mean_recall": 59.75
+          "coco_retrieval_mean_recall": 59.75,
+          "transfer_zero_shot_accuracy": 63.04
         }
       }
     },
@@ -72,6 +79,11 @@
           "higher_is_better": true,
           "coefficient": 0.6,
           "description": "Zero-shot top-1 accuracy (%) on the 10k CIFAR-10 test images, same protocol (paper Table 1)."
+        },
+        "transfer_zero_shot_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Generalization: mean zero-shot top-1 accuracy (%) over six further zero-shot benchmarks of the paper's Table 1 (Caltech101, FER2013, Oxford-IIIT Pets, DTD, RESISC45, EuroSAT), on the evaluator's half of each CLIP-benchmark test split (about 15k images in all), with the original text tower and CLIP-benchmark's class names and templates. Unweighted mean of the six accuracies, as the paper's 'Average Zero-shot' (Table 1): the adaptation must not trade general zero-shot recognition for gains on the adaptation domain."
         },
         "coco_retrieval_mean_recall": {
           "higher_is_better": true,
@@ -102,16 +114,18 @@
         }
       },
       "_paper_reported": {
-        "source": "Table 1 and Table 2, CLIP ViT-B-16 adapted on ImageNet-1K (the paper has no CIFAR-10 adaptation setting); not on this gym's scale.",
+        "source": "Table 1 (transfer = mean of its Caltech, FER, OxfordPets, DTD, RESISC, EuroSAT columns) and Table 2, CLIP ViT-B-16 adapted on ImageNet-1K (the paper has no CIFAR-10 adaptation setting); not on this gym's scale.",
         "clip_baseline": {
           "cifar10_accuracy": 89.98,
           "cifar100_accuracy": 65.61,
-          "coco_retrieval_mean_recall": 59.58
+          "coco_retrieval_mean_recall": 59.58,
+          "transfer_zero_shot_accuracy": 62.77
         },
         "kuea_aligned": {
           "cifar10_accuracy": 91.13,
           "cifar100_accuracy": 67.38,
-          "coco_retrieval_mean_recall": 59.75
+          "coco_retrieval_mean_recall": 59.75,
+          "transfer_zero_shot_accuracy": 63.04
         }
       }
     }
