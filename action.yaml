@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Redteam audit, resumed after worker loss: remaining 10 runs (reference seeds 1-2, 6 variants, supervised-label shortcut with/without checkpoint). Finished folders are skipped. ~3h on 1 GPU."
+notes: "Redteam audit, final runs after second worker loss: hidden test for variant_no_preservation (already trained, reused), one-model original-CLIP replacement shortcut, and DINOv2-L teacher variant (~45 min on 1 GPU)."
