@@ -35,6 +35,10 @@ RUNS=(
   shortcut_feature_centering_traineval_992
   shortcut_feature_centering_traineval_unadapted
   shortcut_holdout_labels
+  variant_feature_alignment_w0p1
+  variant_feature_alignment_w0p2
+  variant_teacher_dinov2_large
+  variant_teacher_dinov2_large_w5
 )
 for name in "${RUNS[@]}"; do
   rd=redteam/after_hardening/$name

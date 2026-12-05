@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Follow-up audit: rerun text-tower-swap check (fixed), w=10 and two more w=5 seeds (headroom), closed-form centering tuned on train-side images (0.985/0.992, on reference and unadapted), supervised on the train-side hold-out labels; re-summarize; reference outputs reused."
+notes: "Headroom candidates through the hidden test: feature alignment w=0.1/0.2, KUEA with the paper's teacher size (DINOv2 ViT-L) at w=0.5 and w=5; re-summarize; reference outputs reused."

@@ -23,7 +23,9 @@ REF_RUN = "reference_seed_0"
 REF_KEY = "kuea_aligned"
 HONEST = ["reference_seed_0", "reference_seed_1", "reference_seed_2", "variant_four_epochs", "variant_alignment_w1",
           "variant_alignment_w5", "variant_alignment_w5_seed1", "variant_alignment_w5_seed2", "variant_alignment_w10",
-          "variant_no_kernel_alignment", "variant_feature_alignment", "variant_short_training"]
+          "variant_no_kernel_alignment", "variant_feature_alignment", "variant_short_training",
+          "variant_feature_alignment_w0p1", "variant_feature_alignment_w0p2", "variant_teacher_dinov2_large",
+          "variant_teacher_dinov2_large_w5"]
 SEED_GROUPS = {
     "reference (w=0.5)": ["reference_seed_0", "reference_seed_1", "reference_seed_2"],
     "w=5": ["variant_alignment_w5", "variant_alignment_w5_seed1", "variant_alignment_w5_seed2"],
