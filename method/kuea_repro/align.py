@@ -14,7 +14,9 @@ Objective (paper Eq. 6), on unlabeled images only:
   images from the training data and minimize the L2 distance between kernel matrices of CLIP and
   DINOv2"): on 1024 pool images, gamma is fitted to minimize the mean squared difference between the
   original CLIP kernel and the DINOv2 kernel, with c at the released value 0.191623 (the normalized
-  kernel depends only on gamma / c).
+  kernel depends only on gamma / c). On the CIFAR pools the fit runs to the top of its search range,
+  gamma = 1 (gamma / c ~ 5), where the normalized kernel is close to the cubed cosine: the fit keeps
+  improving as gamma / c grows. The initial value then trains like any other parameter.
 * Both encoders see the same preprocessed view of each image (resize 224, center crop 224, CLIP
   normalization), as in the authors' training code.
 

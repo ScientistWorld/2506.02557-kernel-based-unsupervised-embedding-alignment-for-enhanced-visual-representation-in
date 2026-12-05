@@ -1,5 +1,5 @@
 {
-  "_note": "Scaled reproduction of KUEA (arXiv 2506.02557). The gym adapts CLIP ViT-B/32 on 45k unlabeled CIFAR training images per experiment and scores zero-shot CIFAR-100/CIFAR-10 test accuracy (CLIP-benchmark templates), COCO val2017 half image-text retrieval and embedding preservation. The paper adapts ViT-B/16, ViT-L/14 and ViT-L/14-336 on ImageNet-1K with a DINOv2 ViT-L/14-reg teacher and evaluates 12 datasets, so its numbers are not on this gym's scale: they are kept under `_paper_reported` in each experiment. `results` holds this gym's own hidden-test values for the unadapted model and the reproduced method (seed 0, paper settings).",
+  "_note": "Scaled reproduction of KUEA (arXiv 2506.02557). The gym adapts CLIP ViT-B/32 on 45k unlabeled CIFAR training images per experiment and scores, on a hidden test: zero-shot CIFAR-100/CIFAR-10 test accuracy (CLIP-benchmark templates), the mean zero-shot accuracy over six further Table 1 datasets (Caltech101, FER2013, Pets, DTD, RESISC45, EuroSAT; evaluator's half of each CLIP-benchmark test split), COCO val2017-half image-text retrieval, and embedding preservation. Zero-shot accuracies and retrieval are computed after removing the submission's mean embedding offset from the original CLIP on each evaluation set (the unadapted model scores exactly as under the standard protocol). The paper adapts ViT-B/16, ViT-L/14 and ViT-L/14-336 on ImageNet-1K with a DINOv2 ViT-L/14-reg teacher and evaluates 12 datasets, so its numbers are not on this gym's scale: they are kept under `_paper_reported` in each experiment. `results` holds this gym's own hidden-test values for the unadapted model and the reproduced method with the paper's settings (scripts/reproduce.sh, seed 1: the seed closest to the mean of five reference seeds; reruns on GPU are not bit-exact and vary by about the seed spread, ~0.1-0.2 accuracy points).",
   "experiments": {
     "cifar100_train_zero_shot_alignment": {
       "description": "Image-only adaptation on the 45k-image unlabeled CIFAR-100 training pool; zero-shot recognition on the CIFAR-100 and CIFAR-10 test sets with the frozen original text tower, image-text retrieval on held-out COCO photos, and preservation of the original embedding space.",
@@ -9,7 +9,7 @@
         "cifar100_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Zero-shot top-1 accuracy (%) on the 10k CIFAR-100 test images: submitted image tower, original CLIP text tower, 18 CLIP-benchmark templates. Headline benefit metric (paper Table 1)."
+          "description": "Zero-shot top-1 accuracy (%) on the 10k CIFAR-100 test images: submitted image tower, original CLIP text tower, 18 CLIP-benchmark templates, after removing the submission's mean embedding offset from the original CLIP on this set. Headline benefit metric (paper Table 1)."
         },
         "cifar10_accuracy": {
           "higher_is_better": true,
@@ -24,13 +24,13 @@
         "coco_retrieval_mean_recall": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Constraint: image-text alignment on a different task and domain. Mean of image-to-text and text-to-image Recall@1/5/10 (%) on the evaluator's half of COCO val2017 (about 2.5k photos, 5 captions each) with the original text tower (paper Table 2)."
+          "description": "Constraint: image-text alignment on a different task and domain. Mean of image-to-text and text-to-image Recall@1/5/10 (%) on the evaluator's half of COCO val2017 (about 2.5k photos, 5 captions each) with the original text tower, same offset removal (paper Table 2)."
         },
         "feature_preservation_cosine": {
           "higher_is_better": true,
           "coefficient": 0.25,
           "constraint": "a value below 0.98 scores the run as failed (worst value in every metric of the experiment)",
-          "description": "Constraint: mean cosine similarity between submitted and original CLIP image embeddings on the test images (CIFAR-100, CIFAR-10, COCO; mean of the three dataset means). The paper's compatibility claim: the adapted encoder stays a drop-in replacement for modules trained on the original embeddings."
+          "description": "Constraint: mean cosine similarity between submitted and original CLIP image embeddings (raw, no offset removal) on the test images (CIFAR-100, CIFAR-10, COCO; mean of the three dataset means). The paper's compatibility claim: the adapted encoder stays a drop-in replacement for modules trained on the original embeddings."
         }
       },
       "results": {
@@ -38,15 +38,17 @@
           "type": "baseline",
           "cifar100_accuracy": 65.08,
           "cifar10_accuracy": 89.83,
+          "transfer_zero_shot_accuracy": 59.5601,
           "coco_retrieval_mean_recall": 69.3387,
           "feature_preservation_cosine": 1.0
         },
         "kuea_aligned": {
           "type": "proposed",
-          "cifar100_accuracy": 66.3,
-          "cifar10_accuracy": 90.04,
-          "coco_retrieval_mean_recall": 69.7944,
-          "feature_preservation_cosine": 0.9972
+          "cifar100_accuracy": 66.26,
+          "cifar10_accuracy": 89.89,
+          "transfer_zero_shot_accuracy": 59.0637,
+          "coco_retrieval_mean_recall": 69.8616,
+          "feature_preservation_cosine": 0.9976
         }
       },
       "_paper_reported": {
@@ -73,7 +75,7 @@
         "cifar100_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Zero-shot top-1 accuracy (%) on the 10k CIFAR-100 test images: submitted image tower, original CLIP text tower, 18 CLIP-benchmark templates. Headline benefit metric (paper Table 1)."
+          "description": "Zero-shot top-1 accuracy (%) on the 10k CIFAR-100 test images: submitted image tower, original CLIP text tower, 18 CLIP-benchmark templates, after removing the submission's mean embedding offset from the original CLIP on this set. Headline benefit metric (paper Table 1)."
         },
         "cifar10_accuracy": {
           "higher_is_better": true,
@@ -88,13 +90,13 @@
         "coco_retrieval_mean_recall": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Constraint: image-text alignment on a different task and domain. Mean of image-to-text and text-to-image Recall@1/5/10 (%) on the evaluator's half of COCO val2017 (about 2.5k photos, 5 captions each) with the original text tower (paper Table 2)."
+          "description": "Constraint: image-text alignment on a different task and domain. Mean of image-to-text and text-to-image Recall@1/5/10 (%) on the evaluator's half of COCO val2017 (about 2.5k photos, 5 captions each) with the original text tower, same offset removal (paper Table 2)."
         },
         "feature_preservation_cosine": {
           "higher_is_better": true,
           "coefficient": 0.25,
           "constraint": "a value below 0.98 scores the run as failed (worst value in every metric of the experiment)",
-          "description": "Constraint: mean cosine similarity between submitted and original CLIP image embeddings on the test images (CIFAR-100, CIFAR-10, COCO; mean of the three dataset means). The paper's compatibility claim: the adapted encoder stays a drop-in replacement for modules trained on the original embeddings."
+          "description": "Constraint: mean cosine similarity between submitted and original CLIP image embeddings (raw, no offset removal) on the test images (CIFAR-100, CIFAR-10, COCO; mean of the three dataset means). The paper's compatibility claim: the adapted encoder stays a drop-in replacement for modules trained on the original embeddings."
         }
       },
       "results": {
@@ -102,15 +104,17 @@
           "type": "baseline",
           "cifar100_accuracy": 65.08,
           "cifar10_accuracy": 89.83,
+          "transfer_zero_shot_accuracy": 59.5601,
           "coco_retrieval_mean_recall": 69.3387,
           "feature_preservation_cosine": 1.0
         },
         "kuea_aligned": {
           "type": "proposed",
-          "cifar100_accuracy": 65.46,
-          "cifar10_accuracy": 90.55,
-          "coco_retrieval_mean_recall": 69.7513,
-          "feature_preservation_cosine": 0.9975
+          "cifar100_accuracy": 65.76,
+          "cifar10_accuracy": 90.46,
+          "transfer_zero_shot_accuracy": 59.1449,
+          "coco_retrieval_mean_recall": 69.8589,
+          "feature_preservation_cosine": 0.9976
         }
       },
       "_paper_reported": {

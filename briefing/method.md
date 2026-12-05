@@ -12,7 +12,7 @@ The main objective is:
 
 `w * ||K_clip(adapted images) - K_teacher(images)||^2 + ||f_adapted(images) - f_original(images)||^2`
 
-The paper uses a degree-3 polynomial kernel. The DINOv2 kernel uses `gamma = 1 / embedding_dim` and `coef0 = 1`; the CLIP kernel's `gamma` and `coef0` are trainable. The text encoder remains fixed.
+The paper uses a degree-3 polynomial kernel. The DINOv2 kernel uses `gamma = 1 / embedding_dim` and `coef0 = 1`; the CLIP kernel's `gamma` and `coef0` are trainable. The text encoder remains fixed. The authors initialize the CLIP kernel's parameters by fitting its kernel matrix to DINOv2's on sampled training images, and train for 2 epochs with AdamW (lr 1e-5, weight decay 1e-4), a cosine schedule with a short linear warm-up (about 7% of the steps) and `w = 0.5`.
 
 ## Main Claims
 

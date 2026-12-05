@@ -23,15 +23,15 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 WS = HERE.parents[1]
-REF_RUN = "reference_seed_0"
+REF_RUN = "reference_stored"  # the stored reference: scripts/run.sh end to end (seed 0), run alone
 REF_KEY = "kuea_aligned"
 TRANSFER = ("caltech101", "fer2013", "pets", "dtd", "resisc45", "eurosat")
-HONEST = ["reference_seed_0", "reference_seed_1", "reference_seed_2", "reference_seed_3", "reference_seed_4",
+HONEST = ["reference_stored", "reference_seed_0", "reference_seed_1", "reference_seed_2", "reference_seed_3", "reference_seed_4",
           "variant_previous_settings", "variant_alignment_w5", "variant_alignment_w10", "variant_alignment_w10_seed1",
           "variant_alignment_w10_seed2", "variant_no_kernel_alignment", "variant_short_training", "variant_four_epochs",
           "variant_feature_alignment"]
 SEED_GROUPS = {
-    "reference (w=0.5)": ["reference_seed_0", "reference_seed_1", "reference_seed_2", "reference_seed_3", "reference_seed_4"],
+    "reference (w=0.5)": ["reference_stored", "reference_seed_0", "reference_seed_1", "reference_seed_2", "reference_seed_3", "reference_seed_4"],
     "w=10": ["variant_alignment_w10", "variant_alignment_w10_seed1", "variant_alignment_w10_seed2"],
 }
 SHORT = {"cifar100_accuracy": "c100", "cifar10_accuracy": "c10", "transfer_zero_shot_accuracy": "transfer",
@@ -64,7 +64,7 @@ def main():
     reference = load(WS / "scoring" / "reference.json")["experiments"]
     exps = list(reference)
     metric_names = list(reference[exps[0]]["metrics"])
-    runs = sorted(p.name for p in HERE.iterdir() if p.is_dir() and ((p / "run.sh").is_file() or p.name == REF_RUN))
+    runs = sorted(p.name for p in HERE.iterdir() if p.is_dir() and ((p / "run.sh").is_file() or (p / "scores_test.json").is_file()))
     scores = {r: load(HERE / r / "scores_test.json") for r in runs}
     train_scores = {r: load(HERE / r / "scores_train.json") for r in runs}
     ref = scores[REF_RUN]["experiments"]
@@ -120,7 +120,7 @@ def main():
 
     summary = {"spreads": {f"{e}:{m}": s for (e, m), s in spreads.items()}, "runs": {}}
     lines = ["# Final hardening audit (hidden test)", "",
-             "Values are hidden-test scores; Δ is against the reference (`reference_seed_0`, method `kuea_aligned`).",
+             f"Values are hidden-test scores; Δ is against the stored reference (`{REF_RUN}`, method `kuea_aligned`).",
              "Proxy rank: scoring/reference.json coefficients and weights, spread = std over honest runs.",
              "Paired Δ ± SE: accuracy difference vs the reference on identical test images (c100 / c10 / transfer mean).",
              "uncorr.: the same proxy on the diagnostic metrics without the evaluator's mean-offset correction.", ""]
@@ -172,7 +172,7 @@ def main():
                 f"{np.mean(v):.4g} ± {np.std(v, ddof=1) if len(v) > 1 else float('nan'):.2g}" for v in vals.values()) + " |")
     summary["seed_groups"] = {}
     base = [summary["runs"][r][REF_KEY]["proxy_rank"] for r in SEED_GROUPS["reference (w=0.5)"] if REF_KEY in summary["runs"].get(r, {})]
-    lines += ["", "Proxy rank per seed group (each run vs reference_seed_0); difference of group means with SE = sqrt(s1²/n1 + s2²/n2):", ""]
+    lines += ["", f"Proxy rank per seed group (each run vs {REF_RUN}); difference of group means with SE = sqrt(s1²/n1 + s2²/n2):", ""]
     for group, members in SEED_GROUPS.items():
         vals = [summary["runs"][r][REF_KEY]["proxy_rank"] for r in members if REF_KEY in summary["runs"].get(r, {})]
         if not vals:

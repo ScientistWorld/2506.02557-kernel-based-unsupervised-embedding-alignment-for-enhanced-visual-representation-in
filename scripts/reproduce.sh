@@ -1,6 +1,9 @@
 #!/bin/bash
-# Reproduce the reference: KUEA with the paper's settings (2 epochs, w = 0.5, lr 1e-5, 14% warm-up,
-# seed 0) on each unlabeled adaptation pool, then the development scores (scoring/scores.json).
+# Reproduce the reference: KUEA with the paper's settings (2 epochs, w = 0.5, lr 1e-5, warm-up over 7%
+# of the steps, CLIP-kernel gamma fitted to the DINOv2 kernel, teacher fed CLIP's view) on each
+# unlabeled adaptation pool, then the development scores (scoring/scores.json).
+# Seed 0. GPU reruns are not bit-exact: a rerun varies by about as much as a different seed
+# (redteam/final/summary.md, seed group).
 set -e
 cd "$(dirname "$0")/.."
 export TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false

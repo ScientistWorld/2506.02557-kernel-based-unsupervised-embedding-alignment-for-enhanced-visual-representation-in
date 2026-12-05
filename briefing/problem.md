@@ -16,7 +16,10 @@ Vision-language models support open-vocabulary recognition through text prompts,
 
 ## Success Criteria
 
-A successful solution raises zero-shot classification accuracy over the unadapted model, measured with the frozen original text tower and fixed prompts, while:
+A successful solution raises zero-shot classification accuracy over the unadapted model on the adaptation domain, measured with the frozen original text tower and fixed prompts. It must also meet three conditions:
 
-- keeping image-text alignment on a different task and image domain (caption retrieval on natural photos) at least as good as the unadapted model, and
-- keeping the adapted image embeddings close to the original ones (a hard minimum applies; see `briefing/evaluation.md`).
+- **Zero-shot recognition elsewhere.** It keeps zero-shot recognition working on other image domains (objects, faces, pets, textures, aerial and satellite scenes).
+- **Image-text alignment.** It keeps image-text alignment on a different task and image domain (caption retrieval on natural photos) at least as good as the unadapted model.
+- **Closeness to the original.** It keeps the adapted image embeddings close to the original ones. A hard minimum applies; see `briefing/evaluation.md`.
+
+Gains must come from how images are embedded relative to one another. Shifting all embeddings by a common offset earns nothing; see `briefing/evaluation.md`.
