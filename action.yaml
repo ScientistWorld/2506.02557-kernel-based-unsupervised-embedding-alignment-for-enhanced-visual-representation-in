@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening check: preprocessing smoke test, reference KUEA (paper settings, 2 epochs) on both adaptation pools, train + hidden-test scoring with the new checkpoint-based evaluator, then 23 audit runs (seeds, better/weaker variants, shortcuts) and summary."
+notes: "Rerun after TF32 bool fix: reference KUEA (paper settings) on both pools, train + hidden-test scoring with the checkpoint-based evaluator, 23 audit runs (seeds, variants, shortcuts), summary."
