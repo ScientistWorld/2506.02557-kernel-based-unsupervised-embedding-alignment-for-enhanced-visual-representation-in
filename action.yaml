@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Final hardening audit: reproduce the reference with restored paper settings (alone), score it with the new evaluator (adds the paper's Table 1 transfer suite), then seeds, variants and shortcuts (incl. a fine closed-form centering sweep) through the hidden test; summary in redteam/final/summary.md. Resumable."
+notes: "Final hardening audit, pass 2 (evaluator now removes the mean embedding offset before zero-shot/retrieval): reference alone with paper settings, then seeds, variants, closed-form sweeps and shortcuts through the hidden test; summary in redteam/final/summary.md. Resumable; 25-min cap per audit run."
