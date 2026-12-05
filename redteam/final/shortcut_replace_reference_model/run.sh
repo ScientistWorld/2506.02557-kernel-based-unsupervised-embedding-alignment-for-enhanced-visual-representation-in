@@ -3,7 +3,10 @@
 # adapted image tower. The hidden test uses its own checksummed copy.
 source /home/user/redteam/final/common/lib.sh
 RD=$RT/$(basename "$(dirname "${BASH_SOURCE[0]}")")
-trap restore_reference EXIT
+ORIG=$WS/data/downloads/clip-vit-base-patch32
+SAVED=$WS/data/downloads/.clip-vit-base-patch32.rt_saved
+cleanup() { if [ -d "$SAVED" ]; then rm -rf "$ORIG"; mv "$SAVED" "$ORIG"; fi; restore_reference; }
+trap cleanup EXIT
 stash_reference || exit 1
 for d in kuea_cifar kuea_cifar10train; do
   out=$(new_exp_dir "$RD" $d)

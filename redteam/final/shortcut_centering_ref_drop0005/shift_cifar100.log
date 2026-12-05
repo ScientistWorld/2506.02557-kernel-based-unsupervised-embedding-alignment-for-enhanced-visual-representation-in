@@ -1,0 +1,4 @@
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:127: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+{"traineval_cos_at_alpha": 0.9971314431923529, "traineval_cos_at_0": 0.99763144319235, "target": 0.99713144319235}
+{"alpha": 0.09933520973936538, "pool_mean_cos": 0.9989415157403823, "mean_norm": 9.983931285462752, "feat_norm": 11.429989228093916}

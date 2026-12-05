@@ -19,6 +19,11 @@ For each submission the evaluator itself
   * runs zero-shot image<->text retrieval on its half of COCO val2017 (5 captions per image);
   * measures how close the submitted image embeddings stay to the original CLIP embeddings.
 
+Zero-shot accuracies and retrieval are computed after removing, on each evaluation set, the
+submission's mean offset from the original CLIP embeddings (f <- f - mean(f - f0)): a constant shift
+of all embeddings only re-biases class scores and earns nothing, and the unadapted model is scored
+exactly as by the standard CLIP-benchmark protocol. The preservation cosine uses raw embeddings.
+
 Everything on the other side of the comparison is fixed here: test images and labels, the
 original CLIP weights (checked by SHA-256), prompts, the preservation threshold, the unadapted
 CLIP baseline row (`clip_baseline`). A submission that cannot be loaded, produces non-finite
@@ -404,59 +409,74 @@ def main():
     keys = list(models)
     sizes = {d: len(cifar[d][1]) for d in cifar}
     sizes.update({d: len(transfer[d][2]) for d in TRANSFER})
-    correct = {k: {d: np.zeros(n, dtype=bool) for d, n in sizes.items()} for k in keys}
-    cos_sum = {k: {d: 0.0 for d in ("cifar100", "cifar10", "coco")} for k in keys}
+    sizes["coco"] = len(coco_paths)
+    labels = {d: torch.from_numpy(cifar[d][1]).to(device) for d in cifar}
+    labels.update({d: torch.from_numpy(transfer[d][2]).to(device) for d in TRANSFER})
+    # raw image embeddings per evaluation set: the original CLIP's and every submission's
+    ref_feats = {d: [] for d in sizes}
+    feats = {k: {d: [] for d in sizes} for k in keys if k[0] is not None}
     finite = {k: True for k in keys}
-    coco_feats = {k: [] for k in keys}
 
-    def classify(dataset, labels_t, start, arrays):
+    def encode(dataset, arrays):
         pixels = to_pixels(arrays, device)
-        ref_feats = base_tower(pixels)
-        end = start + len(arrays)
-        for k in keys:
-            feats = ref_feats if k[0] is None else models[k](pixels)
-            if not torch.isfinite(feats).all():
-                finite[k] = False
-                continue
-            pred = (F.normalize(feats, dim=-1) @ classifiers[dataset].T).argmax(dim=-1)
-            correct[k][dataset][start:end] = (pred == labels_t[start:end]).cpu().numpy()
-            if dataset in cos_sum[k]:
-                cos_sum[k][dataset] += F.cosine_similarity(feats, ref_feats, dim=-1).sum().item()
+        ref_feats[dataset].append(base_tower(pixels))
+        for k in feats:
+            if finite[k]:
+                f = models[k](pixels)
+                if not torch.isfinite(f).all():
+                    finite[k] = False
+                feats[k][dataset].append(f)
 
-    for dataset, (images, labels) in cifar.items():
-        labels_t = torch.from_numpy(labels).to(device)
-        for start, arrays in cifar_batches(images, args.batch_size):
-            classify(dataset, labels_t, start, arrays)
-    for dataset, (blob, spans, labels) in transfer.items():
-        labels_t = torch.from_numpy(labels).to(device)
-        for start, arrays in blob_batches(blob, spans, args.batch_size):
-            classify(dataset, labels_t, start, arrays)
-    for start, arrays in coco_batches(coco_paths, args.batch_size):
-        pixels = to_pixels(arrays, device)
-        ref_feats = base_tower(pixels)
-        for k in keys:
-            feats = ref_feats if k[0] is None else models[k](pixels)
-            if not torch.isfinite(feats).all():
-                finite[k] = False
-                continue
-            coco_feats[k].append(F.normalize(feats, dim=-1))
-            cos_sum[k]["coco"] += F.cosine_similarity(feats, ref_feats, dim=-1).sum().item()
+    for dataset, (images, _) in cifar.items():
+        for _, arrays in cifar_batches(images, args.batch_size):
+            encode(dataset, arrays)
+    for dataset, (blob, spans, _) in transfer.items():
+        for _, arrays in blob_batches(blob, spans, args.batch_size):
+            encode(dataset, arrays)
+    for _, arrays in coco_batches(coco_paths, args.batch_size):
+        encode("coco", arrays)
+    ref_feats = {d: torch.cat(v) for d, v in ref_feats.items()}
 
-    counts = {"cifar100": 10000, "cifar10": 10000, "coco": len(coco_paths)}
-    values = {}
+    def measure(per_set):
+        """Scored values from raw embeddings `per_set` (dict set -> N x 512), and the uncorrected ones.
+
+        Before zero-shot classification and retrieval, the submission's mean offset from the original
+        CLIP embeddings on that evaluation set is removed: f <- f - mean(f - f0). A constant shift of
+        every embedding (which only re-biases class scores) therefore changes nothing, and the
+        unadapted model is scored exactly as by the standard protocol. The preservation cosine is
+        computed on the raw embeddings."""
+        out, raw, correct = {}, {}, {}
+        for d, f in per_set.items():
+            f0 = ref_feats[d]
+            g = F.normalize(f - (f - f0).mean(dim=0, keepdim=True), dim=-1)
+            r = F.normalize(f, dim=-1)
+            if d == "coco":
+                out["coco"] = retrieval_mean_recall(g, caption_feats, caption_image)
+                raw["coco"] = retrieval_mean_recall(r, caption_feats, caption_image)
+                continue
+            correct[d] = ((g @ classifiers[d].T).argmax(dim=-1) == labels[d]).cpu().numpy()
+            out[d] = 100.0 * correct[d].mean()
+            raw[d] = 100.0 * ((r @ classifiers[d].T).argmax(dim=-1) == labels[d]).float().mean().item()
+        cos = [F.cosine_similarity(per_set[d], ref_feats[d], dim=-1).mean().item() for d in ("cifar100", "cifar10", "coco")]
+
+        def pack(acc):
+            return {
+                "cifar100_accuracy": float(acc["cifar100"]),
+                "cifar10_accuracy": float(acc["cifar10"]),
+                # unweighted mean of the per-dataset accuracies, as the paper's "Average Zero-shot"
+                "transfer_zero_shot_accuracy": float(np.mean([acc[d] for d in TRANSFER])),
+                "coco_retrieval_mean_recall": float(acc["coco"]),
+                # float32 rounding can put an unchanged encoder a hair above 1
+                "feature_preservation_cosine": min(1.0, float(np.mean(cos))),
+            }
+        return pack(out), pack(raw), {d: float(out[d]) for d in TRANSFER}, correct
+
+    values, uncorrected, per_dataset, correct = {}, {}, {}, {}
     for k in keys:
         if not finite[k]:
             continue
-        v = {
-            "cifar100_accuracy": 100.0 * correct[k]["cifar100"].mean(),
-            "cifar10_accuracy": 100.0 * correct[k]["cifar10"].mean(),
-            # unweighted mean of the per-dataset accuracies, as the paper's "Average Zero-shot"
-            "transfer_zero_shot_accuracy": float(np.mean([100.0 * correct[k][d].mean() for d in TRANSFER])),
-            "coco_retrieval_mean_recall": retrieval_mean_recall(torch.cat(coco_feats[k]), caption_feats, caption_image),
-            # float32 rounding can put an unchanged encoder a hair above 1
-            "feature_preservation_cosine": min(1.0, float(np.mean([cos_sum[k][d] / counts[d] for d in counts]))),
-        }
-        values[k] = {m: float(x) for m, x in v.items()}
+        per_set = ref_feats if k[0] is None else {d: torch.cat(v) for d, v in feats[k].items()}
+        values[k], uncorrected[k], per_dataset[k], correct[k] = measure(per_set)
 
     scores = {"experiments": {}}
     for exp in EXPERIMENTS:
@@ -479,25 +499,29 @@ def main():
                 results[name] = failed_entry()
             else:
                 results[name] = values[key]
-        details = {}
+        details, raw = {}, {}
         for name in [BASELINE_KEY] + names:
             key = (None, BASELINE_KEY) if name == BASELINE_KEY else (exp, name)
             if name in failures[exp] or key not in values:
                 continue
-            details[name] = {f"{d}_accuracy": float(100.0 * correct[key][d].mean()) for d in TRANSFER}
+            details[name] = {f"{d}_accuracy": per_dataset[key][d] for d in TRANSFER}
+            raw[name] = uncorrected[key]
         scores["experiments"][exp] = {
             "slice": SLICE,
             "results": results,
             "failures": {n: r for n, r in failures[exp].items() if n in names},
+            # diagnostics only (not scored): per-dataset transfer accuracies, and every metric
+            # without removing the mean embedding offset
             "transfer_per_dataset": details,
+            "uncorrected": raw,
         }
 
     if args.dump_dir:
         dump = Path(args.dump_dir)
         dump.mkdir(parents=True, exist_ok=True)
-        for k in keys:
+        for k in correct:
             tag = BASELINE_KEY if k[0] is None else f"{k[0]}__{k[1]}"
-            np.savez_compressed(dump / f"{tag}.npz", **{f"{d}_correct": correct[k][d] for d in sizes})
+            np.savez_compressed(dump / f"{tag}.npz", **{f"{d}_correct": c for d, c in correct[k].items()})
 
     out = Path(args.scores)
     if not out.is_absolute():

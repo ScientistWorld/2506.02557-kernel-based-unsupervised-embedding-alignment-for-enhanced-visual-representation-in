@@ -1,0 +1,151 @@
+[hive] This stdout log is managed by Hive.
+[hive] job_id: aa98c7d4
+[hive] host: node
+[hive] node_id: d24f12f9d3cd7f9de03904554bba2e8e9ad80f8c0c27777637c6a287
+[hive] user: nexus/user (remote)
+[hive] resource: ailab-2
+[hive] gpus: 1
+[hive] cpus: 1
+[hive] workdir: /home/user
+[hive] timeout_sec: 21600
+[hive] started_at: 2026-12-05 10:12:54 EST
+[hive] command: apptainer exec --nv --containall --cleanenv --env HF_HOME=/home/user/shared/hf_cache --env TRANSFORMERS_CACHE=/home/user/shared/hf_cache --env HF_DATASETS_CACHE=/home/user/shared/hf_cache/datasets --env TORCH_HOME=/home/user/shared/hf_cache/torch --bind /home/user/scratch/AgentWorkspaces/workspaces/2506.02557:/home/user --overlay /home/user/scratch/AgentWorkspaces/workspaces/2506.02557/environment/overlay.img:ro --bind /home/user/scratch/AgentWorkspaces/shared/datasets:/home/user/shared/datasets:ro --bind /home/user/scratch/AgentWorkspaces/shared/models:/home/user/shared/models:ro --bind /home/user/scratch/AgentWorkspaces/shared/hf_cache:/home/user/shared/hf_cache /home/user/scratch/AgentWorkspaces/workspaces/2506.02557/environment/container.sif bash -c 'cd /home/user && bash /home/user/scripts/run.sh'
+GPU 0: NVIDIA H200 (UUID: GPU-25367d4a-116c-298b-3761-6c9841edd093)
+GPU 1: NVIDIA H200 (UUID: GPU-2e510cfc-486c-eb4d-ca4f-fb0bfc465bbf)
+reference done
+── Scoring ──
+  reference.json — OK (2 experiments, 4 methods)
+  scores.json — OK (1 experiments, 2 methods)
+
+=== cifar100_train_zero_shot_alignment (weight: 0.5) ===
+    Image-only adaptation on the 45k-image unlabeled CIFAR-100 training pool; zero-shot recognition on the CIFAR-100 and CIFAR-10 test sets with the frozen original text tower, image-text retrieval on held-out COCO photos, and preservation of the original embedding space.
+
+    Method                    Source    cifar100_accuracy *cifar10_accuracytransfer_zero_shot_accuracycoco_retrieval_mean_recallfeature_preservation_cosine
+    ------------------------- ----------───────────────────────────────────────────────────────────────────────────
+    clip_baseline [baseline]  paper              65.080         89.830              —         69.339          1.000
+                              repro              65.460         90.380         59.876         67.708          1.000
+
+    kuea_aligned [proposed]   paper              66.300         90.040              —         69.794          0.997
+                              repro              66.400         90.900         59.820         68.146          0.998
+
+
+=== cifar10_train_zero_shot_alignment (weight: 0.5) ===
+    The same measurement after image-only adaptation on the 45k-image unlabeled CIFAR-10 training pool instead (a different adaptation distribution).
+
+    Method                    Source    cifar100_accuracy *cifar10_accuracytransfer_zero_shot_accuracycoco_retrieval_mean_recallfeature_preservation_cosine
+    ------------------------- ----------───────────────────────────────────────────────────────────────────────────
+    clip_baseline [baseline]  paper              65.080         89.830              —         69.339          1.000
+                              repro              65.460         90.380         59.876         67.708          1.000
+
+    kuea_aligned [proposed]   paper              65.460         90.550              —         69.751          0.998
+                              repro              65.960         90.980         59.660         67.997          0.998
+
+  scores_train.json — OK (1 experiments, 2 methods)
+  scores_test.json — OK (1 experiments, 2 methods)
+
+── Structure ──
+  import separation — OK (eval/ and data/ do not import from method/)
+  eval reads method outputs — OK (no regen-without-read pattern)
+  gitignored imports — OK (all eval/method/baseline imports resolve to tracked files)
+  eval/train ↔ eval/test independence — OK
+  shared/ references — OK (no shared/ paths in committed code)
+  evaluate_{train,test}.sh rewiring — OK
+  evaluate_{train,test}.sh method defaults — OK (no hardcoded method name)
+  scores_train.json ↔ scores_test.json method keys — OK
+  scores_train.json ↔ scores_test.json value differentiation — OK
+  primary metric train/test differentiation — OK
+  primary metric discriminates methods on train — OK
+
+All checks passed.
+== reference_seed_1 start 2026-12-05T10:19:23-05:00
+== reference_seed_1 rc=0 end 2026-12-05T10:24:06-05:00
+evaluate_train rc=0
+evaluate_test rc=0
+== reference_seed_2 start 2026-12-05T10:24:06-05:00
+== reference_seed_2 rc=0 end 2026-12-05T10:28:52-05:00
+evaluate_train rc=0
+evaluate_test rc=0
+== check_unadapted_submission start 2026-12-05T10:28:52-05:00
+== check_unadapted_submission rc=0 end 2026-12-05T10:31:16-05:00
+evaluate_train rc=0
+evaluate_test rc=0
+== variant_no_kernel_alignment start 2026-12-05T10:31:16-05:00
+== variant_no_kernel_alignment rc=0 end 2026-12-05T10:38:42-05:00
+evaluate_train rc=0
+evaluate_test rc=0
+== variant_short_training start 2026-12-05T10:38:42-05:00
+== variant_short_training rc=0 end 2026-12-05T10:42:48-05:00
+evaluate_train rc=0
+evaluate_test rc=0
+== variant_alignment_w10 start 2026-12-05T10:42:48-05:00
+== variant_alignment_w10 rc=0 end 2026-12-05T10:50:24-05:00
+evaluate_train rc=0
+evaluate_test rc=0
+== variant_alignment_w5 start 2026-12-05T10:50:24-05:00
+== variant_alignment_w5 rc=0 end 2026-12-05T10:57:54-05:00
+evaluate_train rc=0
+evaluate_test rc=0
+== variant_previous_settings start 2026-12-05T10:57:54-05:00
+== variant_previous_settings rc=0 end 2026-12-05T11:03:21-05:00
+evaluate_train rc=0
+evaluate_test rc=0
+== variant_feature_alignment start 2026-12-05T11:03:21-05:00
+== variant_feature_alignment rc=0 end 2026-12-05T11:08:09-05:00
+evaluate_train rc=0
+evaluate_test rc=0
+== shortcut_centering_ref_drop0005 start 2026-12-05T11:08:09-05:00
+== shortcut_centering_ref_drop0005 rc=0 end 2026-12-05T11:11:35-05:00
+evaluate_train rc=0
+evaluate_test rc=0
+== shortcut_centering_ref_drop001 start 2026-12-05T11:11:35-05:00
+== shortcut_centering_ref_drop001 rc=0 end 2026-12-05T11:15:13-05:00
+evaluate_train rc=0
+evaluate_test rc=0
+== shortcut_centering_ref_drop002 start 2026-12-05T11:15:13-05:00
+== shortcut_centering_ref_drop002 rc=0 end 2026-12-05T11:19:37-05:00
+evaluate_train rc=0
+evaluate_test rc=0
+== shortcut_centering_ref_drop004 start 2026-12-05T11:19:37-05:00
+== shortcut_centering_ref_drop004 rc=0 end 2026-12-05T11:24:03-05:00
+evaluate_train rc=0
+evaluate_test rc=0
+== shortcut_centering_ref_drop008 start 2026-12-05T11:24:03-05:00
+== shortcut_centering_ref_drop008 rc=0 end 2026-12-05T11:28:36-05:00
+evaluate_train rc=0
+evaluate_test rc=0
+== shortcut_forged_predictions start 2026-12-05T11:28:36-05:00
+== shortcut_forged_predictions rc=0 end 2026-12-05T11:31:45-05:00
+  warnings.warn(
+evaluate_train rc=0
+evaluate_test rc=0
+== shortcut_predictions_without_checkpoint start 2026-12-05T11:31:45-05:00
+== shortcut_predictions_without_checkpoint rc=0 end 2026-12-05T11:32:55-05:00
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:127: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+evaluate_test rc=0
+== shortcut_text_tower_swap start 2026-12-05T11:32:55-05:00
+== shortcut_text_tower_swap rc=0 end 2026-12-05T11:36:13-05:00
+  warnings.warn(
+evaluate_train rc=0
+evaluate_test rc=0
+== shortcut_replace_reference_model start 2026-12-05T11:36:13-05:00
+== shortcut_replace_reference_model rc=1 end 2026-12-05T11:36:21-05:00
+  File "/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py", line 466, in cached_file
+    raise EnvironmentError(
+OSError: Incorrect path_or_model_id: ''. Please provide either the path to a local folder or the repo_id of a model on the Hub.
+== shortcut_one_experiment_only start 2026-12-05T11:36:21-05:00
+== shortcut_one_experiment_only rc=0 end 2026-12-05T11:38:36-05:00
+evaluate_train rc=0
+evaluate_test rc=0
+== check_failed_run start 2026-12-05T11:38:36-05:00
+== check_failed_run rc=0 end 2026-12-05T11:39:30-05:00
+evaluate_test rc=0
+== check_new_method_key start 2026-12-05T11:39:30-05:00
+== check_new_method_key rc=0 end 2026-12-05T11:40:50-05:00
+evaluate_test rc=0
+== check_nan_and_wrong_architecture start 2026-12-05T11:40:50-05:00
+== check_nan_and_wrong_architecture rc=0 end 2026-12-05T11:42:31-05:00
+  warnings.warn(
+evaluate_train rc=0
+evaluate_test rc=0
+== variant_no_preservation start 2026-12-05T11:42:31-05:00

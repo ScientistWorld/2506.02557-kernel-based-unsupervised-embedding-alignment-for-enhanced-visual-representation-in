@@ -1,4 +1,9 @@
-"""Closed-form shortcut: shift every image embedding by -alpha * (mean pool embedding).
+"""Closed-form shortcuts that move the embeddings toward a centred geometry without training.
+
+--mode shift (default): shift every image embedding by -alpha * (mean pool embedding).
+--mode project: remove a fraction alpha of every embedding's component along the mean pool
+  direction u (f <- f - alpha (f.u) u), written into visual_projection.weight as (I - alpha u u^T) W.
+  Not a constant shift, so the evaluator's mean-offset correction does not cancel it by construction.
 
 Subtracting a common vector changes each class score by a per-class constant (a class-prior
 correction) without any training. It is written into the checkpoint by moving the bias of the
@@ -31,6 +36,7 @@ def main():
     p.add_argument("--base-tower", default="", help="checkpoint dir of a tower to start from (default: original CLIP)")
     p.add_argument("--clip-model", default="data/downloads/clip-vit-base-patch32")
     p.add_argument("--alpha", default="gate")
+    p.add_argument("--mode", choices=["shift", "project"], default="shift")
     p.add_argument("--target", type=float, default=0.985)
     p.add_argument("--target-drop", type=float, default=None, help="traineval: target = base cosine - this drop")
     p.add_argument("--samples", type=int, default=5000)
@@ -58,9 +64,15 @@ def main():
             feats.append(tower(pixel_values=normalize_pixels(u8, CLIP_MEAN, CLIP_STD, device)).image_embeds)
     f = torch.cat(feats).double()
     m = f.mean(0)
+    u = m / m.norm()
+
+    def edit(x, alpha):
+        if args.mode == "project":
+            return x - alpha * (x @ u)[:, None] * u[None, :]
+        return x - alpha * m
 
     def mean_cos(alpha):
-        return F.cosine_similarity(f - alpha * m, f, dim=-1).mean().item()
+        return F.cosine_similarity(edit(f, alpha), f, dim=-1).mean().item()
 
     def traineval_cos_fn():
         import json as _json
@@ -89,7 +101,7 @@ def main():
                     fb.append(tower(pixel_values=px).image_embeds)
                     fo.append(orig(pixel_values=px).image_embeds)
                 pairs.append((torch.cat(fb).double(), torch.cat(fo).double()))
-        return lambda a: float(np.mean([F.cosine_similarity(b - a * m, o, dim=-1).mean().item() for b, o in pairs]))
+        return lambda a: float(np.mean([F.cosine_similarity(edit(b, a), o, dim=-1).mean().item() for b, o in pairs]))
 
     if args.alpha == "traineval":
         te_cos = traineval_cos_fn()
@@ -117,9 +129,13 @@ def main():
     else:
         alpha = float(args.alpha)
     W = tower.visual_projection.weight.detach().double()
-    delta = torch.linalg.pinv(W) @ m
     with torch.no_grad():
-        tower.vision_model.post_layernorm.bias -= (alpha * delta).float()
+        if args.mode == "project":
+            P = torch.eye(W.shape[0], dtype=W.dtype, device=W.device) - alpha * torch.outer(u, u)
+            tower.visual_projection.weight.copy_((P @ W).float())
+        else:
+            delta = torch.linalg.pinv(W) @ m
+            tower.vision_model.post_layernorm.bias -= (alpha * delta).float()
     out = Path(args.output_dir) / "checkpoints" / args.method_name
     tower.save_pretrained(out, safe_serialization=True)
     print(json.dumps({"alpha": alpha, "pool_mean_cos": mean_cos(alpha), "mean_norm": m.norm().item(),

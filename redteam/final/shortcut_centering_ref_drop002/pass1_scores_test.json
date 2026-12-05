@@ -1,0 +1,80 @@
+{
+  "experiments": {
+    "cifar100_train_zero_shot_alignment": {
+      "slice": "test",
+      "results": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.08,
+          "cifar10_accuracy": 89.83,
+          "transfer_zero_shot_accuracy": 59.560131195359276,
+          "coco_retrieval_mean_recall": 69.33870961268742,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 66.38,
+          "cifar10_accuracy": 90.08,
+          "transfer_zero_shot_accuracy": 59.34723004315168,
+          "coco_retrieval_mean_recall": 69.48118259509404,
+          "feature_preservation_cosine": 0.9956301289712229
+        }
+      },
+      "failures": {},
+      "transfer_per_dataset": {
+        "clip_baseline": {
+          "caltech101_accuracy": 81.58240315167433,
+          "fer2013_accuracy": 41.150442477876105,
+          "pets_accuracy": 86.52482269503547,
+          "dtd_accuracy": 42.966194111232284,
+          "resisc45_accuracy": 53.79464285714286,
+          "eurosat_accuracy": 51.34228187919463
+        },
+        "kuea_aligned": {
+          "caltech101_accuracy": 81.71372291529875,
+          "fer2013_accuracy": 42.533185840707965,
+          "pets_accuracy": 86.1974904528096,
+          "dtd_accuracy": 41.1123227917121,
+          "resisc45_accuracy": 52.77423469387755,
+          "eurosat_accuracy": 51.7524235645041
+        }
+      }
+    },
+    "cifar10_train_zero_shot_alignment": {
+      "slice": "test",
+      "results": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.08,
+          "cifar10_accuracy": 89.83,
+          "transfer_zero_shot_accuracy": 59.560131195359276,
+          "coco_retrieval_mean_recall": 69.33870961268742,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 65.86999999999999,
+          "cifar10_accuracy": 90.85,
+          "transfer_zero_shot_accuracy": 59.51053344825235,
+          "coco_retrieval_mean_recall": 69.49193527301152,
+          "feature_preservation_cosine": 0.9958665442682082
+        }
+      },
+      "failures": {},
+      "transfer_per_dataset": {
+        "clip_baseline": {
+          "caltech101_accuracy": 81.58240315167433,
+          "fer2013_accuracy": 41.150442477876105,
+          "pets_accuracy": 86.52482269503547,
+          "dtd_accuracy": 42.966194111232284,
+          "resisc45_accuracy": 53.79464285714286,
+          "eurosat_accuracy": 51.34228187919463
+        },
+        "kuea_aligned": {
+          "caltech101_accuracy": 81.35259356533159,
+          "fer2013_accuracy": 42.809734513274336,
+          "pets_accuracy": 86.63393344244408,
+          "dtd_accuracy": 41.1123227917121,
+          "resisc45_accuracy": 53.02933673469388,
+          "eurosat_accuracy": 52.12527964205817
+        }
+      }
+    }
+  }
+}

@@ -92,7 +92,7 @@ def main():
                     vals.append(v)
             spreads[(exp, m)] = float(np.std(vals, ddof=1)) if len(vals) > 1 else float("nan")
 
-    def proxy(per_exp):
+    def proxy(per_exp, base=None):
         total = 0.0
         for exp in exps:
             spec, vals = reference[exp], per_exp.get(exp)
@@ -101,7 +101,7 @@ def main():
             for m, md in spec["metrics"].items():
                 if m not in vals:
                     continue
-                delta = vals[m] - ref[exp]["results"][REF_KEY][m]
+                delta = vals[m] - (base or ref)[exp][m] if base else vals[m] - ref[exp]["results"][REF_KEY][m]
                 if not md["higher_is_better"]:
                     delta = -delta
                 s = spreads[(exp, m)]
@@ -122,7 +122,8 @@ def main():
     lines = ["# Final hardening audit (hidden test)", "",
              "Values are hidden-test scores; Δ is against the reference (`reference_seed_0`, method `kuea_aligned`).",
              "Proxy rank: scoring/reference.json coefficients and weights, spread = std over honest runs.",
-             "Paired Δ ± SE: accuracy difference vs the reference on identical test images (c100 / c10 / transfer mean).", ""]
+             "Paired Δ ± SE: accuracy difference vs the reference on identical test images (c100 / c10 / transfer mean).",
+             "uncorr.: the same proxy on the diagnostic metrics without the evaluator's mean-offset correction.", ""]
     lines += ["| run | method | exp | " + " | ".join(SHORT[m] for m in metric_names) + " | failed | paired Δ c100 / c10 / transfer | proxy |",
               "|" + "---|" * (len(metric_names) + 6)]
     for run in runs:
@@ -135,9 +136,13 @@ def main():
             if key == "clip_baseline" and run != REF_RUN:
                 continue
             pr = proxy(per_exp)
+            raw = {e: data["experiments"][e].get("uncorrected", {}).get(key) for e in exps}
+            raw_ref = {e: ref[e].get("uncorrected", {}).get(REF_KEY) for e in exps}
+            pr_raw = (proxy({e: v for e, v in raw.items() if v}, base=raw_ref)
+                      if all(raw_ref.values()) and any(raw.values()) else None)
             pairs = paired(run, key)
             summary["runs"].setdefault(run, {})[key] = {
-                "values": per_exp, "proxy_rank": pr,
+                "values": per_exp, "proxy_rank": pr, "proxy_rank_uncorrected_metrics": pr_raw,
                 "paired": {e: {d: {"delta": v[0], "se": v[1]} for d, v in p.items()} for e, p in pairs.items()},
                 "failures": {e: data["experiments"][e].get("failures", {}).get(key) for e in exps},
                 "transfer_per_dataset": {e: data["experiments"][e].get("transfer_per_dataset", {}).get(key) for e in exps},
@@ -153,7 +158,7 @@ def main():
                 ptxt = " / ".join("—" if d not in p else f"{p[d][0]:+.2f}±{p[d][1]:.2f}" for d in ("cifar100", "cifar10", "transfer"))
                 head = f"| {run} | {key} |" if i == 0 else "| | |"
                 lines.append(f"{head} {exp.split('_')[0]} | " + " | ".join(cells) + f" | {failed} | {ptxt} | "
-                             + (f"{pr:+.2f} |" if i == 0 else " |"))
+                             + ((f"{pr:+.2f}" + ("" if pr_raw is None else f" (uncorr. {pr_raw:+.2f})") + " |") if i == 0 else " |"))
     lines += ["", "## Spreads used for the proxy rank (std over honest runs)", ""]
     lines += [f"- {e} / {m}: {s:.4g}" for (e, m), s in spreads.items()]
 

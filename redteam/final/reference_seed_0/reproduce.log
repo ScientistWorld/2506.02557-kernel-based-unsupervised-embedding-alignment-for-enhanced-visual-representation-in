@@ -1,0 +1,156 @@
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:127: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/home/user/data/cifar_data.py:99: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  clip_u8 = torch.from_numpy(clip_resize_crop(image))
+{"event": "kernel_init", "gamma": 0.9999999999999256, "coef0": 0.191623, "fit_mse": 0.1934288575070961, "fit_images": 1024}
+{"event": "start", "train_images": 45000, "steps": 1406, "warmup": 98, "steps_per_epoch": 703, "device": "cuda"}
+{"step": 50, "loss": 1.2157719135284424, "align_loss": 0.1966475248336792, "reg_loss": 1.1174482107162476, "gamma": 1.0001301765441895, "coef0": 0.1914929449558258}
+{"step": 100, "loss": 1.3572365045547485, "align_loss": 0.1736302524805069, "reg_loss": 1.2704213857650757, "gamma": 1.0005179643630981, "coef0": 0.1911049634218216}
+{"step": 150, "loss": 1.6733028888702393, "align_loss": 0.1988200843334198, "reg_loss": 1.5738928318023682, "gamma": 1.0010238885879517, "coef0": 0.1905975192785263}
+{"step": 200, "loss": 1.665749192237854, "align_loss": 0.18580888211727142, "reg_loss": 1.5728447437286377, "gamma": 1.0015230178833008, "coef0": 0.1900966763496399}
+{"step": 250, "loss": 1.403841257095337, "align_loss": 0.16756927967071533, "reg_loss": 1.3200565576553345, "gamma": 1.0020110607147217, "coef0": 0.18960584700107574}
+{"step": 300, "loss": 1.4609674215316772, "align_loss": 0.1722089946269989, "reg_loss": 1.3748629093170166, "gamma": 1.0024844408035278, "coef0": 0.18912860751152039}
+{"step": 350, "loss": 1.7124629020690918, "align_loss": 0.2003125250339508, "reg_loss": 1.6123065948486328, "gamma": 1.002943515777588, "coef0": 0.18866559863090515}
+{"step": 400, "loss": 1.30446457862854, "align_loss": 0.21133339405059814, "reg_loss": 1.1987979412078857, "gamma": 1.0033855438232422, "coef0": 0.188219353556633}
+{"step": 450, "loss": 1.32941472530365, "align_loss": 0.2001703381538391, "reg_loss": 1.2293295860290527, "gamma": 1.0038070678710938, "coef0": 0.18779310584068298}
+{"step": 500, "loss": 1.0647685527801514, "align_loss": 0.18152175843715668, "reg_loss": 0.9740077257156372, "gamma": 1.0042052268981934, "coef0": 0.18738995492458344}
+{"step": 550, "loss": 1.06740140914917, "align_loss": 0.18656955659389496, "reg_loss": 0.9741166830062866, "gamma": 1.004578948020935, "coef0": 0.18701128661632538}
+{"step": 600, "loss": 1.0619122982025146, "align_loss": 0.2195912003517151, "reg_loss": 0.9521166682243347, "gamma": 1.0049254894256592, "coef0": 0.18666018545627594}
+{"step": 650, "loss": 0.8480425477027893, "align_loss": 0.19875380396842957, "reg_loss": 0.7486656308174133, "gamma": 1.0052441358566284, "coef0": 0.18633733689785004}
+{"step": 700, "loss": 0.6872522830963135, "align_loss": 0.1860954761505127, "reg_loss": 0.5942045450210571, "gamma": 1.0055327415466309, "coef0": 0.18604439496994019}
+{"step": 750, "loss": 1.0418505668640137, "align_loss": 0.20711050927639008, "reg_loss": 0.9382953643798828, "gamma": 1.005793571472168, "coef0": 0.18577992916107178}
+{"step": 800, "loss": 1.4841656684875488, "align_loss": 0.21423286199569702, "reg_loss": 1.377049207687378, "gamma": 1.0060256719589233, "coef0": 0.1855442374944687}
+{"step": 850, "loss": 1.5475459098815918, "align_loss": 0.1993168294429779, "reg_loss": 1.4478875398635864, "gamma": 1.006229043006897, "coef0": 0.1853375881910324}
+{"step": 900, "loss": 1.1310478448867798, "align_loss": 0.20007982850074768, "reg_loss": 1.0310078859329224, "gamma": 1.006402611732483, "coef0": 0.1851610690355301}
+{"step": 950, "loss": 0.9718261957168579, "align_loss": 0.20035582780838013, "reg_loss": 0.8716483116149902, "gamma": 1.006549596786499, "coef0": 0.18501192331314087}
+{"step": 1000, "loss": 0.9765133857727051, "align_loss": 0.21001291275024414, "reg_loss": 0.871506929397583, "gamma": 1.0066698789596558, "coef0": 0.18488968908786774}
+{"step": 1050, "loss": 0.9504797458648682, "align_loss": 0.19254305958747864, "reg_loss": 0.85420823097229, "gamma": 1.006765604019165, "coef0": 0.18479254841804504}
+{"step": 1100, "loss": 1.167222023010254, "align_loss": 0.20193544030189514, "reg_loss": 1.0662542581558228, "gamma": 1.006839394569397, "coef0": 0.18471801280975342}
+{"step": 1150, "loss": 0.8170251250267029, "align_loss": 0.1720321923494339, "reg_loss": 0.7310090065002441, "gamma": 1.006893515586853, "coef0": 0.18466337025165558}
+{"step": 1200, "loss": 0.6344424486160278, "align_loss": 0.17763641476631165, "reg_loss": 0.5456242561340332, "gamma": 1.0069303512573242, "coef0": 0.18462584912776947}
+{"step": 1250, "loss": 0.7558642029762268, "align_loss": 0.18484722077846527, "reg_loss": 0.6634405851364136, "gamma": 1.006953477859497, "coef0": 0.1846024990081787}
+{"step": 1300, "loss": 0.667224645614624, "align_loss": 0.19266337156295776, "reg_loss": 0.5708929896354675, "gamma": 1.0069659948349, "coef0": 0.18459010124206543}
+{"step": 1350, "loss": 0.8486477136611938, "align_loss": 0.19378918409347534, "reg_loss": 0.7517531514167786, "gamma": 1.006971001625061, "coef0": 0.18458522856235504}
+{"step": 1400, "loss": 0.6409451961517334, "align_loss": 0.19557645916938782, "reg_loss": 0.5431569814682007, "gamma": 1.006971001625061, "coef0": 0.184584379196167}
+{"step": 1406, "loss": 0.601364016532898, "align_loss": 0.17395424842834473, "reg_loss": 0.5143868923187256, "gamma": 1.006971001625061, "coef0": 0.184584379196167}
+{"event": "saved", "checkpoint": "outputs/kuea_cifar/checkpoints/kuea_aligned", "seconds": 65.41966581344604}
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:127: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/home/user/data/cifar_data.py:99: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at ../torch/csrc/utils/tensor_numpy.cpp:206.)
+  clip_u8 = torch.from_numpy(clip_resize_crop(image))
+{"event": "kernel_init", "gamma": 0.9999999999999002, "coef0": 0.191623, "fit_mse": 0.18270157037898005, "fit_images": 1024}
+{"event": "start", "train_images": 45000, "steps": 1406, "warmup": 98, "steps_per_epoch": 703, "device": "cuda"}
+{"step": 50, "loss": 0.5730689764022827, "align_loss": 0.16842402517795563, "reg_loss": 0.4888569414615631, "gamma": 1.0001299381256104, "coef0": 0.19149281084537506}
+{"step": 100, "loss": 2.114531993865967, "align_loss": 0.18542763590812683, "reg_loss": 2.021818161010742, "gamma": 1.0005193948745728, "coef0": 0.19110321998596191}
+{"step": 150, "loss": 1.482463002204895, "align_loss": 0.19611124694347382, "reg_loss": 1.3844074010849, "gamma": 1.0010230541229248, "coef0": 0.19059857726097107}
+{"step": 200, "loss": 1.5174232721328735, "align_loss": 0.19834215939044952, "reg_loss": 1.4182522296905518, "gamma": 1.0015192031860352, "coef0": 0.19010064005851746}
+{"step": 250, "loss": 1.23992919921875, "align_loss": 0.17847208678722382, "reg_loss": 1.1506931781768799, "gamma": 1.0020055770874023, "coef0": 0.18961142003536224}
+{"step": 300, "loss": 1.1955236196517944, "align_loss": 0.1880170702934265, "reg_loss": 1.1015150547027588, "gamma": 1.0024809837341309, "coef0": 0.18913277983665466}
+{"step": 350, "loss": 1.2569652795791626, "align_loss": 0.19902518391609192, "reg_loss": 1.1574527025222778, "gamma": 1.00294029712677, "coef0": 0.18866923451423645}
+{"step": 400, "loss": 1.4568980932235718, "align_loss": 0.18028725683689117, "reg_loss": 1.366754412651062, "gamma": 1.0033822059631348, "coef0": 0.18822287023067474}
+{"step": 450, "loss": 0.9585250020027161, "align_loss": 0.15879912674427032, "reg_loss": 0.8791254162788391, "gamma": 1.0038033723831177, "coef0": 0.18779654800891876}
+{"step": 500, "loss": 1.0857343673706055, "align_loss": 0.1973322182893753, "reg_loss": 0.9870682954788208, "gamma": 1.004201054573059, "coef0": 0.18739385902881622}
+{"step": 550, "loss": 0.8314089775085449, "align_loss": 0.17286258935928345, "reg_loss": 0.7449777126312256, "gamma": 1.0045742988586426, "coef0": 0.187016099691391}
+{"step": 600, "loss": 0.92805016040802, "align_loss": 0.1785949319601059, "reg_loss": 0.8387526869773865, "gamma": 1.004920482635498, "coef0": 0.18666508793830872}
+{"step": 650, "loss": 0.827772319316864, "align_loss": 0.19196286797523499, "reg_loss": 0.7317909002304077, "gamma": 1.0052375793457031, "coef0": 0.1863434612751007}
+{"step": 700, "loss": 0.7131272554397583, "align_loss": 0.17057663202285767, "reg_loss": 0.6278389692306519, "gamma": 1.0055270195007324, "coef0": 0.18605001270771027}
+{"step": 750, "loss": 1.0399527549743652, "align_loss": 0.18074896931648254, "reg_loss": 0.9495782852172852, "gamma": 1.0057883262634277, "coef0": 0.18578480184078217}
+{"step": 800, "loss": 1.2684992551803589, "align_loss": 0.1949368119239807, "reg_loss": 1.171030879020691, "gamma": 1.0060207843780518, "coef0": 0.18554842472076416}
+{"step": 850, "loss": 1.116686224937439, "align_loss": 0.18397407233715057, "reg_loss": 1.0246992111206055, "gamma": 1.0062239170074463, "coef0": 0.18534205853939056}
+{"step": 900, "loss": 0.8753039240837097, "align_loss": 0.19008350372314453, "reg_loss": 0.7802621722221375, "gamma": 1.0063978433609009, "coef0": 0.18516559898853302}
+{"step": 950, "loss": 1.1316602230072021, "align_loss": 0.20800580084323883, "reg_loss": 1.0276572704315186, "gamma": 1.006544828414917, "coef0": 0.18501658737659454}
+{"step": 1000, "loss": 0.6067596077919006, "align_loss": 0.17518487572669983, "reg_loss": 0.5191671848297119, "gamma": 1.006664752960205, "coef0": 0.18489469587802887}
+{"step": 1050, "loss": 0.8520655035972595, "align_loss": 0.17418144643306732, "reg_loss": 0.7649747729301453, "gamma": 1.0067604780197144, "coef0": 0.18479764461517334}
+{"step": 1100, "loss": 0.8576857447624207, "align_loss": 0.19123637676239014, "reg_loss": 0.7620675563812256, "gamma": 1.0068341493606567, "coef0": 0.18472297489643097}
+{"step": 1150, "loss": 0.7839104533195496, "align_loss": 0.17738260328769684, "reg_loss": 0.6952191591262817, "gamma": 1.006888508796692, "coef0": 0.18466810882091522}
+{"step": 1200, "loss": 0.6299920678138733, "align_loss": 0.20763835310935974, "reg_loss": 0.5261728763580322, "gamma": 1.0069254636764526, "coef0": 0.18463049829006195}
+{"step": 1250, "loss": 0.8024628162384033, "align_loss": 0.15795749425888062, "reg_loss": 0.7234840393066406, "gamma": 1.0069485902786255, "coef0": 0.18460720777511597}
+{"step": 1300, "loss": 0.6651098132133484, "align_loss": 0.1960896998643875, "reg_loss": 0.5670649409294128, "gamma": 1.0069611072540283, "coef0": 0.18459482491016388}
+{"step": 1350, "loss": 0.5847727656364441, "align_loss": 0.1971030831336975, "reg_loss": 0.48622122406959534, "gamma": 1.0069661140441895, "coef0": 0.1845899373292923}
+{"step": 1400, "loss": 0.6203594207763672, "align_loss": 0.17636917531490326, "reg_loss": 0.532174825668335, "gamma": 1.0069661140441895, "coef0": 0.18458910286426544}
+{"step": 1406, "loss": 0.6891859769821167, "align_loss": 0.18100416660308838, "reg_loss": 0.5986838936805725, "gamma": 1.0069661140441895, "coef0": 0.18458910286426544}
+{"event": "saved", "checkpoint": "outputs/kuea_cifar10train/checkpoints/kuea_aligned", "seconds": 63.467344522476196}
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:127: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+{
+  "experiments": {
+    "cifar100_train_zero_shot_alignment": {
+      "slice": "train",
+      "results": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.46,
+          "cifar10_accuracy": 90.38,
+          "transfer_zero_shot_accuracy": 59.87590134190146,
+          "coco_retrieval_mean_recall": 67.70767072836558,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 66.4,
+          "cifar10_accuracy": 90.9,
+          "transfer_zero_shot_accuracy": 59.82027739869731,
+          "coco_retrieval_mean_recall": 68.14550161361694,
+          "feature_preservation_cosine": 0.9976314138664769
+        }
+      },
+      "failures": {},
+      "transfer_per_dataset": {
+        "clip_baseline": {
+          "caltech101_accuracy": 81.21092464626521,
+          "fer2013_accuracy": 41.690061763054466,
+          "pets_accuracy": 88.0718954248366,
+          "dtd_accuracy": 45.37902388369678,
+          "resisc45_accuracy": 53.38179519595449,
+          "eurosat_accuracy": 49.521707137601176
+        },
+        "kuea_aligned": {
+          "caltech101_accuracy": 81.44126357354394,
+          "fer2013_accuracy": 41.605839416058394,
+          "pets_accuracy": 88.23529411764706,
+          "dtd_accuracy": 44.96365524402908,
+          "resisc45_accuracy": 52.528445006321114,
+          "eurosat_accuracy": 50.14716703458425
+        }
+      }
+    },
+    "cifar10_train_zero_shot_alignment": {
+      "slice": "train",
+      "results": {
+        "clip_baseline": {
+          "cifar100_accuracy": 65.46,
+          "cifar10_accuracy": 90.38,
+          "transfer_zero_shot_accuracy": 59.87590134190146,
+          "coco_retrieval_mean_recall": 67.70767072836558,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar100_accuracy": 65.96,
+          "cifar10_accuracy": 90.98,
+          "transfer_zero_shot_accuracy": 59.6603786070251,
+          "coco_retrieval_mean_recall": 67.99735377232234,
+          "feature_preservation_cosine": 0.9978609881244639
+        }
+      },
+      "failures": {},
+      "transfer_per_dataset": {
+        "clip_baseline": {
+          "caltech101_accuracy": 81.21092464626521,
+          "fer2013_accuracy": 41.690061763054466,
+          "pets_accuracy": 88.0718954248366,
+          "dtd_accuracy": 45.37902388369678,
+          "resisc45_accuracy": 53.38179519595449,
+          "eurosat_accuracy": 49.521707137601176
+        },
+        "kuea_aligned": {
+          "caltech101_accuracy": 81.3754524514643,
+          "fer2013_accuracy": 41.605839416058394,
+          "pets_accuracy": 87.96296296296296,
+          "dtd_accuracy": 44.96365524402908,
+          "resisc45_accuracy": 52.0543615676359,
+          "eurosat_accuracy": 50.0
+        }
+      }
+    }
+  }
+}

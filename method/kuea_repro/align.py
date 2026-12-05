@@ -292,7 +292,7 @@ def parse_args(argv=None):
     p.add_argument("--dino-view", choices=["clip", "processor"], default="clip",
                    help="clip: the teacher sees CLIP's preprocessed tensor (authors' code); processor: DINOv2's own preprocessing")
     p.add_argument("--max-train-images", type=int, default=0)
-    p.add_argument("--num-workers", type=int, default=2)
+    p.add_argument("--num-workers", type=int, default=0, help="loader workers (batches are identical for any value)")
     p.add_argument("--tf32", type=int, default=1)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--log-every", type=int, default=50)
