@@ -30,6 +30,10 @@ checkpoints/
 data/downloads/
 !data/downloads/.gitkeep
 
+# Evaluator inputs fetched from public sources (scripts/download.sh, eval/test/fetch_data.sh)
+eval/train/downloads/
+eval/test/downloads/
+
 # Container artifacts (multi-GB)
 environment/container.sif
 environment/container.squashfs

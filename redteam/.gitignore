@@ -3,3 +3,5 @@
 */downloads/
 */work/
 train_*.log
+# post-hardening audit: trained checkpoints and installed outputs are regenerable
+after_hardening/*/outputs/

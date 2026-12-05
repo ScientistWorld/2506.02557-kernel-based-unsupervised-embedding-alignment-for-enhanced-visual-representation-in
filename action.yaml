@@ -1,8 +1,5 @@
-# Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening check: preprocessing smoke test, reference KUEA (paper settings, 2 epochs) on both adaptation pools, train + hidden-test scoring with the new checkpoint-based evaluator, then 23 audit runs (seeds, better/weaker variants, shortcuts) and summary."

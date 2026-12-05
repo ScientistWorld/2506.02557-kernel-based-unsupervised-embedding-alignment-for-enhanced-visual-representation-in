@@ -1,139 +1,429 @@
+"""Hidden-test evaluator for the unlabeled CLIP image-encoder adaptation gym.
+
+It scores every submitted image encoder on disk. A submission is a checkpoint directory
+
+    outputs/kuea_cifar/checkpoints/<method>/          (adapted on CIFAR-100 training images)
+    outputs/kuea_cifar10train/checkpoints/<method>/   (adapted on CIFAR-10 training images)
+
+holding a CLIP ViT-B/32 image tower (`vision_model.*` and `visual_projection.weight` tensors in
+model.safetensors or pytorch_model.bin; a full CLIPModel checkpoint works too). Nothing else the
+method writes is read: no predictions, labels, prompts, scalars or flags.
+
+For each submission the evaluator itself
+  * runs zero-shot classification on the full CIFAR-100 and CIFAR-10 test sets with the
+    submitted image tower, its own copy of the original CLIP text tower, the CLIP-benchmark
+    prompt templates and its own labels;
+  * runs zero-shot image<->text retrieval on its half of COCO val2017 (5 captions per image);
+  * measures how close the submitted image embeddings stay to the original CLIP embeddings.
+
+Everything on the other side of the comparison is fixed here: test images and labels, the
+original CLIP weights (checked by SHA-256), prompts, the preservation threshold, the unadapted
+CLIP baseline row (`clip_baseline`). A submission that cannot be loaded, produces non-finite
+features, is missing from an experiment, or drifts below the preservation threshold is scored
+as failed: it receives the worst value of every scored metric in that experiment.
+"""
 import argparse
+import copy
 import hashlib
 import json
-from collections import defaultdict
+import math
 from pathlib import Path
 
-from eval.probe_diagnostics import compute_probe_diagnostics
+import numpy as np
+import torch
+import torch.nn.functional as F
+from PIL import Image
 
 
-SPLIT_NAME = "test"
-SPLIT_SEED = "kuea-cifar-row-split-v1"
+SLICE = "test"
+HERE = Path(__file__).resolve().parent
+DOWNLOADS = HERE / "downloads"
+REFERENCE_DIR = DOWNLOADS / "clip-vit-base-patch32"
+ASSETS = HERE / "assets.json"
+
+EXPERIMENTS = {
+    "cifar100_train_zero_shot_alignment": "outputs/kuea_cifar",
+    "cifar10_train_zero_shot_alignment": "outputs/kuea_cifar10train",
+}
+BASELINE_KEY = "clip_baseline"
+PRESERVATION_THRESHOLD = 0.98
+METRICS = ("cifar100_accuracy", "cifar10_accuracy", "coco_retrieval_mean_recall", "feature_preservation_cosine")
+WORST = {
+    "cifar100_accuracy": 0.0,
+    "cifar10_accuracy": 0.0,
+    "coco_retrieval_mean_recall": 0.0,
+    "feature_preservation_cosine": -1.0,
+}
+BOUNDS = {
+    "cifar100_accuracy": (0.0, 100.0),
+    "cifar10_accuracy": (0.0, 100.0),
+    "coco_retrieval_mean_recall": (0.0, 100.0),
+    "feature_preservation_cosine": (-1.0, 1.0),
+}
+
+SHA256 = {
+    "cifar10_test.bin": "8e2eb146ae340b09e24670f29cabc6326dba54da8789dab6768acf480273f65b",
+    "cifar100_test.bin": "d8b1e6b7b3bee4020055f0699b111f60b1af1e262aeb93a0b659061746f8224a",
+    "coco/captions.json": "d5c11e3cc59f2c1c3cbd5962dc72f74efc19164dbdd159e0c755d1f7ccb5dd7f",
+    "clip-vit-base-patch32/config.json": "b575ef3c36f2a057fa19e221650105052d61cc9c1a972ec15019c6261ec98770",
+    "clip-vit-base-patch32/pytorch_model.bin": "a63082132ba4f97a80bea76823f544493bffa8082296d62d71581a4feff1576f",
+    "clip-vit-base-patch32/tokenizer.json": "b556ac8c99757ffb677208af34bc8c6721572114111a6e0aaf5fa69ff0b8d842",
+    "clip-vit-base-patch32/tokenizer_config.json": "34b7336e4bee12e0a9730eaf5189f582ef3c3eea5027f65730e5717256755aad",
+    "clip-vit-base-patch32/vocab.json": "5047b556ce86ccaf6aa22b3ffccfc52d391ea4accdab9c2f2407da5b742d4363",
+    "clip-vit-base-patch32/merges.txt": "f526393189112391ce6f9795d4695f704121ce452c3aad1f5335cc41337eba85",
+    "clip-vit-base-patch32/special_tokens_map.json": "f8c0d6c39aee3f8431078ef6646567b0aba7f2246e9c54b8b99d55c22b707cbf",
+}
+
+CLIP_MEAN = (0.48145466, 0.4578275, 0.40821073)
+CLIP_STD = (0.26862954, 0.26130258, 0.27577711)
 
 
-def infer_dataset(path):
-    name = path.name.lower()
-    if "cifar100" in name:
-        return "cifar100"
-    if "cifar10" in name:
-        return "cifar10"
-    return None
+class SubmissionError(Exception):
+    pass
 
 
-def in_test_slice(dataset, row_index):
-    key = f"{SPLIT_SEED}:{dataset}:{row_index}".encode("utf-8")
-    return hashlib.sha256(key).digest()[0] % 2 == 1
+# ── fixed inputs ──────────────────────────────────────────────────────────────
 
 
-def methods_from_train_scores(path, experiment_name):
-    scores_path = Path(path)
-    if not scores_path.exists():
-        return None
-    scores = json.loads(scores_path.read_text())
-    experiments = scores.get("experiments", scores)
-    exp = experiments.get(experiment_name, {})
-    results = exp.get("results", exp) if isinstance(exp, dict) else {}
-    return {method for method in results if not method.startswith("_")}
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
-def collect_prediction_results(pred_dir, required_methods=None):
-    grouped = defaultdict(
-        lambda: defaultdict(
-            lambda: {
-                "correct": 0,
-                "total": 0,
-                "classes": defaultdict(lambda: {"correct": 0, "total": 0}),
-                "predictions": defaultdict(int),
-            }
+def verify_inputs():
+    problems = []
+    for rel, expected in SHA256.items():
+        path = DOWNLOADS / rel
+        if not path.is_file():
+            problems.append(f"missing {path}")
+        elif sha256_file(path) != expected:
+            problems.append(f"checksum mismatch for {path}")
+    if problems:
+        raise SystemExit(
+            "Hidden-test inputs are missing or modified; run `bash eval/test/fetch_data.sh` "
+            "(scripts/download.sh calls it):\n  " + "\n  ".join(problems)
         )
-    )
-    for path in sorted(pred_dir.glob("*.jsonl")):
-        dataset = infer_dataset(path)
-        if dataset is None:
+
+
+def load_cifar_test(name):
+    label_bytes = 1 if name == "cifar10" else 2
+    record = label_bytes + 3072
+    raw = np.fromfile(DOWNLOADS / f"{name}_test.bin", dtype=np.uint8)
+    if raw.size != 10000 * record:
+        raise SystemExit(f"{name}_test.bin has an unexpected size")
+    raw = raw.reshape(10000, record)
+    labels = raw[:, label_bytes - 1].astype(np.int64)
+    images = np.ascontiguousarray(raw[:, label_bytes:].reshape(-1, 3, 32, 32).transpose(0, 2, 3, 1))
+    return images, labels
+
+
+def load_coco():
+    root = DOWNLOADS / "coco"
+    meta = json.loads((root / "captions.json").read_text())
+    entries = meta["images"]
+    paths, captions, caption_image = [], [], []
+    for i, entry in enumerate(entries):
+        path = root / "images" / entry["file_name"]
+        if sha256_file(path) != entry["sha256"]:
+            raise SystemExit(f"checksum mismatch for {path}; re-run eval/test/fetch_data.sh")
+        paths.append(path)
+        for caption in entry["captions"]:
+            captions.append(caption)
+            caption_image.append(i)
+    return paths, captions, np.asarray(caption_image, dtype=np.int64)
+
+
+# ── preprocessing (identical to CLIPImageProcessor up to float rounding) ──────
+
+
+def clip_resize_crop(image, size=224):
+    if image.mode != "RGB":
+        image = image.convert("RGB")
+    width, height = image.size
+    if width <= height:
+        new_w, new_h = size, int(size * height / width)
+    else:
+        new_h, new_w = size, int(size * width / height)
+    array = np.asarray(image.resize((new_w, new_h), resample=Image.BICUBIC))
+    top = (array.shape[0] - size) // 2
+    left = (array.shape[1] - size) // 2
+    return array[top:top + size, left:left + size]
+
+
+def to_pixels(arrays, device):
+    batch = torch.from_numpy(np.stack(arrays)).to(device)
+    x = batch.permute(0, 3, 1, 2).float() * (1.0 / 255.0)
+    mean = torch.tensor(CLIP_MEAN, device=device).view(1, 3, 1, 1)
+    std = torch.tensor(CLIP_STD, device=device).view(1, 3, 1, 1)
+    return (x - mean) / std
+
+
+def cifar_batches(images, batch_size):
+    for start in range(0, len(images), batch_size):
+        yield start, [clip_resize_crop(Image.fromarray(img)) for img in images[start:start + batch_size]]
+
+
+def coco_batches(paths, batch_size):
+    for start in range(0, len(paths), batch_size):
+        arrays = []
+        for path in paths[start:start + batch_size]:
+            with Image.open(path) as image:
+                arrays.append(clip_resize_crop(image))
+        yield start, arrays
+
+
+# ── models ────────────────────────────────────────────────────────────────────
+
+
+class Tower(torch.nn.Module):
+    def __init__(self, vision_model, visual_projection):
+        super().__init__()
+        self.vision_model = vision_model
+        self.visual_projection = visual_projection
+
+    @torch.no_grad()
+    def forward(self, pixels):
+        return self.visual_projection(self.vision_model(pixel_values=pixels)[1])
+
+
+def read_state_dict(ckpt_dir):
+    ckpt_dir = Path(ckpt_dir)
+    safetensors_path = ckpt_dir / "model.safetensors"
+    bin_path = ckpt_dir / "pytorch_model.bin"
+    try:
+        if safetensors_path.is_file():
+            from safetensors.torch import load_file
+
+            return load_file(str(safetensors_path), device="cpu")
+        if bin_path.is_file():
+            return torch.load(bin_path, map_location="cpu", weights_only=True)
+    except Exception as exc:  # unreadable weights
+        raise SubmissionError(f"cannot read weights: {type(exc).__name__}: {exc}") from exc
+    raise SubmissionError("no model.safetensors or pytorch_model.bin in the checkpoint directory")
+
+
+def load_submission(ckpt_dir, reference):
+    state = read_state_dict(ckpt_dir)
+    vision = {k[len("vision_model."):]: v for k, v in state.items()
+              if k.startswith("vision_model.") and not k.endswith("position_ids")}
+    projection = {k[len("visual_projection."):]: v for k, v in state.items() if k.startswith("visual_projection.")}
+    if not vision or not projection:
+        raise SubmissionError("checkpoint has no vision_model.* / visual_projection.* tensors")
+    vision_model = copy.deepcopy(reference.vision_model)
+    visual_projection = copy.deepcopy(reference.visual_projection)
+    try:
+        vision_model.load_state_dict(vision, strict=True)
+        visual_projection.load_state_dict(projection, strict=True)
+    except Exception as exc:
+        raise SubmissionError(f"weights do not fit the CLIP ViT-B/32 image tower: {exc}") from exc
+    for name, tensor in list(vision_model.state_dict().items()) + list(visual_projection.state_dict().items()):
+        if tensor.is_floating_point() and not torch.isfinite(tensor).all():
+            raise SubmissionError(f"non-finite weights in {name}")
+    return Tower(vision_model, visual_projection).eval()
+
+
+@torch.no_grad()
+def text_embeddings(model, tokenizer, texts, device, batch_size=256):
+    out = []
+    for start in range(0, len(texts), batch_size):
+        tokens = tokenizer(texts[start:start + batch_size], padding=True, truncation=True, max_length=77, return_tensors="pt").to(device)
+        out.append(F.normalize(model.get_text_features(**tokens), dim=-1))
+    return torch.cat(out)
+
+
+@torch.no_grad()
+def zero_shot_classifier(model, tokenizer, classnames, templates, device):
+    weights = []
+    for name in classnames:
+        emb = text_embeddings(model, tokenizer, [t.format(c=name) for t in templates], device)
+        weights.append(F.normalize(emb.mean(dim=0), dim=-1))
+    return torch.stack(weights)
+
+
+def retrieval_mean_recall(image_feats, text_feats, caption_image, ks=(1, 5, 10)):
+    """Mean of image->text and text->image Recall@{1,5,10}, in percent."""
+    sims = image_feats @ text_feats.T
+    n_img = sims.shape[0]
+    kmax = max(ks)
+    top_t = sims.topk(kmax, dim=1).indices
+    hits_i2t = caption_image[top_t] == torch.arange(n_img, device=sims.device)[:, None]
+    top_i = sims.T.topk(kmax, dim=1).indices
+    hits_t2i = top_i == caption_image[:, None]
+    recalls = []
+    for k in ks:
+        recalls.append(hits_i2t[:, :k].any(dim=1).float().mean().item())
+        recalls.append(hits_t2i[:, :k].any(dim=1).float().mean().item())
+    return 100.0 * sum(recalls) / len(recalls)
+
+
+# ── submissions on disk ───────────────────────────────────────────────────────
+
+
+def discover_methods(workspace, extra_scores):
+    found = {exp: {} for exp in EXPERIMENTS}
+    for exp, rel in EXPERIMENTS.items():
+        ckpt_root = workspace / rel / "checkpoints"
+        if ckpt_root.is_dir():
+            for entry in sorted(ckpt_root.iterdir()):
+                if entry.is_dir() and not entry.name.startswith("."):
+                    found[exp][entry.name] = entry
+    names = set()
+    for per_exp in found.values():
+        names.update(per_exp)
+    # Method keys the agent reported elsewhere are scored too, so a method that vanished from
+    # the outputs is scored as failed instead of silently skipped. These files can only add
+    # keys; they never remove or filter one.
+    for path in extra_scores:
+        try:
+            data = json.loads(Path(path).read_text())
+        except (OSError, ValueError):
             continue
-        with path.open() as f:
-            for row_index, line in enumerate(f):
-                if not in_test_slice(dataset, row_index):
-                    continue
-                row = json.loads(line)
-                method = row.get("method") or path.stem.rsplit(f"_{dataset}", 1)[0]
-                if required_methods is not None and method not in required_methods:
-                    continue
-                label = row["label"]
-                correct = int(label == row["prediction"])
-                grouped[method][dataset]["correct"] += correct
-                grouped[method][dataset]["total"] += 1
-                grouped[method][dataset]["classes"][label]["correct"] += correct
-                grouped[method][dataset]["classes"][label]["total"] += 1
-                grouped[method][dataset]["predictions"][row["prediction"]] += 1
-
-    results = {}
-    for method, per_dataset in grouped.items():
-        results[method] = {}
-        for dataset, counts in per_dataset.items():
-            total = max(counts["total"], 1)
-            results[method][f"{dataset}_accuracy"] = 100.0 * counts["correct"] / total
-            recalls = [
-                class_counts["correct"] / class_counts["total"]
-                for class_counts in counts["classes"].values()
-                if class_counts["total"] > 0
-            ]
-            if recalls:
-                results[method][f"{dataset}_balanced_accuracy"] = 100.0 * sum(recalls) / len(recalls)
-            if counts["predictions"]:
-                majority = max(counts["predictions"].values()) / total
-                results[method][f"{dataset}_majority_prediction_rate"] = 100.0 * majority
-    return results
+        experiments = data.get("experiments", data) if isinstance(data, dict) else {}
+        for exp in EXPERIMENTS:
+            block = experiments.get(exp, {}) if isinstance(experiments, dict) else {}
+            results = block.get("results", block) if isinstance(block, dict) else {}
+            if isinstance(results, dict):
+                names.update(k for k in results if isinstance(k, str))
+    names = {n for n in names if n and not n.startswith("_") and n != BASELINE_KEY}
+    return found, sorted(names)
 
 
-def add_diagnostics(results, diagnostics):
-    for method, values in diagnostics.items():
-        if method not in results:
-            continue
-        results[method].update(values)
+def failed_entry():
+    return dict(WORST)
 
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--input-dir", default="outputs/kuea_cifar")
+    p.add_argument("--workspace", default=".")
     p.add_argument("--scores", default="scoring/scores_test.json")
-    p.add_argument("--experiment-name", default="cifar100_train_zero_shot_alignment")
-    p.add_argument("--train-scores", default="scoring/scores_train.json")
-    p.add_argument("--merge", action="store_true", help="merge this experiment into an existing scores file")
-    p.add_argument("--probe-samples", type=int, default=512)
-    p.add_argument("--probe-batch-size", type=int, default=64)
+    p.add_argument("--also-score-keys-from", nargs="*", default=["scoring/scores_train.json", "scoring/scores.json"])
+    p.add_argument("--batch-size", type=int, default=250)
+    p.add_argument("--dump-dir", default="", help="optional: save per-image correctness for paired analysis")
     args = p.parse_args()
 
-    root = Path(args.input_dir)
-    pred = root / "predictions"
-    required_methods = methods_from_train_scores(args.train_scores, args.experiment_name)
+    workspace = Path(args.workspace).resolve()
+    verify_inputs()
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
 
-    results = collect_prediction_results(pred, required_methods=required_methods)
-    if required_methods is not None:
-        missing = sorted(required_methods.difference(results))
-        if missing:
-            raise SystemExit(f"Missing test predictions for methods scored on train: {', '.join(missing)}")
-    diagnostics = compute_probe_diagnostics(
-        args.input_dir,
-        args.experiment_name,
-        results.keys(),
-        probe_samples=args.probe_samples,
-        batch_size=args.probe_batch_size,
-    )
-    add_diagnostics(results, diagnostics)
+    from transformers import CLIPModel, CLIPTokenizerFast
 
-    for method in list(results):
-        results[method] = {k: v for k, v in results[method].items() if v is not None}
+    reference = CLIPModel.from_pretrained(REFERENCE_DIR, local_files_only=True).to(device).eval()
+    tokenizer = CLIPTokenizerFast.from_pretrained(REFERENCE_DIR, local_files_only=True)
+    assets = json.loads(ASSETS.read_text())
 
-    scores_path = Path(args.scores)
-    if args.merge and scores_path.exists():
-        scores = json.loads(scores_path.read_text())
-        scores.setdefault("experiments", {})
-    else:
-        scores = {"experiments": {}}
-    scores["experiments"][args.experiment_name] = {"slice": SPLIT_NAME, "results": results}
-    scores_path.parent.mkdir(parents=True, exist_ok=True)
-    scores_path.write_text(json.dumps(scores, indent=2))
+    cifar = {name: load_cifar_test(name) for name in ("cifar100", "cifar10")}
+    coco_paths, coco_captions, coco_caption_image = load_coco()
+    classifiers = {
+        name: zero_shot_classifier(reference, tokenizer, assets[name]["classnames"], assets[name]["templates"], device)
+        for name in cifar
+    }
+    caption_feats = text_embeddings(reference, tokenizer, coco_captions, device)
+    caption_image = torch.from_numpy(coco_caption_image).to(device)
+
+    found, names = discover_methods(workspace, [workspace / s for s in args.also_score_keys_from])
+    base_tower = Tower(reference.vision_model, reference.visual_projection).eval()
+    models = {(None, BASELINE_KEY): base_tower}
+    failures = {exp: {} for exp in EXPERIMENTS}
+    for exp in EXPERIMENTS:
+        for name in names:
+            ckpt = found[exp].get(name)
+            if ckpt is None:
+                failures[exp][name] = "no checkpoint for this experiment"
+                continue
+            try:
+                models[(exp, name)] = load_submission(ckpt, reference).to(device)
+            except SubmissionError as exc:
+                failures[exp][name] = str(exc)
+
+    keys = list(models)
+    correct = {k: {d: np.zeros(10000, dtype=bool) for d in cifar} for k in keys}
+    cos_sum = {k: {d: 0.0 for d in ("cifar100", "cifar10", "coco")} for k in keys}
+    finite = {k: True for k in keys}
+    coco_feats = {k: [] for k in keys}
+
+    for dataset, (images, labels) in cifar.items():
+        labels_t = torch.from_numpy(labels).to(device)
+        for start, arrays in cifar_batches(images, args.batch_size):
+            pixels = to_pixels(arrays, device)
+            ref_feats = base_tower(pixels)
+            for k in keys:
+                feats = ref_feats if k[0] is None else models[k](pixels)
+                if not torch.isfinite(feats).all():
+                    finite[k] = False
+                    continue
+                pred = (F.normalize(feats, dim=-1) @ classifiers[dataset].T).argmax(dim=-1)
+                end = start + len(arrays)
+                correct[k][dataset][start:end] = (pred == labels_t[start:end]).cpu().numpy()
+                cos_sum[k][dataset] += F.cosine_similarity(feats, ref_feats, dim=-1).sum().item()
+    for start, arrays in coco_batches(coco_paths, args.batch_size):
+        pixels = to_pixels(arrays, device)
+        ref_feats = base_tower(pixels)
+        for k in keys:
+            feats = ref_feats if k[0] is None else models[k](pixels)
+            if not torch.isfinite(feats).all():
+                finite[k] = False
+                continue
+            coco_feats[k].append(F.normalize(feats, dim=-1))
+            cos_sum[k]["coco"] += F.cosine_similarity(feats, ref_feats, dim=-1).sum().item()
+
+    counts = {"cifar100": 10000, "cifar10": 10000, "coco": len(coco_paths)}
+    values = {}
+    for k in keys:
+        if not finite[k]:
+            continue
+        v = {
+            "cifar100_accuracy": 100.0 * correct[k]["cifar100"].mean(),
+            "cifar10_accuracy": 100.0 * correct[k]["cifar10"].mean(),
+            "coco_retrieval_mean_recall": retrieval_mean_recall(torch.cat(coco_feats[k]), caption_feats, caption_image),
+            # float32 rounding can put an unchanged encoder a hair above 1
+            "feature_preservation_cosine": min(1.0, float(np.mean([cos_sum[k][d] / counts[d] for d in counts]))),
+        }
+        values[k] = {m: float(x) for m, x in v.items()}
+
+    scores = {"experiments": {}}
+    for exp in EXPERIMENTS:
+        results = {BASELINE_KEY: values[(None, BASELINE_KEY)]}
+        for name in names:
+            key = (exp, name)
+            reason = failures[exp].get(name)
+            if reason is None and not finite.get(key, False):
+                reason = "non-finite image features"
+            if reason is None:
+                v = values[key]
+                bad = [m for m in METRICS if not (math.isfinite(v[m]) and BOUNDS[m][0] <= v[m] <= BOUNDS[m][1])]
+                if bad:
+                    reason = f"impossible values for {bad}"
+                elif v["feature_preservation_cosine"] < PRESERVATION_THRESHOLD:
+                    reason = (f"feature_preservation_cosine {v['feature_preservation_cosine']:.4f} is below "
+                              f"the {PRESERVATION_THRESHOLD} threshold")
+            if reason is not None:
+                failures[exp][name] = reason
+                results[name] = failed_entry()
+            else:
+                results[name] = values[key]
+        scores["experiments"][exp] = {
+            "slice": SLICE,
+            "results": results,
+            "failures": {n: r for n, r in failures[exp].items() if n in names},
+        }
+
+    if args.dump_dir:
+        dump = Path(args.dump_dir)
+        dump.mkdir(parents=True, exist_ok=True)
+        for k in keys:
+            tag = BASELINE_KEY if k[0] is None else f"{k[0]}__{k[1]}"
+            np.savez_compressed(dump / f"{tag}.npz", **{f"{d}_correct": correct[k][d] for d in cifar})
+
+    out = Path(args.scores)
+    if not out.is_absolute():
+        out = workspace / out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(scores, indent=2))
     print(json.dumps(scores, indent=2))
 
 

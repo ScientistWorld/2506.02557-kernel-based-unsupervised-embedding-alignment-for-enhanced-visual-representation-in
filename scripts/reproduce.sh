@@ -1,21 +1,10 @@
 #!/bin/bash
+# Reproduce the reference: KUEA with the paper's settings (2 epochs, w = 0.5, lr 1e-5, 14% warm-up,
+# seed 0) on each unlabeled adaptation pool, then the development scores (scoring/scores.json).
 set -e
-cd /home/user
+cd "$(dirname "$0")/.."
+export TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 
-bash scripts/method.sh \
-  --steps "${KUEA_STEPS:-800}" \
-  --warmup-steps "${KUEA_WARMUP_STEPS:-40}" \
-  --train-samples "${KUEA_TRAIN_SAMPLES:-50000}" \
-  --eval-samples "${KUEA_EVAL_SAMPLES:-10000}" \
-  --output-dir outputs/kuea_cifar \
-  --experiment-name cifar100_train_zero_shot_alignment
-
-bash scripts/method.sh \
-  --steps "${KUEA_PLUS_STEPS:-800}" \
-  --warmup-steps "${KUEA_PLUS_WARMUP_STEPS:-40}" \
-  --train-root data/downloads/cifar-10 \
-  --train-dataset cifar10 \
-  --train-samples "${KUEA_PLUS_TRAIN_SAMPLES:-50000}" \
-  --eval-samples "${KUEA_PLUS_EVAL_SAMPLES:-10000}" \
-  --output-dir outputs/kuea_cifar10train \
-  --experiment-name cifar10_train_zero_shot_alignment
+bash scripts/method.sh --train-dataset cifar100 --output-dir outputs/kuea_cifar --method-name kuea_aligned --seed 0
+bash scripts/method.sh --train-dataset cifar10 --output-dir outputs/kuea_cifar10train --method-name kuea_aligned --seed 0
+bash scripts/evaluate.sh
