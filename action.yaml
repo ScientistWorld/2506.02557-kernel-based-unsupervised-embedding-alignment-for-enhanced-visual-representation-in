@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Final hardening audit, pass 2 (evaluator now removes the mean embedding offset before zero-shot/retrieval): reference alone with paper settings, then seeds, variants, closed-form sweeps and shortcuts through the hidden test; summary in redteam/final/summary.md. Resumable; 25-min cap per audit run."
+notes: "Canonical reference: scripts/run.sh end to end (KUEA, paper settings, seed 0) alone on the node, train/hidden-test scoring, validate; then store it as the audit anchor (per-image dumps) and regenerate redteam/final/summary.md."
