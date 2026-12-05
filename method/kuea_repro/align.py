@@ -103,8 +103,8 @@ def fit_feature_projection(loader, original, dino, device, max_batches=16, ridge
 def train(args):
     seed_everything(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    torch.backends.cuda.matmul.allow_tf32 = args.tf32
-    torch.backends.cudnn.allow_tf32 = args.tf32
+    torch.backends.cuda.matmul.allow_tf32 = bool(args.tf32)
+    torch.backends.cudnn.allow_tf32 = bool(args.tf32)
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
 
