@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-12-05 21:00] - core_claim_plus
+- Final hardening. Added the paper's Table 1 transfer suite as a scored metric (six more zero-shot datasets, hidden halves only in eval/test/).
+- Removed the mean embedding offset before zero-shot scoring, which closes a closed-form centering shortcut that had outranked the reference.
+- Restored the paper's warm-up (7%), the fitted CLIP-kernel init and the shared teacher view.
+- Reran the reference alone (bit-exact rerun), 5 seeds, variants and shortcuts through the hidden test (redteam/final/, HARDENING.md).
+
 ### [2026-06-14 05:02] - core_claim_plus
 - Completed final verification after evaluator hardening.
 - Confirmed validation passes, download URLs resolve, train/test scoring is wired correctly, and method-agnostic evaluation documentation matches the current artifact contract.

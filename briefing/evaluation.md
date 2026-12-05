@@ -50,10 +50,10 @@ A failed submission gets 0 for the four accuracy/recall metrics and -1 for the c
 | experiment | method | CIFAR-100 acc | CIFAR-10 acc | transfer acc | COCO mean recall | preservation cosine |
 |---|---|---|---|---|---|---|
 | CIFAR-100 pool | clip_baseline | 65.08 | 89.83 | 59.56 | 69.34 | 1.0000 |
-| CIFAR-100 pool | reference | 66.26 | 89.89 | 59.06 | 69.86 | 0.9976 |
+| CIFAR-100 pool | reference | 66.18 | 89.97 | 58.86 | 69.93 | 0.9977 |
 | CIFAR-10 pool | clip_baseline | 65.08 | 89.83 | 59.56 | 69.34 | 1.0000 |
-| CIFAR-10 pool | reference | 65.76 | 90.46 | 59.14 | 69.86 | 0.9976 |
+| CIFAR-10 pool | reference | 65.72 | 90.56 | 59.11 | 69.72 | 0.9979 |
 
-- **Seed and rerun noise.** Across five seeds, the reference's CIFAR accuracies vary by about 0.1 to 0.15 points (std), and its transfer accuracy by about 0.1. Reruns of the same seed on GPU are not bit-exact and vary by about as much.
-- **Trade-off.** The reference gains on CIFAR and COCO but loses about 0.5 transfer points against the unadapted model. Adapting on CIFAR images costs some zero-shot accuracy elsewhere.
+- **Seed and rerun noise.** Across five seeds, the reference's CIFAR accuracies vary by about 0.1 to 0.15 points (std), and its transfer accuracy by about 0.1. The stored reference is seed 0. Reruns with the same code and GPU type reproduce it exactly.
+- **Trade-off.** The reference gains on CIFAR and COCO but loses about 0.5 to 0.7 transfer points against the unadapted model. Adapting on CIFAR images costs some zero-shot accuracy elsewhere.
 - **Paper scale.** The source paper reports, for CLIP ViT-B/16 adapted on ImageNet: 89.98 → 91.13 (CIFAR-10), 65.61 → 67.38 (CIFAR-100), and 62.77 → 63.04 on the mean of the six transfer datasets. Those numbers are not on this benchmark's scale.

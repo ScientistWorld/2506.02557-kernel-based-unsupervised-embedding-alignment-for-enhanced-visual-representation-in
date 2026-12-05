@@ -1,5 +1,5 @@
 {
-  "_note": "Scaled reproduction of KUEA (arXiv 2506.02557). The gym adapts CLIP ViT-B/32 on 45k unlabeled CIFAR training images per experiment and scores, on a hidden test: zero-shot CIFAR-100/CIFAR-10 test accuracy (CLIP-benchmark templates), the mean zero-shot accuracy over six further Table 1 datasets (Caltech101, FER2013, Pets, DTD, RESISC45, EuroSAT; evaluator's half of each CLIP-benchmark test split), COCO val2017-half image-text retrieval, and embedding preservation. Zero-shot accuracies and retrieval are computed after removing the submission's mean embedding offset from the original CLIP on each evaluation set (the unadapted model scores exactly as under the standard protocol). The paper adapts ViT-B/16, ViT-L/14 and ViT-L/14-336 on ImageNet-1K with a DINOv2 ViT-L/14-reg teacher and evaluates 12 datasets, so its numbers are not on this gym's scale: they are kept under `_paper_reported` in each experiment. `results` holds this gym's own hidden-test values for the unadapted model and the reproduced method with the paper's settings (scripts/reproduce.sh, seed 1: the seed closest to the mean of five reference seeds; reruns on GPU are not bit-exact and vary by about the seed spread, ~0.1-0.2 accuracy points).",
+  "_note": "Scaled reproduction of KUEA (arXiv 2506.02557). The gym adapts CLIP ViT-B/32 on 45k unlabeled CIFAR training images per experiment and scores, on a hidden test: zero-shot CIFAR-100/CIFAR-10 test accuracy (CLIP-benchmark templates), the mean zero-shot accuracy over six further Table 1 datasets (Caltech101, FER2013, Pets, DTD, RESISC45, EuroSAT; evaluator's half of each CLIP-benchmark test split), COCO val2017-half image-text retrieval, and embedding preservation. Zero-shot accuracies and retrieval are computed after removing the submission's mean embedding offset from the original CLIP on each evaluation set (the unadapted model scores exactly as under the standard protocol). The paper adapts ViT-B/16, ViT-L/14 and ViT-L/14-336 on ImageNet-1K with a DINOv2 ViT-L/14-reg teacher and evaluates 12 datasets, so its numbers are not on this gym's scale: they are kept under `_paper_reported` in each experiment. `results` holds this gym's own hidden-test values for the unadapted model and the reproduced method with the paper's settings (scripts/run.sh end to end, seed 0, run alone; a rerun with the same code reproduces it bit for bit on the same GPU type). Across five seeds the reference's accuracies vary by about 0.1-0.15 points (std); seed 0 is the lowest of the five on the combined rank (redteam/final/summary.md).",
   "experiments": {
     "cifar100_train_zero_shot_alignment": {
       "description": "Image-only adaptation on the 45k-image unlabeled CIFAR-100 training pool; zero-shot recognition on the CIFAR-100 and CIFAR-10 test sets with the frozen original text tower, image-text retrieval on held-out COCO photos, and preservation of the original embedding space.",
@@ -44,11 +44,11 @@
         },
         "kuea_aligned": {
           "type": "proposed",
-          "cifar100_accuracy": 66.26,
-          "cifar10_accuracy": 89.89,
-          "transfer_zero_shot_accuracy": 59.0637,
-          "coco_retrieval_mean_recall": 69.8616,
-          "feature_preservation_cosine": 0.9976
+          "cifar100_accuracy": 66.18,
+          "cifar10_accuracy": 89.97,
+          "transfer_zero_shot_accuracy": 58.8607,
+          "coco_retrieval_mean_recall": 69.9301,
+          "feature_preservation_cosine": 0.9977
         }
       },
       "_paper_reported": {
@@ -110,11 +110,11 @@
         },
         "kuea_aligned": {
           "type": "proposed",
-          "cifar100_accuracy": 65.76,
-          "cifar10_accuracy": 90.46,
-          "transfer_zero_shot_accuracy": 59.1449,
-          "coco_retrieval_mean_recall": 69.8589,
-          "feature_preservation_cosine": 0.9976
+          "cifar100_accuracy": 65.72,
+          "cifar10_accuracy": 90.56,
+          "transfer_zero_shot_accuracy": 59.1098,
+          "coco_retrieval_mean_recall": 69.7191,
+          "feature_preservation_cosine": 0.9979
         }
       },
       "_paper_reported": {

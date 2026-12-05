@@ -17,5 +17,5 @@ Reference to beat (hidden test), as CIFAR-100 acc / CIFAR-10 acc / transfer acc 
 
 | model | CIFAR-100 pool | CIFAR-10 pool |
 |---|---|---|
-| reference (paper settings, seed 1) | 66.26 / 89.89 / 59.06 / 69.86 / 0.9976 | 65.76 / 90.46 / 59.14 / 69.86 / 0.9976 |
+| reference (paper settings, seed 0) | 66.18 / 89.97 / 58.86 / 69.93 / 0.9977 | 65.72 / 90.56 / 59.11 / 69.72 / 0.9979 |
 | unadapted CLIP | 65.08 / 89.83 / 59.56 / 69.34 / 1.0 | 65.08 / 89.83 / 59.56 / 69.34 / 1.0 |

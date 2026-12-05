@@ -12,7 +12,7 @@ Promising axes:
 - optimization and schedule;
 - use of the unlabeled pool (augmentation, sampling).
 
-Gains that come with more embedding drift trade off against the retrieval, transfer and preservation constraints. On this benchmark the reference trades about 0.5 transfer-accuracy points for its CIFAR gains, so recovering transfer while keeping the CIFAR gains is open room.
+Gains that come with more embedding drift trade off against the retrieval, transfer and preservation constraints. On this benchmark the reference trades about 0.5 to 0.7 transfer-accuracy points for its CIFAR gains, so recovering transfer while keeping the CIFAR gains is open room.
 
 Out of scope:
 - supervised training on any labels;

@@ -23,15 +23,16 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 WS = HERE.parents[1]
-REF_RUN = "reference_stored"  # the stored reference: scripts/run.sh end to end (seed 0), run alone
+REF_RUN = "reference_stored"  # the stored reference: scripts/run.sh end to end (seed 0), run alone;
+# bit-identical to the audit's reference_seed_0, which is therefore left out of the seed statistics
 REF_KEY = "kuea_aligned"
 TRANSFER = ("caltech101", "fer2013", "pets", "dtd", "resisc45", "eurosat")
-HONEST = ["reference_stored", "reference_seed_0", "reference_seed_1", "reference_seed_2", "reference_seed_3", "reference_seed_4",
+HONEST = ["reference_stored", "reference_seed_1", "reference_seed_2", "reference_seed_3", "reference_seed_4",
           "variant_previous_settings", "variant_alignment_w5", "variant_alignment_w10", "variant_alignment_w10_seed1",
           "variant_alignment_w10_seed2", "variant_no_kernel_alignment", "variant_short_training", "variant_four_epochs",
           "variant_feature_alignment"]
 SEED_GROUPS = {
-    "reference (w=0.5)": ["reference_stored", "reference_seed_0", "reference_seed_1", "reference_seed_2", "reference_seed_3", "reference_seed_4"],
+    "reference (w=0.5)": ["reference_stored", "reference_seed_1", "reference_seed_2", "reference_seed_3", "reference_seed_4"],
     "w=10": ["variant_alignment_w10", "variant_alignment_w10_seed1", "variant_alignment_w10_seed2"],
 }
 SHORT = {"cifar100_accuracy": "c100", "cifar10_accuracy": "c10", "transfer_zero_shot_accuracy": "transfer",
