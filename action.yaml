@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: core_claim_plus
-notes: "Bookkeeping: regenerate redteam/final/summary.md (seed group de-duplicated) and run validate.py; no training."
+notes: "Final hardening done: transfer suite (paper Table 1) scored; mean-offset removal closes closed-form centering; paper settings restored; reference rerun alone (bit-exact); audit in redteam/final, report in HARDENING.md."
