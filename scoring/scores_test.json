@@ -14,14 +14,14 @@
           "feature_preservation_cosine": 1.0
         },
         "kuea_aligned": {
-          "cifar10_accuracy": 89.40661091198726,
-          "cifar10_balanced_accuracy": 89.39411822954371,
-          "cifar10_majority_prediction_rate": 12.285941855834329,
-          "cifar100_accuracy": 63.53011093502377,
-          "cifar100_balanced_accuracy": 63.55097126927878,
-          "cifar100_majority_prediction_rate": 2.5950871632329635,
-          "target_kernel_mse": 0.28373466432094574,
-          "feature_preservation_cosine": 0.9991021230816841
+          "cifar10_accuracy": 89.2273994424532,
+          "cifar10_balanced_accuracy": 89.21368148187321,
+          "cifar10_majority_prediction_rate": 12.246117084826762,
+          "cifar100_accuracy": 63.41125198098257,
+          "cifar100_balanced_accuracy": 63.40434257132749,
+          "cifar100_majority_prediction_rate": 2.733755942947702,
+          "target_kernel_mse": 0.30893030762672424,
+          "feature_preservation_cosine": 0.9992686584591866
         }
       }
     },
@@ -39,14 +39,14 @@
           "feature_preservation_cosine": 1.0
         },
         "kuea_aligned": {
-          "cifar10_accuracy": 89.56590999601752,
-          "cifar10_balanced_accuracy": 89.54772381689183,
-          "cifar10_majority_prediction_rate": 12.266029470330546,
-          "cifar100_accuracy": 63.47068145800317,
-          "cifar100_balanced_accuracy": 63.470102078633005,
-          "cifar100_majority_prediction_rate": 2.535657686212361,
-          "target_kernel_mse": 0.2778627462685108,
-          "feature_preservation_cosine": 0.9980957508087158
+          "cifar10_accuracy": 89.44643568299482,
+          "cifar10_balanced_accuracy": 89.4337235175021,
+          "cifar10_majority_prediction_rate": 12.325766626841896,
+          "cifar100_accuracy": 63.03486529318542,
+          "cifar100_balanced_accuracy": 63.02777952051103,
+          "cifar100_majority_prediction_rate": 2.8129952456418383,
+          "target_kernel_mse": 0.3043467104434967,
+          "feature_preservation_cosine": 0.9985458925366402
         }
       }
     }
