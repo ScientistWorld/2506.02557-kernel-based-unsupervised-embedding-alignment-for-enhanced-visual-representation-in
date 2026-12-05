@@ -1,0 +1,35 @@
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:127: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/usr/local/lib/python3.10/dist-packages/transformers/tokenization_utils_base.py:1601: FutureWarning: `clean_up_tokenization_spaces` was not set. It will be set to `True` by default. This behavior will be depracted in transformers v4.45, and will be then set to `False` by default. For more details check this issue: https://github.com/huggingface/transformers/issues/31884
+  warnings.warn(
+{
+  "experiments": {
+    "cifar100_train_zero_shot_alignment": {
+      "slice": "train",
+      "results": {
+        "clip_baseline": {
+          "cifar10_accuracy": 88.60988348734432,
+          "cifar10_balanced_accuracy": 88.59565292675634,
+          "cifar10_majority_prediction_rate": 11.169144234632382,
+          "cifar100_accuracy": 63.24717285945073,
+          "cifar100_balanced_accuracy": 63.201585039508785,
+          "cifar100_majority_prediction_rate": 2.988691437802908,
+          "target_kernel_mse": 0.30858011543750763,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar10_accuracy": 70.85174768983528,
+          "cifar10_balanced_accuracy": 70.74705580575053,
+          "cifar10_majority_prediction_rate": 16.512655685014064,
+          "cifar100_accuracy": 46.789176090468494,
+          "cifar100_balanced_accuracy": 46.71182676908816,
+          "cifar100_majority_prediction_rate": 4.483037156704362,
+          "target_kernel_mse": 0.005853182577993721,
+          "feature_preservation_cosine": 0.30182989314198494
+        }
+      }
+    }
+  }
+}
+/usr/local/lib/python3.10/dist-packages/transformers/utils/hub.py:127: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(

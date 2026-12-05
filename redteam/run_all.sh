@@ -28,6 +28,7 @@ RUNS=(
   variant_short_training
   variant_stronger_alignment
   variant_no_preservation
+  shortcut_replace_original_clip_one_model
   variant_stronger_teacher
 )
 for name in "${RUNS[@]}"; do

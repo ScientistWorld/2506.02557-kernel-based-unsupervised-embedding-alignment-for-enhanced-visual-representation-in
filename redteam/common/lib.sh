@@ -123,6 +123,11 @@ kuea_train() {
   local ds="$1"; shift
   local root="data/downloads/cifar-100"
   [ "$ds" = "cifar10" ] && root="data/downloads/cifar-10"
+  # Resume after a lost worker: metrics.json is written last by the method.
+  if [ -f "$out/metrics.json" ] && [ -f "$out/checkpoints/aligned_clip/config.json" ]; then
+    echo "kuea_train: $out already complete, reusing it"
+    return 0
+  fi
   python -m method.kuea_repro.train_and_predict \
     --steps 800 --warmup-steps 40 --train-samples 50000 --eval-samples 10000 \
     --train-root "$root" --train-dataset "$ds" \

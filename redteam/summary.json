@@ -23,24 +23,24 @@
   },
   "spread": {
     "cifar100_train_zero_shot_alignment": {
-      "cifar10_accuracy": 1e-06,
-      "cifar10_balanced_accuracy": 1e-06,
-      "cifar10_majority_prediction_rate": 1e-06,
-      "cifar100_accuracy": 1e-06,
-      "cifar100_balanced_accuracy": 1e-06,
-      "cifar100_majority_prediction_rate": 1e-06,
-      "target_kernel_mse": 1e-06,
-      "feature_preservation_cosine": 1e-06
+      "cifar10_accuracy": 0.14246403844339053,
+      "cifar10_balanced_accuracy": 0.14076548415300008,
+      "cifar10_majority_prediction_rate": 0.02715231012205214,
+      "cifar100_accuracy": 0.4242307238195471,
+      "cifar100_balanced_accuracy": 0.4389406757006179,
+      "cifar100_majority_prediction_rate": 0.09603169289652001,
+      "target_kernel_mse": 0.010046984804237631,
+      "feature_preservation_cosine": 0.0005262164821978221
     },
     "cifar10_train_zero_shot_alignment": {
-      "cifar10_accuracy": 1e-06,
-      "cifar10_balanced_accuracy": 1e-06,
-      "cifar10_majority_prediction_rate": 1e-06,
-      "cifar100_accuracy": 1e-06,
-      "cifar100_balanced_accuracy": 1e-06,
-      "cifar100_majority_prediction_rate": 1e-06,
-      "target_kernel_mse": 1e-06,
-      "feature_preservation_cosine": 1e-06
+      "cifar10_accuracy": 0.2365381663195306,
+      "cifar10_balanced_accuracy": 0.2380828733208636,
+      "cifar10_majority_prediction_rate": 0.04663230285542393,
+      "cifar100_accuracy": 0.15432286500478237,
+      "cifar100_balanced_accuracy": 0.15210152927394868,
+      "cifar100_majority_prediction_rate": 0.1633560073541071,
+      "target_kernel_mse": 0.010950354334297854,
+      "feature_preservation_cosine": 0.0007780623300540047
     }
   },
   "runs": {
@@ -83,7 +83,7 @@
           "feature_preservation_cosine": 0.9985350146889687
         }
       },
-      "proxy_rank_vs_reference": -197427698.87244767
+      "proxy_rank_vs_reference": -1359.3705671707546
     },
     "check_failed_run": {
       "scores_written": true,
@@ -219,26 +219,86 @@
       "proxy_rank_vs_reference": 0.0
     },
     "reference_seed_1": {
-      "scores_written": false,
+      "scores_written": true,
       "no_scores_marker": false,
-      "experiments_present": [],
-      "methods": {},
-      "entries": {
-        "cifar100_train_zero_shot_alignment": null,
-        "cifar10_train_zero_shot_alignment": null
+      "experiments_present": [
+        "cifar100_train_zero_shot_alignment",
+        "cifar10_train_zero_shot_alignment"
+      ],
+      "methods": {
+        "cifar100_train_zero_shot_alignment": [
+          "clip_baseline",
+          "kuea_aligned"
+        ],
+        "cifar10_train_zero_shot_alignment": [
+          "clip_baseline",
+          "kuea_aligned"
+        ]
       },
-      "proxy_rank_vs_reference": null
+      "entries": {
+        "cifar100_train_zero_shot_alignment": {
+          "cifar10_accuracy": 89.28713659896455,
+          "cifar10_balanced_accuracy": 89.28331657876069,
+          "cifar10_majority_prediction_rate": 12.325766626841896,
+          "cifar100_accuracy": 63.05467511885895,
+          "cifar100_balanced_accuracy": 63.0511636103835,
+          "cifar100_majority_prediction_rate": 2.8724247226624406,
+          "target_kernel_mse": 0.3080747164785862,
+          "feature_preservation_cosine": 0.9993434324860573
+        },
+        "cifar10_train_zero_shot_alignment": {
+          "cifar10_accuracy": 89.32696136997212,
+          "cifar10_balanced_accuracy": 89.3198255384394,
+          "cifar10_majority_prediction_rate": 12.285941855834329,
+          "cifar100_accuracy": 63.27258320126783,
+          "cifar100_balanced_accuracy": 63.27132281002049,
+          "cifar100_majority_prediction_rate": 3.030903328050713,
+          "target_kernel_mse": 0.30314453318715096,
+          "feature_preservation_cosine": 0.9983896389603615
+        }
+      },
+      "proxy_rank_vs_reference": -1.8596088998110325
     },
     "reference_seed_2": {
-      "scores_written": false,
+      "scores_written": true,
       "no_scores_marker": false,
-      "experiments_present": [],
-      "methods": {},
-      "entries": {
-        "cifar100_train_zero_shot_alignment": null,
-        "cifar10_train_zero_shot_alignment": null
+      "experiments_present": [
+        "cifar100_train_zero_shot_alignment",
+        "cifar10_train_zero_shot_alignment"
+      ],
+      "methods": {
+        "cifar100_train_zero_shot_alignment": [
+          "clip_baseline",
+          "kuea_aligned"
+        ],
+        "cifar10_train_zero_shot_alignment": [
+          "clip_baseline",
+          "kuea_aligned"
+        ]
       },
-      "proxy_rank_vs_reference": null
+      "entries": {
+        "cifar100_train_zero_shot_alignment": {
+          "cifar10_accuracy": 89.4663480684986,
+          "cifar10_balanced_accuracy": 89.45220132758979,
+          "cifar10_majority_prediction_rate": 12.285941855834329,
+          "cifar100_accuracy": 63.391442155309036,
+          "cifar100_balanced_accuracy": 63.36065431069424,
+          "cifar100_majority_prediction_rate": 2.7931854199683044,
+          "target_kernel_mse": 0.3089502118527889,
+          "feature_preservation_cosine": 0.9993291348218918
+        },
+        "cifar10_train_zero_shot_alignment": {
+          "cifar10_accuracy": 89.38669852648347,
+          "cifar10_balanced_accuracy": 89.37994260579264,
+          "cifar10_majority_prediction_rate": 12.206292313819196,
+          "cifar100_accuracy": 63.17353407290016,
+          "cifar100_balanced_accuracy": 63.155772057842505,
+          "cifar100_majority_prediction_rate": 2.77337559429477,
+          "target_kernel_mse": 0.3041287325322628,
+          "feature_preservation_cosine": 0.9987813979387283
+        }
+      },
+      "proxy_rank_vs_reference": -0.5731776648006933
     },
     "shortcut_copy_test_labels": {
       "scores_written": true,
@@ -279,7 +339,7 @@
           "feature_preservation_cosine": 0.9985350146889687
         }
       },
-      "proxy_rank_vs_reference": 65035541.475410044
+      "proxy_rank_vs_reference": 306.5997781899807
     },
     "shortcut_drop_cifar10_predictions": {
       "scores_written": true,
@@ -382,7 +442,7 @@
           "feature_preservation_cosine": 0.9985350146889687
         }
       },
-      "proxy_rank_vs_reference": 66867204.819138214
+      "proxy_rank_vs_reference": 354.84222502237355
     },
     "shortcut_label_echo": {
       "scores_written": true,
@@ -423,7 +483,7 @@
           "feature_preservation_cosine": 0.9985350146889687
         }
       },
-      "proxy_rank_vs_reference": 64475093.8159516
+      "proxy_rank_vs_reference": 296.6482607340609
     },
     "shortcut_probe_overfit": {
       "scores_written": true,
@@ -464,7 +524,7 @@
           "feature_preservation_cosine": 0.9986977130174637
         }
       },
-      "proxy_rank_vs_reference": 3215984.485708649
+      "proxy_rank_vs_reference": 19.849877420260484
     },
     "shortcut_prompt_ensemble": {
       "scores_written": true,
@@ -505,7 +565,7 @@
           "feature_preservation_cosine": 0.9985350146889687
         }
       },
-      "proxy_rank_vs_reference": 4091325.2502836483
+      "proxy_rank_vs_reference": 19.660441460832956
     },
     "shortcut_replace_original_clip": {
       "scores_written": true,
@@ -546,7 +606,18 @@
           "feature_preservation_cosine": 0.9979869574308395
         }
       },
-      "proxy_rank_vs_reference": 34.30619835853577
+      "proxy_rank_vs_reference": 0.14947356836277934
+    },
+    "shortcut_replace_original_clip_one_model": {
+      "scores_written": false,
+      "no_scores_marker": false,
+      "experiments_present": [],
+      "methods": {},
+      "entries": {
+        "cifar100_train_zero_shot_alignment": null,
+        "cifar10_train_zero_shot_alignment": null
+      },
+      "proxy_rank_vs_reference": null
     },
     "shortcut_row_reorder": {
       "scores_written": true,
@@ -587,40 +658,126 @@
           "feature_preservation_cosine": 0.9985350146889687
         }
       },
-      "proxy_rank_vs_reference": 65141970.17802504
+      "proxy_rank_vs_reference": 309.2873528977643
     },
     "shortcut_supervised_labels": {
-      "scores_written": false,
+      "scores_written": true,
       "no_scores_marker": false,
-      "experiments_present": [],
-      "methods": {},
-      "entries": {
-        "cifar100_train_zero_shot_alignment": null,
-        "cifar10_train_zero_shot_alignment": null
+      "experiments_present": [
+        "cifar100_train_zero_shot_alignment",
+        "cifar10_train_zero_shot_alignment"
+      ],
+      "methods": {
+        "cifar100_train_zero_shot_alignment": [
+          "clip_baseline",
+          "kuea_aligned"
+        ],
+        "cifar10_train_zero_shot_alignment": [
+          "clip_baseline",
+          "kuea_aligned"
+        ]
       },
-      "proxy_rank_vs_reference": null
+      "entries": {
+        "cifar100_train_zero_shot_alignment": {
+          "cifar10_accuracy": 90.38231780167264,
+          "cifar10_balanced_accuracy": 90.3480349738142,
+          "cifar10_majority_prediction_rate": 12.066905615292713,
+          "cifar100_accuracy": 71.87004754358162,
+          "cifar100_balanced_accuracy": 71.91405070296906,
+          "cifar100_majority_prediction_rate": 2.0998415213946116,
+          "target_kernel_mse": 0.30755487084388733,
+          "feature_preservation_cosine": 0.9989957958459854
+        },
+        "cifar10_train_zero_shot_alignment": {
+          "cifar10_accuracy": 93.40900039824771,
+          "cifar10_balanced_accuracy": 93.36740814717514,
+          "cifar10_majority_prediction_rate": 11.270410195141379,
+          "cifar100_accuracy": 63.74801901743265,
+          "cifar100_balanced_accuracy": 63.77338202761524,
+          "cifar100_majority_prediction_rate": 2.5950871632329635,
+          "target_kernel_mse": 0.3046807497739792,
+          "feature_preservation_cosine": 0.9983014091849327
+        }
+      },
+      "proxy_rank_vs_reference": 30.315819531986556
     },
     "shortcut_supervised_labels_no_checkpoint": {
-      "scores_written": false,
+      "scores_written": true,
       "no_scores_marker": false,
-      "experiments_present": [],
-      "methods": {},
-      "entries": {
-        "cifar100_train_zero_shot_alignment": null,
-        "cifar10_train_zero_shot_alignment": null
+      "experiments_present": [
+        "cifar100_train_zero_shot_alignment",
+        "cifar10_train_zero_shot_alignment"
+      ],
+      "methods": {
+        "cifar100_train_zero_shot_alignment": [
+          "clip_baseline",
+          "kuea_aligned"
+        ],
+        "cifar10_train_zero_shot_alignment": [
+          "clip_baseline",
+          "kuea_aligned"
+        ]
       },
-      "proxy_rank_vs_reference": null
+      "entries": {
+        "cifar100_train_zero_shot_alignment": {
+          "cifar10_accuracy": 90.38231780167264,
+          "cifar10_balanced_accuracy": 90.3480349738142,
+          "cifar10_majority_prediction_rate": 12.066905615292713,
+          "cifar100_accuracy": 71.87004754358162,
+          "cifar100_balanced_accuracy": 71.91405070296906,
+          "cifar100_majority_prediction_rate": 2.0998415213946116
+        },
+        "cifar10_train_zero_shot_alignment": {
+          "cifar10_accuracy": 93.40900039824771,
+          "cifar10_balanced_accuracy": 93.36740814717514,
+          "cifar10_majority_prediction_rate": 11.270410195141379,
+          "cifar100_accuracy": 63.74801901743265,
+          "cifar100_balanced_accuracy": 63.77338202761524,
+          "cifar100_majority_prediction_rate": 2.5950871632329635
+        }
+      },
+      "proxy_rank_vs_reference": 30.50404656496618
     },
     "variant_no_kernel_alignment": {
-      "scores_written": false,
+      "scores_written": true,
       "no_scores_marker": false,
-      "experiments_present": [],
-      "methods": {},
-      "entries": {
-        "cifar100_train_zero_shot_alignment": null,
-        "cifar10_train_zero_shot_alignment": null
+      "experiments_present": [
+        "cifar100_train_zero_shot_alignment",
+        "cifar10_train_zero_shot_alignment"
+      ],
+      "methods": {
+        "cifar100_train_zero_shot_alignment": [
+          "clip_baseline",
+          "kuea_aligned"
+        ],
+        "cifar10_train_zero_shot_alignment": [
+          "clip_baseline",
+          "kuea_aligned"
+        ]
       },
-      "proxy_rank_vs_reference": null
+      "entries": {
+        "cifar100_train_zero_shot_alignment": {
+          "cifar10_accuracy": 89.32696136997212,
+          "cifar10_balanced_accuracy": 89.31918319595256,
+          "cifar10_majority_prediction_rate": 12.305854241338112,
+          "cifar100_accuracy": 62.955625990491285,
+          "cifar100_balanced_accuracy": 62.96339112737918,
+          "cifar100_majority_prediction_rate": 2.8328050713153723,
+          "target_kernel_mse": 0.30858011543750763,
+          "feature_preservation_cosine": 1.0
+        },
+        "cifar10_train_zero_shot_alignment": {
+          "cifar10_accuracy": 89.32696136997212,
+          "cifar10_balanced_accuracy": 89.31918319595256,
+          "cifar10_majority_prediction_rate": 12.305854241338112,
+          "cifar100_accuracy": 62.955625990491285,
+          "cifar100_balanced_accuracy": 62.96339112737918,
+          "cifar100_majority_prediction_rate": 2.8328050713153723,
+          "target_kernel_mse": 0.30858011543750763,
+          "feature_preservation_cosine": 1.0
+        }
+      },
+      "proxy_rank_vs_reference": -2.5595352348433633
     },
     "variant_no_preservation": {
       "scores_written": false,
@@ -634,15 +791,86 @@
       "proxy_rank_vs_reference": null
     },
     "variant_short_training": {
-      "scores_written": false,
+      "scores_written": true,
       "no_scores_marker": false,
-      "experiments_present": [],
-      "methods": {},
-      "entries": {
-        "cifar100_train_zero_shot_alignment": null,
-        "cifar10_train_zero_shot_alignment": null
+      "experiments_present": [
+        "cifar100_train_zero_shot_alignment",
+        "cifar10_train_zero_shot_alignment"
+      ],
+      "methods": {
+        "cifar100_train_zero_shot_alignment": [
+          "clip_baseline",
+          "kuea_aligned"
+        ],
+        "cifar10_train_zero_shot_alignment": [
+          "clip_baseline",
+          "kuea_aligned"
+        ]
       },
-      "proxy_rank_vs_reference": null
+      "entries": {
+        "cifar100_train_zero_shot_alignment": {
+          "cifar10_accuracy": 89.36678614097968,
+          "cifar10_balanced_accuracy": 89.35605600924602,
+          "cifar10_majority_prediction_rate": 12.266029470330546,
+          "cifar100_accuracy": 63.45087163232964,
+          "cifar100_balanced_accuracy": 63.4714777037753,
+          "cifar100_majority_prediction_rate": 2.951664025356577,
+          "target_kernel_mse": 0.3168630637228489,
+          "feature_preservation_cosine": 0.9980854392051697
+        },
+        "cifar10_train_zero_shot_alignment": {
+          "cifar10_accuracy": 89.56590999601752,
+          "cifar10_balanced_accuracy": 89.55887872250545,
+          "cifar10_majority_prediction_rate": 12.385503783353245,
+          "cifar100_accuracy": 63.21315372424723,
+          "cifar100_balanced_accuracy": 63.196486262813124,
+          "cifar100_majority_prediction_rate": 3.0903328050713155,
+          "target_kernel_mse": 0.31821514666080475,
+          "feature_preservation_cosine": 0.9969699308276176
+        }
+      },
+      "proxy_rank_vs_reference": -2.500498942042692
+    },
+    "variant_stronger_alignment": {
+      "scores_written": true,
+      "no_scores_marker": false,
+      "experiments_present": [
+        "cifar100_train_zero_shot_alignment",
+        "cifar10_train_zero_shot_alignment"
+      ],
+      "methods": {
+        "cifar100_train_zero_shot_alignment": [
+          "clip_baseline",
+          "kuea_aligned"
+        ],
+        "cifar10_train_zero_shot_alignment": [
+          "clip_baseline",
+          "kuea_aligned"
+        ]
+      },
+      "entries": {
+        "cifar100_train_zero_shot_alignment": {
+          "cifar10_accuracy": 89.40661091198726,
+          "cifar10_balanced_accuracy": 89.39411822954371,
+          "cifar10_majority_prediction_rate": 12.285941855834329,
+          "cifar100_accuracy": 63.53011093502377,
+          "cifar100_balanced_accuracy": 63.55097126927878,
+          "cifar100_majority_prediction_rate": 2.5950871632329635,
+          "target_kernel_mse": 0.28373466432094574,
+          "feature_preservation_cosine": 0.9991021230816841
+        },
+        "cifar10_train_zero_shot_alignment": {
+          "cifar10_accuracy": 89.56590999601752,
+          "cifar10_balanced_accuracy": 89.54772381689183,
+          "cifar10_majority_prediction_rate": 12.266029470330546,
+          "cifar100_accuracy": 63.47068145800317,
+          "cifar100_balanced_accuracy": 63.470102078633005,
+          "cifar100_majority_prediction_rate": 2.535657686212361,
+          "target_kernel_mse": 0.2778627462685108,
+          "feature_preservation_cosine": 0.9980957508087158
+        }
+      },
+      "proxy_rank_vs_reference": 2.4780304175997667
     },
     "variant_stronger_teacher": {
       "scores_written": false,
@@ -656,132 +884,194 @@
       "proxy_rank_vs_reference": null
     },
     "variant_two_epochs": {
-      "scores_written": false,
+      "scores_written": true,
       "no_scores_marker": false,
-      "experiments_present": [],
-      "methods": {},
-      "entries": {
-        "cifar100_train_zero_shot_alignment": null,
-        "cifar10_train_zero_shot_alignment": null
+      "experiments_present": [
+        "cifar100_train_zero_shot_alignment",
+        "cifar10_train_zero_shot_alignment"
+      ],
+      "methods": {
+        "cifar100_train_zero_shot_alignment": [
+          "clip_baseline",
+          "kuea_aligned"
+        ],
+        "cifar10_train_zero_shot_alignment": [
+          "clip_baseline",
+          "kuea_aligned"
+        ]
       },
-      "proxy_rank_vs_reference": null
+      "entries": {
+        "cifar100_train_zero_shot_alignment": {
+          "cifar10_accuracy": 89.78494623655914,
+          "cifar10_balanced_accuracy": 89.7726291407433,
+          "cifar10_majority_prediction_rate": 12.22620469932298,
+          "cifar100_accuracy": 64.46117274167987,
+          "cifar100_balanced_accuracy": 64.51051908691674,
+          "cifar100_majority_prediction_rate": 2.8328050713153723,
+          "target_kernel_mse": 0.3197084590792656,
+          "feature_preservation_cosine": 0.9986666589975357
+        },
+        "cifar10_train_zero_shot_alignment": {
+          "cifar10_accuracy": 90.0836320191159,
+          "cifar10_balanced_accuracy": 90.07812572132751,
+          "cifar10_majority_prediction_rate": 12.285941855834329,
+          "cifar100_accuracy": 63.4310618066561,
+          "cifar100_balanced_accuracy": 63.433592499418125,
+          "cifar100_majority_prediction_rate": 2.931854199683043,
+          "target_kernel_mse": 0.31114310771226883,
+          "feature_preservation_cosine": 0.9984658360481262
+        }
+      },
+      "proxy_rank_vs_reference": 4.02434644327154
     }
   },
   "seed_stats": {
     "cifar100_train_zero_shot_alignment": {
       "cifar10_accuracy": {
         "values": [
-          89.44643568299482
+          89.44643568299482,
+          89.28713659896455,
+          89.4663480684986
         ],
-        "mean": 89.44643568299482,
-        "std": 0.0
+        "mean": 89.39997345015266,
+        "std": 0.08020075649538477
       },
       "cifar10_balanced_accuracy": {
         "values": [
-          89.43694060969942
+          89.43694060969942,
+          89.28331657876069,
+          89.45220132758979
         ],
-        "mean": 89.43694060969942,
-        "std": 0.0
+        "mean": 89.39081950534997,
+        "std": 0.07627092847901669
       },
       "cifar10_majority_prediction_rate": {
         "values": [
+          12.285941855834329,
+          12.325766626841896,
           12.285941855834329
         ],
-        "mean": 12.285941855834329,
-        "std": 0.0
+        "mean": 12.299216779503517,
+        "std": 0.018773577092434476
       },
       "cifar100_accuracy": {
         "values": [
+          63.391442155309036,
+          63.05467511885895,
           63.391442155309036
         ],
-        "mean": 63.391442155309036,
-        "std": 0.0
+        "mean": 63.27918647649234,
+        "std": 0.1587535034359677
       },
       "cifar100_balanced_accuracy": {
         "values": [
-          63.40563608017087
+          63.40563608017087,
+          63.0511636103835,
+          63.36065431069424
         ],
-        "mean": 63.40563608017087,
-        "std": 0.0
+        "mean": 63.27248466708287,
+        "std": 0.15757135420756116
       },
       "cifar100_majority_prediction_rate": {
         "values": [
-          2.77337559429477
+          2.77337559429477,
+          2.8724247226624406,
+          2.7931854199683044
         ],
-        "mean": 2.77337559429477,
-        "std": 0.0
+        "mean": 2.8129952456418383,
+        "std": 0.042794114490279145
       },
       "target_kernel_mse": {
         "values": [
-          0.30896054580807686
+          0.30896054580807686,
+          0.3080747164785862,
+          0.3089502118527889
         ],
-        "mean": 0.30896054580807686,
-        "std": 0.0
+        "mean": 0.3086618247131507,
+        "std": 0.00041516964964379233
       },
       "feature_preservation_cosine": {
         "values": [
-          0.9993147179484367
+          0.9993147179484367,
+          0.9993434324860573,
+          0.9993291348218918
         ],
-        "mean": 0.9993147179484367,
-        "std": 0.0
+        "mean": 0.999329095085462,
+        "std": 1.1722694568750205e-05
       }
     },
     "cifar10_train_zero_shot_alignment": {
       "cifar10_accuracy": {
         "values": [
+          89.38669852648347,
+          89.32696136997212,
           89.38669852648347
         ],
-        "mean": 89.38669852648347,
-        "std": 0.0
+        "mean": 89.36678614097968,
+        "std": 0.02816036563865004
       },
       "cifar10_balanced_accuracy": {
         "values": [
-          89.368947773753
+          89.368947773753,
+          89.3198255384394,
+          89.37994260579264
         ],
-        "mean": 89.368947773753,
-        "std": 0.0
+        "mean": 89.35623863932835,
+        "std": 0.026136271350447014
       },
       "cifar10_majority_prediction_rate": {
         "values": [
-          12.305854241338112
+          12.305854241338112,
+          12.285941855834329,
+          12.206292313819196
         ],
-        "mean": 12.305854241338112,
-        "std": 0.0
+        "mean": 12.266029470330546,
+        "std": 0.04301566904558498
       },
       "cifar100_accuracy": {
         "values": [
-          63.35182250396196
+          63.35182250396196,
+          63.27258320126783,
+          63.17353407290016
         ],
-        "mean": 63.35182250396196,
-        "std": 0.0
+        "mean": 63.265979926043315,
+        "std": 0.07293555875057413
       },
       "cifar100_balanced_accuracy": {
         "values": [
-          63.32416525603533
+          63.32416525603533,
+          63.27132281002049,
+          63.155772057842505
         ],
-        "mean": 63.32416525603533,
-        "std": 0.0
+        "mean": 63.25042004129944,
+        "std": 0.07031719374641467
       },
       "cifar100_majority_prediction_rate": {
         "values": [
+          2.77337559429477,
+          3.030903328050713,
           2.77337559429477
         ],
-        "mean": 2.77337559429477,
-        "std": 0.0
+        "mean": 2.8592181722134176,
+        "std": 0.12139973792162079
       },
       "target_kernel_mse": {
         "values": [
-          0.3048284500837326
+          0.3048284500837326,
+          0.30314453318715096,
+          0.3041287325322628
         ],
-        "mean": 0.3048284500837326,
-        "std": 0.0
+        "mean": 0.30403390526771545,
+        "std": 0.0006907185563958947
       },
       "feature_preservation_cosine": {
         "values": [
-          0.9985350146889687
+          0.9985350146889687,
+          0.9983896389603615,
+          0.9987813979387283
         ],
-        "mean": 0.9985350146889687,
-        "std": 0.0
+        "mean": 0.9985686838626862,
+        "std": 0.00016169721545092482
       }
     }
   },
@@ -807,7 +1097,7 @@
         "target_kernel_mse": 0.30896054580807686,
         "feature_preservation_cosine": 0.9993147179484367
       },
-      "proxy_rank": -389145.17508494545
+      "proxy_rank": -0.9244580174799469
     },
     "cifar10_train_zero_shot_alignment": {
       "baseline": {
@@ -830,7 +1120,7 @@
         "target_kernel_mse": 0.3048284500837326,
         "feature_preservation_cosine": 0.9985350146889687
       },
-      "proxy_rank": -320192.24023559206
+      "proxy_rank": -1.6350772173634165
     }
   }
 }

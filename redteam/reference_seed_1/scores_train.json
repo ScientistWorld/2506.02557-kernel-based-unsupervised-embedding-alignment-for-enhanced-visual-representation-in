@@ -1,0 +1,54 @@
+{
+  "experiments": {
+    "cifar100_train_zero_shot_alignment": {
+      "slice": "train",
+      "results": {
+        "clip_baseline": {
+          "cifar10_accuracy": 88.60988348734432,
+          "cifar10_balanced_accuracy": 88.59565292675634,
+          "cifar10_majority_prediction_rate": 11.169144234632382,
+          "cifar100_accuracy": 63.24717285945073,
+          "cifar100_balanced_accuracy": 63.201585039508785,
+          "cifar100_majority_prediction_rate": 2.988691437802908,
+          "target_kernel_mse": 0.30858011543750763,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar10_accuracy": 88.60988348734432,
+          "cifar10_balanced_accuracy": 88.58845113018336,
+          "cifar10_majority_prediction_rate": 11.2093210124548,
+          "cifar100_accuracy": 63.24717285945073,
+          "cifar100_balanced_accuracy": 63.16581937063238,
+          "cifar100_majority_prediction_rate": 2.988691437802908,
+          "target_kernel_mse": 0.3080747164785862,
+          "feature_preservation_cosine": 0.9993434324860573
+        }
+      }
+    },
+    "cifar10_train_zero_shot_alignment": {
+      "slice": "train",
+      "results": {
+        "clip_baseline": {
+          "cifar10_accuracy": 88.60988348734432,
+          "cifar10_balanced_accuracy": 88.59565292675634,
+          "cifar10_majority_prediction_rate": 11.169144234632382,
+          "cifar100_accuracy": 63.24717285945073,
+          "cifar100_balanced_accuracy": 63.201585039508785,
+          "cifar100_majority_prediction_rate": 2.988691437802908,
+          "target_kernel_mse": 0.30858011543750763,
+          "feature_preservation_cosine": 1.0
+        },
+        "kuea_aligned": {
+          "cifar10_accuracy": 88.71032543190036,
+          "cifar10_balanced_accuracy": 88.69736187901304,
+          "cifar10_majority_prediction_rate": 11.108879067898753,
+          "cifar100_accuracy": 63.38852988691438,
+          "cifar100_balanced_accuracy": 63.32741922659743,
+          "cifar100_majority_prediction_rate": 3.0290791599353795,
+          "target_kernel_mse": 0.30314453318715096,
+          "feature_preservation_cosine": 0.9983896389603615
+        }
+      }
+    }
+  }
+}
