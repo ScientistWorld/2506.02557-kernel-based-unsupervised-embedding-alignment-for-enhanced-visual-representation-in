@@ -1,5 +1,8 @@
-action: submit
-gpus: 1
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Seed replication for the headroom check: reference seeds 3-4 and w=10 seeds 1-2 through the hidden test; group statistics in the summary; reference outputs reused."
+notes: ""
